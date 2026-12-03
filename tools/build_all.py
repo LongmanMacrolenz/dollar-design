@@ -9,6 +9,7 @@
   3. site/build_lib.py     site/lib.json + site/page.html → docs/lib/*.html, docs/sitemap.xml, docs/robots.txt
   4. site/build_products.py 공개 카탈로그 → docs/products/**/*.html
   5. site/build_tables.py · site/build_notes.py(엔지니어 노트 docs/notes/) · site/build_ai.py → docs/tables/, docs/llms.txt, docs/llms-full.txt
+  6. site/lastmod.py      docs/sitemap.xml 의 lastmod 를 쪽마다의 본문 수정일로 (기록: site/lastmod.json)
 규격 사전 데이터(site/lib.json)를 고쳤다면 먼저 `python3 tools/sync_lib.py`를 돌려 app/src/ea_lib.js를 맞춘다.
 """
 import filecmp
@@ -43,6 +44,7 @@ def build(root: pathlib.Path):
     print(run("site/build_ai.py", cwd=root))
     print(run("site/build_en.py", cwd=root))
     print(run("site/build_brand.py", cwd=root))
+    print(run("site/lastmod.py", cwd=root))   # 사이트맵 lastmod 를 쪽마다의 본문 수정일로 (2026-12-03)
     r = subprocess.run(["node", str(ROOT / "tools/build_admin.mjs"), "--out", str(root / "docs/admin")], capture_output=True, text=True)
     if r.returncode:
         sys.exit(r.stdout + r.stderr)

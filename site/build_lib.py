@@ -169,9 +169,9 @@ def page(title: str, desc: str, path: str, body: str, ld: dict | None = None, in
     """정적 페이지. 한국어 쪽(tables·products·lib)과 /en/ 아래 영문 쪽은 같은 경로로 짝을 이루고, 머리의 KO·EN 전환과 hreflang이 서로를 가리킨다."""
     if alternates is None and index:
         if lang == "ko" and re.match(r"(tables|products|lib|notes|ads)(/|$)", path):
-            alternates = {"ko": path, "en": "en/" + path, "x-default": path}
+            alternates = {"ko": path, "en": "en/" + path, "x-default": "en/" + path}   # x-default 는 영문 쪽 (2026-12-03: 한국어·영어 밖의 해외 사용자에게 영문판)
         elif lang == "en" and path.startswith("en/") and path != "en/":
-            alternates = {"ko": path[3:], "en": path, "x-default": path[3:]}
+            alternates = {"ko": path[3:], "en": path, "x-default": path}
     out = _page(title, desc, path, body, ld, index, lang, alternates)
     return out.replace("@@EN@@", "/" + alternates["en"] if alternates else "/en/").replace("@@KO@@", "/" + alternates["ko"] if alternates else "/")
 
