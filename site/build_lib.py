@@ -109,7 +109,7 @@ a{color:inherit}.w{max-width:1180px;margin:0 auto;padding:0 clamp(16px,2.4vw,32p
 header{background:var(--night);color:var(--tx);border-bottom:1px solid rgba(255,255,255,.07)}
 header .w{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.03em}.brand img{width:190px;height:auto;display:block}
-nav.top{display:flex;gap:4px;flex:1;flex-wrap:wrap}nav.top a{color:var(--tx-2);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px}nav.top a:hover,nav.top a.on{color:#fff;background:rgba(255,255,255,.06)}
+nav.top{display:flex;gap:4px;flex:1;flex-wrap:wrap}nav.top .nm{display:none}nav.top a{color:var(--tx-2);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px}nav.top a:hover,nav.top a.on{color:#fff;background:rgba(255,255,255,.06)}
 nav.lang{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--tx-2)}nav.lang b{color:#fff}nav.lang a{color:inherit;text-decoration:none;padding:6px 2px}nav.lang a:hover{color:#fff}
 .cta{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:9px;background:var(--acc);color:var(--ink);font-weight:800;text-decoration:none}
 main{padding:28px 0 64px}.crumbs{font-size:13px;color:var(--ink-3);margin-bottom:10px}.crumbs a{color:var(--ink-2)}
@@ -134,9 +134,9 @@ footer{background:var(--night);color:var(--tx-2);font-size:13px;padding:36px 0}f
 .cta{color:#131C29;border-radius:999px}.library-head{max-width:760px}.eyebrow{font-size:11px;letter-spacing:.08em;color:var(--ink-3);font-weight:700}.intro{margin:14px 0 24px;color:var(--ink-2)}
 .library-paths,.library-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 32px}.path,.topic{padding:22px 20px;border-radius:10px;text-decoration:none;display:flex;flex-direction:column;gap:8px}.path{background:var(--night);color:#fff}.path span{color:var(--tx-2);font-size:12px}.path b,.topic b{font-size:17px}.path p,.topic p{font-size:13px;margin:0}.topic{border:1px solid var(--hair-2);background:var(--sheet)}.topic small{font-size:11px;color:var(--ink-3)}.topic p{color:var(--ink-2)}
 .library-search{padding:22px 24px;border:1px solid var(--hair-2);background:var(--sheet);border-radius:10px;margin-bottom:32px}.library-search label{font-size:14px;font-weight:700}.q{margin:10px 0}.search-note{font-size:12px;color:var(--ink-3);margin:0}.no-results{border:1px solid var(--hair-2);padding:24px;background:var(--sheet);border-radius:10px}.no-results button{padding:12px 16px;cursor:pointer}
-.toc,.entry-tools{display:flex;flex-wrap:wrap;gap:8px 24px;margin:20px 0}.toc a,.entry-tools a{font-size:13px;padding:8px 0}.toc{border-bottom:1px solid var(--hair-2)}.reading{list-style:none;padding:0;margin:0}.reading li{margin:16px 0}.reading li>span{display:block;font-size:12px;font-weight:700;margin-bottom:8px}.chip{min-height:40px;max-width:100%;overflow-wrap:anywhere}.chip.current{background:var(--ink);color:var(--sheet)}.sec>p{color:var(--ink-2);font-size:14px}.cards .card{min-width:0;overflow-wrap:anywhere}
+.toc,.entry-tools{display:flex;flex-wrap:wrap;gap:8px 24px;margin:20px 0}.toc a,.entry-tools a{font-size:13px;padding:8px 0}.entry-tools a.cta{padding:0 16px;flex:none}.toc{border-bottom:1px solid var(--hair-2)}.reading{list-style:none;padding:0;margin:0}.reading li{margin:16px 0}.reading li>span{display:block;font-size:12px;font-weight:700;margin-bottom:8px}.chip{min-height:40px;max-width:100%;overflow-wrap:anywhere}.chip.current{background:var(--ink);color:var(--sheet)}.sec>p{color:var(--ink-2);font-size:14px}.cards .card{min-width:0;overflow-wrap:anywhere}
 @media(max-width:960px){.library-paths,.library-map{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.library-paths{grid-template-columns:minmax(0,1fr)}.topic{padding:18px 14px}.topic b{font-size:15px}.library-search{padding:18px}.brand{font-size:18px}nav.top a{padding:10px 8px}@media(max-width:430px){nav.top{gap:0}nav.top a{padding:10px 4px;font-size:13.5px;white-space:nowrap}}}
+@media(max-width:480px){.library-paths{grid-template-columns:minmax(0,1fr)}.topic{padding:18px 14px}.topic b{font-size:15px}.library-search{padding:18px}.brand{font-size:18px}nav.top a{padding:10px 8px}@media(max-width:430px){nav.top{gap:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:18px}nav.top::-webkit-scrollbar{display:none}nav.top a{padding:10px 4px;font-size:13.5px;white-space:nowrap}nav.top .nd{display:none}nav.top .nm{display:inline}}}
 @media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}nav.top{order:3;flex-basis:100%}}
 .bn-strip{background:#0a0e13;color:#c3ccd4;padding:44px 0 46px;border-bottom:1px solid #1d2731}
 .bn-strip-line{display:flex;align-items:center;gap:12px;margin:0;font-family:"Hahmlet","Gothic A1","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:clamp(24px,3vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.2;color:#fff}
@@ -173,6 +173,12 @@ def page(title: str, desc: str, path: str, body: str, ld: dict | None = None, in
         elif lang == "en" and path.startswith("en/") and path != "en/":
             alternates = {"ko": path[3:], "en": path, "x-default": path}
     out = _page(title, desc, path, body, ld, index, lang, alternates)
+    if lang == "en":   # 한국어식 가운뎃점으로 이은 번호(Grade 5·8, DIN 551·553)는 영어 독자에게 낯설다 → "Grade 5, 8" (스크립트·스타일 밖만)
+        def en_dots(t):   # A325·A490 → A325/A490, Grade 5·8 → Grade 5, 8
+            t = re.sub(r"\b([A-Z]{1,2}\d+[A-Z]*)·(?=[A-Z]{1,2}\d)", r"\1/", t)
+            return re.sub(r"(?<=[0-9])·(?=[#0-9])", ", ", t)
+        out = "".join(en_dots(part) if not part.startswith(("<style", "<script")) or "application/ld+json" in part[:80] else part
+                      for part in re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", out, flags=re.S))
     return out.replace("@@EN@@", "/" + alternates["en"] if alternates else "/en/").replace("@@KO@@", "/" + alternates["ko"] if alternates else "/")
 
 
@@ -278,7 +284,7 @@ def entry_title(x: dict) -> str:
     t, ko = x["t"], x.get("ko", "")
     head = lambda s: s.split(" (")[0].strip()
     name = t if not ko or ko == t else ko if head(ko) == head(t) else f"{t} · {ko}"
-    return f"{name} | 볼트노트 규격 사전"
+    return f"{name} | 볼트노트 규격 사전" if len(name) <= 40 else f"{name} | 볼트노트"   # 검색 결과에서 잘리지 않게 긴 제목은 짧은 꼬리
 
 
 def entry_html(x: dict, by: dict, info: dict) -> str:
