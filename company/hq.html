@@ -40,6 +40,7 @@ button:hover{border-color:var(--ink2)}button:focus-visible,input:focus-visible,t
 button.go{background:var(--acc);border-color:var(--acc);color:#fff}
 button[disabled]{opacity:.45;cursor:default}
 .st{font-size:13px;font-weight:700;white-space:nowrap}.st.approved{color:var(--ok)}.st.rejected{color:var(--acc2)}.st.held{color:var(--hold)}
+.dr summary{cursor:pointer;color:var(--ink2);font-size:14px;margin:0 0 8px}.dr .body{white-space:pre-wrap;font-size:14px;background:var(--card);border-radius:8px;padding:10px 12px;margin:0 0 10px;overflow-wrap:anywhere}
 details.done{margin-top:6px}details.done summary{cursor:pointer;color:var(--ink2);font-size:14px;padding:6px 0}
 .order textarea{width:100%;min-height:92px;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
 .order .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
@@ -153,7 +154,7 @@ function renderKpis(){
 function apCard(a){
   const st=a.status||'pending',pend=st==='pending';
   const head=`<div class="meta"><span class="tag">${esc(DEPT[a.dept]||a.dept)}</span>${a.kind?`<span>${esc(a.kind)}</span>`:''}${dueHTML(a.due)}${pend?'':`<span class="st ${esc(st)}">${esc(AST[st]||st)}</span>`}</div>`;
-  const body=`<h3>${esc(a.title)}</h3>${a.why?`<p class="why">${esc(a.why)}</p>`:''}`;
+  const body=`<h3>${esc(a.title)}</h3>${a.why?`<p class="why">${esc(a.why)}</p>`:''}${a.draft?`<details class="dr"><summary>초안 보기</summary><div class="body">${esc(a.draft)}</div></details>`:''}`;
   if(!pend)return `<div class="ap">${head}${body}${a.note?`<p class="meta">대표 메모: ${esc(a.note)}</p>`:''}</div>`;
   const dis=canWrite?'':' disabled';
   return `<div class="ap pending">${head}${body}<div class="acts"><input id="n-${esc(a.id)}" aria-label="메모" placeholder="메모 (선택)" value="${esc(a.note||'')}"${dis}><button class="go" data-ap="${esc(a.id)}" data-act="approved"${dis}>승인</button><button data-ap="${esc(a.id)}" data-act="held"${dis}>보류</button><button data-ap="${esc(a.id)}" data-act="rejected"${dis}>반려</button></div></div>`;
