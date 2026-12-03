@@ -97,7 +97,7 @@ EXTRA_CSS = """
 """
 
 
-def document(title, description, path, body, crumbs, collection=False, extra=None, main_entity=None, lang="ko"):
+def document(title, description, path, body, crumbs, collection=False, extra=None, main_entity=None, lang="ko", alternates=None):
     url = SITE_URL + path
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage" if collection else "WebPage", "@id": url,
@@ -111,7 +111,7 @@ def document(title, description, path, body, crumbs, collection=False, extra=Non
             for i, (label, link) in enumerate(crumbs, 1)]},
         *(extra or []),
     ]}
-    return page(title, description, path, body, ld, lang=lang).replace("</style>", EXTRA_CSS + "</style>", 1)
+    return page(title, description, path, body, ld, lang=lang, alternates=alternates).replace("</style>", EXTRA_CSS + "</style>", 1)
 
 
 DWG_INDEX = None

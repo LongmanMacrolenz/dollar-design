@@ -1,7 +1,7 @@
 """English page for buyers in Korea who work in English → docs/en/index.html (대표 요청 2026-11-11).
 
 대상: 한국에 있는 외국계 공장·플랜트·EPC 현장의 엔지니어와 구매 담당. 해외 판매 페이지가 아니다:
-납품은 국내, 견적·세금계산서는 원화(KRW)이며 결제 수단은 바꾸지 않는다.
+국내 고객은 원화(KRW)·세금계산서, 해외 고객은 USD로 EXW·FOB 조건 견적(대표 결정 2026-12-04, 해외 고객이 주 고객).
 문구는 사이트에 이미 있는 사실만 영어로 옮긴다(회신 영업일·응대 시간·연락처는 site/page.html에서 읽는다).
 재고·가격·납기 약속, 실적·후기·인증, 회사·거래처 이름, 주소는 쓰지 않는다. 메일 앱을 여는 링크(mailto)는 두지 않는다.
 """
@@ -72,11 +72,11 @@ def facts():
 
 def header(on: str = ""):
     """한국어 머리(site/build_lib.py header)와 같은 메뉴 순서·같은 단추. 영문 쪽은 규격표·제품·사전·노트가 /en/ 아래 짝이다."""
-    nav = [("/en/products/", "Products", "products"), ("/en/tables/", "Dimension tables", "tables"), ("/en/#rfq", "Sales", ""), ("/en/lib/", "Glossary", "lib"), ("/en/notes/", "Notes", "notes"), ("/en/ads/", "Advertise", "ads"), ("/en/#about", "About", "")]
+    nav = [("/en/products/", "Products", "products"), ("/en/tables/", "Dimension tables", "tables"), ("/en/rfq", "Sales", "rfq"), ("/en/lib/", "Glossary", "lib"), ("/en/notes/", "Notes", "notes"), ("/en/ads/", "Advertise", "ads"), ("/en/#about", "About", "")]
     return ('<header><div class="w"><a class="brand" href="/en/" aria-label="Boltnote home (English)">' + MARK + '</a>'
             '<nav class="top" aria-label="Main">' + "".join('<a href="%s"%s>%s</a>' % (h, ' class="on" aria-current="page"' if k and k == on else "", t) for h, t, k in nav) + '</nav>'
             '<nav class="lang" aria-label="Language"><a href="@@KO@@" lang="ko" hreflang="ko" title="한국어">KO</a> · <b aria-current="true">EN</b></nav>'
-            '<a class="cta" href="/en/#rfq">Send an RFQ →</a></div></header>')
+            '<a class="cta" href="/en/rfq">Send an RFQ →</a></div></header>')
 
 
 def brand_strip(info):
@@ -85,11 +85,11 @@ def brand_strip(info):
     return ('<aside class="bn-strip" aria-label="Contact Boltnote"><div class="w">'
             '<p class="bn-strip-line"><img src="/brand/boltnote-mark.svg" width="34" height="34" alt="">An engineer reads the specification. We confirm the supply conditions.</p>'
             '<p class="bn-strip-lead"><b>Send your list as it is.</b> We take it from there: specification check and supplier confirmation.</p>'
-            f'<p class="bn-strip-actions"><a class="bn-strip-btn" href="/en/#rfq">Send a BOM / RFQ <span aria-hidden="true">→</span></a>{kakao}</p></div></aside>')
+            f'<p class="bn-strip-actions"><a class="bn-strip-btn" href="/en/rfq">Send a BOM / RFQ <span aria-hidden="true">→</span></a>{kakao}</p></div></aside>')
 
 
 def footer(info):
-    cols = ('<div class="en-fcols"><div><b>Quotation</b><a href="/en/#contact">Send an RFQ</a><a href="/en/products/">Products</a><a href="/en/ads/">Advertise</a></div>'
+    cols = ('<div class="en-fcols"><div><b>Quotation</b><a href="/en/rfq">Send an RFQ</a><a href="/en/products/">Products</a><a href="/en/ads/">Advertise</a></div>'
             '<div><b>Collections</b><a href="/en/products/category/stud">Plant bolting</a><a href="/en/products/category/pin">Pump overhaul fasteners</a><a href="/en/products/category/stud">Flange bolt sets</a></div>'
             '<div><b>Drawings &amp; specs</b><a href="/en/lib/">Glossary</a><a href="/en/tables/">Dimension tables</a><a href="/en/notes/">Engineer notes</a></div></div>')
     return (brand_strip(info) + '<footer><div class="w"><a class="brand" href="/" aria-label="Boltnote home">' + MARK + '</a>' + cols
@@ -99,6 +99,87 @@ def footer(info):
             + '<span>Hosting: Cloudflare, Inc. (USA)</span></div>'
             '<div class="r"><span><a href="/#privacy" lang="ko">개인정보 처리방침 (privacy policy, Korean)</a></span><span><a href="/#terms" lang="ko">이용약관 (terms, Korean)</a></span><span><a href="/en/#about">About</a></span></div>'
             '</div></footer>')
+
+
+RFQ_CSS = """
+.rq-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:start;padding:44px 0 34px;border-bottom:1px solid var(--hair-2)}
+.rq-hero .k{font-size:11.5px;letter-spacing:.14em;color:var(--ink-3);font-weight:700;margin:40px 0 18px}.rq-hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.12;margin:0;color:#1b2129}.rq-hero h1 em{font-style:normal;color:#F15A38;display:block}
+.rq-hero .lead{font-size:16.5px;color:var(--ink-2);margin:22px 0 0;max-width:520px}.rq-hero .free{font-size:13px;color:var(--ink-3);margin:18px 0 0}
+.rq-card{background:#fff;border:1px solid var(--hair-2);border-radius:12px;padding:24px 26px;box-shadow:0 10px 30px rgba(16,21,27,.06)}.rq-card small{font-size:11px;letter-spacing:.12em;color:var(--ink-3)}
+.rq-card h2{font-size:22px;margin:16px 0 8px}.rq-card .rq-addr{font-size:24px;font-weight:800;color:#1b2129;margin:0 0 14px;overflow-wrap:anywhere;user-select:all}
+.rq-btn{display:flex;justify-content:space-between;align-items:center;width:100%;background:#F15A38;color:#10151B;border:0;border-radius:4px;padding:14px 16px;font-weight:800;font-size:15px;cursor:pointer}
+.rq-card p{font-size:13px;color:var(--ink-2);margin:12px 0 0}.rq-kakao{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:10px 16px;border-radius:999px;background:#FEE500;color:#191919;font-weight:800;text-decoration:none;font-size:14px}
+.rq-fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;padding:30px 0;border-bottom:1px solid var(--hair-2)}.rq-fit h2{font-size:15px;margin:0 0 10px}.rq-fit ul{margin:0;padding-left:18px}.rq-fit li{font-size:14px;color:var(--ink-2);margin:5px 0}.rq-fit p{font-size:13px;color:var(--ink-3)}
+.rq-mail{margin:34px auto;max-width:980px;background:#fff;border:1px solid var(--hair-2);border-radius:12px;padding:24px 28px}.rq-mail .hd{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--hair-2);padding-bottom:14px}
+.rq-mail h2{font-size:20px;margin:6px 0 0}.rq-mail .hd p{font-size:13px;color:var(--ink-3);margin:0;max-width:340px}.rq-row{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair-2);font-size:14px}
+.rq-row .lab{color:var(--ink-3);font-size:12.5px;min-width:60px}.rq-row b{flex:1}.rq-link{background:none;border:0;color:#1b2129;text-decoration:underline;cursor:pointer;font-size:13px;padding:0 0 0 12px}
+.rq-body{white-space:pre-wrap;font-family:inherit;font-size:14.5px;line-height:1.75;margin:14px 0 0;color:#1b2129}.rq-foot{font-size:12.5px;color:var(--ink-3);border-top:1px solid var(--hair-2);padding-top:12px;margin-top:16px}
+.rq-more{max-width:980px;margin:0 auto}.rq-more details{border-bottom:1px solid var(--hair-2);padding:16px 0}.rq-more summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}.rq-more summary::after{content:"+";font-weight:400}
+.rq-more pre{white-space:pre-wrap;background:#edf0f4;border-radius:8px;padding:14px;font-size:13px}.rq-steps{max-width:980px;margin:34px auto 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rq-steps div{font-size:13.5px;color:var(--ink-2)}.rq-steps b{display:block;color:#1b2129;font-size:15px;margin:4px 0}.rq-steps span{color:var(--ink-3);font-size:12px}.rq-note{max-width:980px;margin:0 auto 30px;font-size:12.5px;color:var(--ink-3)}
+@media(max-width:860px){.rq-hero,.rq-fit,.rq-steps{grid-template-columns:minmax(0,1fr)}.rq-hero .k{margin-top:8px}.rq-mail .hd{flex-direction:column}}
+"""
+RFQ_BODY = ("Dear Boltnote Sales,\n\nRequest no.: {no}\n\nPlease quote based on the attached BOM / RFQ / drawing.\n"
+            "Items, quantities, specifications and special requirements are in the attachment.\n\n"
+            "Please quote: unit price, available quantity, lead time, documents available\n"
+            "Scope: [standard items, price and lead time first / full quotation incl. special requirements]\n"
+            "Required by: [only if fixed]\n"
+            "Delivery: [city, country] / Incoterms: [EXW / FCA / FOB / CIF ...]\n"
+            "Additional conditions: [documents, finish, whether alternatives are acceptable]\n"
+            "Company / contact: [company / name]\n"
+            "Reply to: [e-mail or phone]\n"
+            "How you found Boltnote: [search term / referral, optional]\n\n"
+            "Please send any open specification points as questions.")
+RFQ_LINES = ("Line | Description | Standard | Size | Grade / material | Finish | Qty | Unit\n"
+             "1    | Stud bolt w/ 2 heavy hex nuts | ASME B18.31.2 / B18.2.2 | 5/8\"-11 UNC x 115 mm | A193 B7 / A194 2H | plain | 600 | SET\n"
+             "2    | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]")
+RFQ_JS = """<script>(()=>{const d=new Date(),p=n=>String(n).padStart(2,'0'),a='ABCDEFGHJKLMNPQRSTUVWXYZ';let r='';for(let i=0;i<4;i++)r+=a[Math.floor(Math.random()*a.length)];
+const no=`Q-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${r}`;document.querySelectorAll('[data-no]').forEach(x=>x.textContent=x.textContent.split('{no}').join(no));
+const copy=(t,b)=>{const done=()=>{const o=b.dataset.label||b.textContent;b.dataset.label=o;b.firstChild.textContent='Copied ';setTimeout(()=>b.firstChild.textContent=o.replace(/\\s*⧉$/,'')+' ',1500)};
+if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{});else{const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove();done()}};
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(document.getElementById(b.dataset.copy).textContent,b)));
+const dl=document.getElementById('rq-dl');if(dl)dl.addEventListener('click',()=>{const t='Subject: '+document.getElementById('rq-subj').textContent+'\\n\\n'+document.getElementById('rq-body').textContent;const u=URL.createObjectURL(new Blob([t],{type:'text/plain'}));const a=document.createElement('a');a.href=u;a.download=no+'_RFQ.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});})();</script>"""
+
+
+def rfq_page(info, days):
+    """영문 견적 요청 화면 → docs/en/rfq.html. 한국어 Sales 화면(app/src/v9_sales.js, 홈 #list)과 같은 구성:
+    머리 문구, 보내실 곳 카드(주소 복사·카카오톡), 받는 의뢰·맞지 않는 의뢰·처음 보내시는 분께, RFQ 메일 예시(제목·본문 복사·내려받기), 접는 두 칸, 보낸 뒤 세 단계.
+    메일 앱을 자동으로 열지 않는다(AGENTS.md 3번). 복사는 접수로 표시하지 않는다."""
+    kakao = (f'<a class="rq-kakao" href="{e(info["kakaoChat"])}" target="_blank" rel="noopener noreferrer">{KAKAO_MARK}KakaoTalk ↗</a><p>Photos and short questions · weekdays 09:00–18:00 KST</p>' if info.get("kakaoChat") else "")
+    body = (header("rfq") + '<main style="padding-top:0"><div class="w">'
+            '<section class="rq-hero"><div><p class="k">SALES / QUOTATION DESK</p><h1>Your BOM, notes or RFQ,<em>send them as they are.</em></h1>'
+            '<p class="lead">Start with the list or request you already have. Boltnote Sales takes it from there: specification check, supplier confirmation and the quotation.</p>'
+            '<p class="free">No set format needed. Send what you know.</p></div>'
+            f'<div class="rq-card"><small>TO / BOLTNOTE SALES</small><h2>Where to send it</h2><p class="rq-addr" id="rq-addr">{e(info["rfq"])}</p>'
+            '<button class="rq-btn" type="button" data-copy="rq-addr">Copy e-mail address <span aria-hidden="true">⧉</span></button>'
+            '<p>Attach your BOM, RFQ, drawing or photo in your own e-mail, or write a short note.</p><p>Use the RFQ example below and change only what you need.</p>'
+            f'{kakao}</div></section>'
+            '<section class="rq-fit" aria-label="What we take on"><div><h2>We handle these well</h2><ul>'
+            '<li>One BOM or RFQ mixing bolts, nuts, washers, studs and special materials</li><li>English RFQs that need a clarification &amp; deviation (C&amp;D) list</li><li>Drawings, notes and photos whose specifications need reading</li></ul></div>'
+            '<div><h2>May not be a fit</h2><ul><li>Common standard parts needed today. We hold no stock and source each order.</li><li>Fixed specifications where only a price comparison is needed</li></ul>'
+            '<p>If unsure, send it anyway. We reply first on whether we can quote.</p></div>'
+            '<div><h2>Sending for the first time</h2><ul><li>Asking for a quotation only is fine. Decide after you see it.</li>'
+            '<li>Item and specification, quantity and unit (EA / SET) are enough to start. Missing specifications come back as one list of questions.</li>'
+            '<li>Note any required documents such as certificates or tests. We confirm with suppliers what can be provided and state it in the quotation. With many special conditions, we can reply with a standard-item quotation first and the special conditions separately.</li></ul></div></section>'
+            '<section class="rq-mail"><div class="hd"><div><small style="font-size:11px;letter-spacing:.12em;color:var(--ink-3)">RFQ EMAIL / EXAMPLE</small><h2>RFQ e-mail example</h2></div>'
+            '<p>You can attach your existing BOM or request as it is. You do not need to fill in every line of the example.</p></div>'
+            '<div class="rq-row"><span class="lab">Subject</span><b id="rq-subj" data-no>[RFQ] {no} Fastener quotation request</b><button class="rq-link" type="button" data-copy="rq-subj">Copy subject </button></div>'
+            '<div class="rq-row" style="border-bottom:0"><span class="lab">Body</span><span style="flex:1"></span><button class="rq-link" type="button" data-copy="rq-body">Copy body </button><button class="rq-link" type="button" id="rq-dl">Download example</button></div>'
+            f'<pre class="rq-body" id="rq-body" data-no>{e(RFQ_BODY)}</pre>'
+            f'<p class="rq-foot">Paste the address, subject and body into your own e-mail, attach your files and send. Up to 20 lines are quoted within {days} business day{"s" if days > 1 else ""}; for longer lists we tell you the reply date first.</p></section>'
+            '<div class="rq-more"><details><summary>No file? Send a short note.</summary><p>Write the item, standard, size, material or grade, finish and quantity in the e-mail body. A photo of the part, its marking or the equipment nameplate also helps. We read it and ask back what is missing.</p></details>'
+            f'<details><summary>Prefer to list the items yourself? <small style="font-weight:400;color:var(--ink-3)">optional</small></summary><p>Copy this line format into your e-mail or spreadsheet.</p><pre id="rq-lines">{e(RFQ_LINES)}</pre><button class="rq-link" type="button" data-copy="rq-lines">Copy line format </button></details></div>'
+            '<p class="rq-note" style="margin-top:30px;color:var(--ink-3);font-size:12px">AFTER YOU SEND</p><section class="rq-steps">'
+            '<div><span>01</span><b>Check the documents</b>Each line is read, and missing specifications and questions are collected and asked in one go.</div>'
+            '<div><span>02</span><b>Confirm with suppliers</b>Once we have your answers, we confirm the conditions with suppliers.</div>'
+            '<div><span>03</span><b>Quotation</b>Confirmed conditions go on the quotation; unconfirmed conditions and deviations go on the C&amp;D list.</div></section>'
+            '<p class="rq-note">Price, lead time and documents are stated after the supplier confirms. Customers in Korea are quoted in KRW; overseas customers in USD on EXW or FOB terms. See <a href="/en/#about">About Boltnote</a> for how we work.</p>'
+            '</div></main>' + footer(info) + RFQ_JS)
+    title = "Send an RFQ – BOM, notes or drawings as they are | Boltnote"
+    desc = "Send your BOM, RFQ, drawing or photo by e-mail as it is. An engineer reads every line and replies with a quotation and a C&D list."
+    ld = {"@context": "https://schema.org", "@graph": [{"@type": "ContactPage", "@id": SITE_URL + "en/rfq", "name": title, "description": desc, "url": SITE_URL + "en/rfq", "inLanguage": "en",
+          "dateModified": SITE_REV, "publisher": {"@id": SITE_URL + "#organization"}}, *org_graph(info)]}
+    (DOCS / "en" / "rfq.html").write_text(page(title, desc, "en/rfq", body, ld, lang="en", alternates={"ko": "", "en": "en/rfq", "x-default": "en/rfq"}).replace("</style>", EN_CSS + RFQ_CSS + "</style>", 1), encoding="utf-8")
 
 
 def build():
@@ -126,7 +207,7 @@ def build():
             '<h1><span>An engineer reads the specification,</span><span>and sources your fasteners.</span></h1>'
             '<p class="lead">A mechanical engineer reads your BOM and drawings for plants and maintenance in Korea line by line, and returns the supplier-confirmed result as a quotation and a clarification &amp; deviation (C&amp;D) list. '
             'Mixed lists of bolts, nuts, washers and special materials, and English RFQs, are accepted as they are.</p>'
-            '<div class="en-actions" id="rfq"><a class="en-send" href="#contact">Send a BOM / drawing →</a><a class="ghost" href="/en/tables/">Dimension tables →</a></div>'
+            '<div class="en-actions" id="rfq"><a class="en-send" href="/en/rfq">Send a BOM / drawing →</a><a class="ghost" href="/en/tables/">Dimension tables →</a></div>'
             '<p class="inv">Excel, PDF, photos or the e-mail text as it is. No need to reformat anything.</p>'
             '</div><figure><img src="/media/boltnote-hero.webp" alt="Examples of hex bolts, socket screws, studs, nuts, washers and pins" width="1536" height="1024" fetchpriority="high" decoding="async">'
             '<figcaption><span>METRIC &amp; INCH</span><span>Reference rendering · not a product photo</span></figcaption></figure></div>'
@@ -175,7 +256,7 @@ def build():
             # About (한국어 「회사 소개」)
             '<section class="en-sec" id="about"><p class="k">ABOUT</p><h2>About Boltnote</h2><div class="en-about">'
             + (f'<div><span class="lab">Who</span><span>Park Sejung, mechanical engineer, {e(years)} years in rotating equipment. A one-person business, so the owner personally looks at every quoted line.</span></div>' if years and info.get("owner") else "")
-            + '<div><span class="lab">How we work</span><span>Business-to-business quotation and supply. An order is placed after the quotation and an e-mail confirmation. We hold no stock; each order is sourced from suppliers in Korea. Delivery is within Korea; quotations, orders and Korean tax invoices are in KRW.</span></div>'
+            + '<div><span class="lab">How we work</span><span>Business-to-business quotation and supply. An order is placed after the quotation and an e-mail confirmation. We hold no stock; each order is sourced from suppliers in Korea. Customers in Korea are quoted in KRW with Korean tax invoices; overseas customers are quoted in USD on EXW or FOB terms.</span></div>'
             f'<div><span class="lab">Replies</span><span>Weekdays 09:00–18:00 KST. Up to 20 lines are quoted within {days} business day{"s" if days > 1 else ""}.</span></div>'
             '<div><span class="lab">Documents</span><span>Mill certificates and other documents are quoted only when the supplier confirms they can be provided. Nothing is ordered automatically from this website.</span></div>'
             '<div><span class="lab">We do</span><span>Check specification, mating parts and documents line by line · list lines we cannot supply with the reason · state any change in the confirmation e-mail</span></div>'
@@ -185,7 +266,7 @@ def build():
             '<a href="/#list" lang="ko">Sales inquiry page (Korean)</a>.</p></section>'
             '</div></main>' + footer(info))
     title = "Fasteners for plants in Korea – RFQ in English | Boltnote"
-    desc = "Bolts, nuts and studs for plants in Korea. Send your BOM or RFQ in English; quoted in KRW."
+    desc = "Bolts, nuts and studs for plants in Korea. Send your BOM or RFQ in English; quoted in KRW or USD."
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": SITE_URL + "en/", "name": title, "description": desc, "url": SITE_URL + "en/", "inLanguage": "en", "dateModified": SITE_REV,
          "publisher": {"@id": SITE_URL + "#organization"}},
@@ -193,7 +274,8 @@ def build():
     out = DOCS / "en"
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page(title, desc, "en/", body, ld, lang="en", alternates={"ko": "", "en": "en/", "x-default": ""}).replace("</style>", EN_CSS + "</style>", 1), encoding="utf-8")
-    print("wrote English page")
+    rfq_page(info, days)
+    print("wrote English page + RFQ page")
 
 
 if __name__ == "__main__":
