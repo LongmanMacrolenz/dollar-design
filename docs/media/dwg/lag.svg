@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dw ia-dw" viewBox="0 0 560 250" role="img" aria-label="래그 스크루 (육각머리 목재나사) 8 치수 도면"><style>.dw { display: block; width: 100%; height: auto; overflow: visible; }
+.dw .pt { fill: #fffdf9; stroke: #1d2529; stroke-width: 1.7; stroke-linejoin: round; }
+.dw .ptf { fill: #fffdf9; }
+.dw .ol { fill: none; stroke: #1d2529; stroke-width: 1.7; stroke-linecap: square; }
+.dw .eg { fill: none; stroke: #1d2529; stroke-width: 0.9; }
+.dw .th { fill: none; stroke: #1d2529; stroke-width: 0.8; }
+.dw .hid { fill: none; stroke: #4c575c; stroke-width: 0.9; stroke-dasharray: 3.5, 2; }
+.dw .cl { fill: none; stroke: #687277; stroke-width: 0.8; stroke-dasharray: 12, 2.5, 2, 2.5; }
+.dw .hole { fill: #fffdf9; }
+.dw .brk { fill: none; stroke: #1d2529; stroke-width: 0.8; }
+.dw .solid { fill: #1d2529; }
+.dw .hp { stroke: #7F8C98; stroke-width: 0.8; }
+.dw .dl, .dw .dim line, .dw .dim path { fill: none; stroke: #2B5A80; stroke-width: 0.9; }
+.dw .ar, .dw .dim .ar { fill: #2B5A80; stroke: none; }
+.dw .dt, .dw .dim text { fill: #2B5A80; font-family: "B612", "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif; font-size: 12.5px; }
+.dw .ds { fill: #4c575c; font-family: "B612", "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif; font-size: 11.5px; }
+.dw .rn { fill: #B42B1B; font-family: "B612", "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif; font-size: 11.5px; font-weight: 700; }
+.dw .rl { fill: none; stroke: #B42B1B; stroke-width: 1.1; stroke-dasharray: 4, 2.5; }
+.dw .ld { fill: none; stroke: #1d2529; stroke-width: 0.9; }
+.dw .dot { fill: #1d2529; }
+.dw .cap { fill: #687277; font-family: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; font-size: 12px; }
+.dw .arv { fill: #1d2529; }
+.dw .vz { fill: #1d2529; font-family: "Barlow Condensed", "Gothic A1", "Arial Narrow", sans-serif; font-size: 16px; font-weight: 600; }
+.dw .mk { fill: #1d2529; font-family: "B612", "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif; font-size: 15px; font-weight: 700; }
+.dw .sep { fill: none; stroke: #bfc4c3; stroke-width: 0.8; stroke-dasharray: 2, 3; }
+.dw .dt, .dw .dim text, .dw .ds, .dw .rn, .dw .cap, .dw .vz { paint-order: stroke; stroke: #fffdf9; stroke-width: 4px; stroke-linejoin: round; }
+.view .dw { max-width: 220px; }
+.bn-drawing-dialog .dw { background: white; }
+.fl-fig .dw { max-width: 460px; margin-inline: auto; }
+.dw text{font-family:ui-monospace,Menlo,Consolas,monospace}.dw .cap{font-family:Arial,Helvetica,sans-serif}</style><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="iaAr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 1.5 10 5 0 8.5z"/></marker></defs><path class="cl" d="M136 118H414"/><path class="pt" d="M152 79.2H185.1V156.8H152L150 154.8V81.2Z"/><path class="eg" d="M150 118H185.1"/><path class="pt" d="M185.1 94.12H397L400 97.12V138.88L397 141.88H185.1Z"/><path class="dl" d="M147 79.2L126.1 79.2M147 156.8L126.1 156.8"/><line class="dl" x1="130" y1="79.2" x2="130" y2="156.8" marker-start="url(#iaAr)" marker-end="url(#iaAr)"/><text class="dt" x="124" y="122" text-anchor="end">s max 13</text><path class="dl" d="M150 76.2L150 59.3M185.1 76.2L185.1 59.3"/><line class="dl" x1="150" y1="63.2" x2="185.1" y2="63.2" marker-start="url(#iaAr)" marker-end="url(#iaAr)"/><text class="dt" x="167.55" y="57.2" text-anchor="middle">k max 5.88</text><path class="dl" d="M403 94.12L427.9 94.12M403 141.88L427.9 141.88"/><line class="dl" x1="424" y1="94.12" x2="424" y2="141.88" marker-start="url(#iaAr)" marker-end="url(#iaAr)"/><text class="dt" x="430" y="122" text-anchor="start">호칭 D 8</text><path class="dl" d="M185.1 159.8L185.1 178.7M400 159.8L400 178.7"/><line class="dl" x1="185.1" y1="174.8" x2="400" y2="174.8" marker-start="url(#iaAr)" marker-end="url(#iaAr)"/><text class="dt" x="292.55" y="188.8" text-anchor="middle">L</text><text class="cap" x="552" y="242" text-anchor="end">DIN 571 · 단위 mm · 비례 없음 · 공개 자료 3곳 대조(원문 대조 전) · 길이 L은 주문 사양</text></svg>

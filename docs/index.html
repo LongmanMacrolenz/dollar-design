@@ -13925,7 +13925,7 @@ function iaCadSpec(f, s) {
 }
 
 // 시험용: 새 품목 CAD (원문 대조 행 → 생성기). 모든 호칭을 만들어 파일 문자열을 돌려준다 (out_h/work/cadnew.py가 OCC·ezdxf로 검사)
-window.__iaTest = { cadNew: () => Object.keys(IA_CAD_NEW).flatMap(id => { const f = CAT_F[id]; return iaRows(f).map(r => { const sp = iaCadSpec(f, { size: r[0] }); if (!sp.ok) return { id, size: r[0], ok: false, msg: sp.msg };
+window.__iaTest = { drawings: () => Object.keys(CAT_F).map(id => { const f = CAT_F[id], s = iaSelOf(f); let svg = null; try { svg = iaDrawSvg(f, s); } catch (e) { svg = null; } return { id, size: s && s.size, L: s && s.L, svg }; }), cadNew: () => Object.keys(IA_CAD_NEW).flatMap(id => { const f = CAT_F[id]; return iaRows(f).map(r => { const sp = iaCadSpec(f, { size: r[0] }); if (!sp.ok) return { id, size: r[0], ok: false, msg: sp.msg };
   const b = cadBuild(sp), x = b.files[0]; return { id, size: r[0], ok: true, stem: sp.stem, kind: x.part.part.kind, p: { ...x.part.part.p, fmt: undefined }, vol: x.vol, step: x.step.text, dxf: x.dxf.text, stepName: x.step.name, dxfName: x.dxf.name }; }); }) };
 /* ───────── 7. 목록 견적 · 도면·규격 · 규격 노트 · 회사 소개 ───────── */
 V.list = () => salesPage();

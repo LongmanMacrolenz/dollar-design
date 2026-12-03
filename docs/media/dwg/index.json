@@ -1,0 +1,154 @@
+{
+ "flangebolt": {
+  "size": "M12",
+  "L": ""
+ },
+ "carriage": {
+  "size": "M10",
+  "L": ""
+ },
+ "sqbolt": {
+  "size": "3/4",
+  "L": ""
+ },
+ "fitbolt": {
+  "size": "M16",
+  "L": ""
+ },
+ "lag": {
+  "size": "8",
+  "L": ""
+ },
+ "cskbolt": {
+  "size": "M12",
+  "L": ""
+ },
+ "ifhc": {
+  "size": "5/16-18",
+  "L": ""
+ },
+ "ibhc": {
+  "size": "1/4-20",
+  "L": ""
+ },
+ "a307": {
+  "size": "1-1/2",
+  "L": ""
+ },
+ "hhb": {
+  "size": "1-1/2",
+  "L": ""
+ },
+ "ms-inch": {
+  "size": "#10",
+  "L": ""
+ },
+ "bhcs": {
+  "size": "M8",
+  "L": ""
+ },
+ "lowhead": {
+  "size": "M10",
+  "L": ""
+ },
+ "sealw": {
+  "size": "20x24",
+  "L": ""
+ },
+ "torx": {
+  "size": "M5",
+  "L": ""
+ },
+ "ms-pan": {
+  "size": "M5",
+  "L": ""
+ },
+ "ms-csk": {
+  "size": "M4",
+  "L": ""
+ },
+ "ms-truss": {
+  "size": "#6",
+  "L": ""
+ },
+ "ms-slot": {
+  "size": "M4",
+  "L": ""
+ },
+ "tap-hex": {
+  "size": "ST4.2",
+  "L": ""
+ },
+ "coupling": {
+  "size": "M16",
+  "L": ""
+ },
+ "stud-te": {
+  "size": "M22",
+  "L": ""
+ },
+ "hnthin": {
+  "size": "M18",
+  "L": ""
+ },
+ "nyloc": {
+  "size": "M10",
+  "L": ""
+ },
+ "capnut": {
+  "size": "M16",
+  "L": ""
+ },
+ "ihn": {
+  "size": "3/4",
+  "L": ""
+ },
+ "pwl": {
+  "size": "M10",
+  "L": ""
+ },
+ "ifw": {
+  "size": "1-3/4",
+  "L": ""
+ },
+ "pws": {
+  "size": "M8",
+  "L": ""
+ },
+ "thickw": {
+  "size": "M12",
+  "L": ""
+ },
+ "ipw": {
+  "size": "9/16 N (SAE)",
+  "L": ""
+ },
+ "pwxl": {
+  "size": "M16",
+  "L": ""
+ },
+ "dowel-h": {
+  "size": "5",
+  "L": ""
+ },
+ "dowel-u": {
+  "size": "6",
+  "L": ""
+ },
+ "dowel-it": {
+  "size": "20",
+  "L": ""
+ },
+ "spring-sl": {
+  "size": "13",
+  "L": ""
+ },
+ "clevis": {
+  "size": "12",
+  "L": ""
+ },
+ "ipin": {
+  "size": "5/16",
+  "L": ""
+ }
+}

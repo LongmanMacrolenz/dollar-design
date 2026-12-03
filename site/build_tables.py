@@ -13,7 +13,7 @@ import pathlib
 import re
 
 from build_lib import header, footer, site_info, brand_strip, CHECKED, ad_slot
-from build_products import document, image_for, related_library
+from build_products import document, image_for, related_library, drawing_html
 from catalog import catalog, declaration, public_label, compact_description, table_data, table_name, TABLE_ALIAS, T2_NOTE, SITE_URL, SITE_REV
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -119,7 +119,7 @@ def page_html(id, f, t, families, tiles, tables, paths, library, shapes, info):
             + f'<div class="product-meta"><span>{e(t["standard"])}</span><span>{len(t["rows"])}개 호칭 · {e(str(t["rows"][0][0]))}–{e(str(t["rows"][-1][0]))}</span><span>단위 {e(UNIT[t["u"]])}</span></div>'
             + f'<p class="lead">{e(name)}의 호칭별 치수를 한 표로 정리했습니다. 규격서 원문이 아니라, 공개 자료로 대조한 값을 볼트노트 양식으로 옮긴 참고 표입니다.</p><p class="tbl-facts">{e(facts)}</p>'
             + f'<div class="product-actions"><a class="cta" href="/#list">이 품목 견적 문의 →</a><a href="/products/{slug}">구매 안내 보기</a><a href="/#c-{id}">2D 도면·사양 선택 ↗</a></div></div>{visual}</section>'
-            + '<div class="product-grid"><article><h2 id="table">치수표</h2>' + table_html(id, f, t)
+            + drawing_html(id) + '<div class="product-grid"><article><h2 id="table">치수표</h2>' + table_html(id, f, t)
             + (f'<p class="tbl-extra">{e(extra)}</p>' if extra else "")
             + f'<div class="tbl-quote"><p><b>{e(name)} 규격이 필요하신가요?</b> 호칭·길이·재질·수량이 적힌 BOM이나 도면을 그대로 보내 주세요. 적용 규격을 기준으로 확인한 뒤 견적합니다.</p><a class="cta" href="/#list">이 규격으로 견적 받기 →</a></div>'
             + (f'<h2>이 품목은</h2><p>{e(public_label(f["use"]))}</p>' if f.get("use") else "")
