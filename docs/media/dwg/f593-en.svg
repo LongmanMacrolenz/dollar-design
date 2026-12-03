@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dw bn-drawing" viewBox="-44 -18 688 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inch stainless F593·F594 7/8&quot;-9 2D shape and dimensions"><style>.dw { display: block; width: 100%; height: auto; overflow: visible; }
+.dw .pt { fill: #fffdf9; stroke: #1d2529; stroke-width: 1.7; stroke-linejoin: round; }
+.dw .ptf { fill: #fffdf9; }
+.dw .ol { fill: none; stroke: #1d2529; stroke-width: 1.7; stroke-linecap: square; }
+.dw .eg { fill: none; stroke: #1d2529; stroke-width: 0.9; }
+.dw .th { fill: none; stroke: #1d2529; stroke-width: 0.8; }
+.dw .hid { fill: none; stroke: #4c575c; stroke-width: 0.9; stroke-dasharray: 3.5, 2; }
+.dw .cl { fill: none; stroke: #687277; stroke-width: 0.8; stroke-dasharray: 12, 2.5, 2, 2.5; }
+.dw .hole { fill: #fffdf9; }
+.dw .brk { fill: none; stroke: #1d2529; stroke-width: 0.8; }
+.dw .solid { fill: #1d2529; }
+.dw .hp { stroke: #7F8C98; stroke-width: 0.8; }
+.dw .dl, .dw .dim line, .dw .dim path { fill: none; stroke: #2B5A80; stroke-width: 0.9; }
+.dw .ar, .dw .dim .ar { fill: #2B5A80; stroke: none; }
+.dw .dt, .dw .dim text { fill: #2B5A80; font-family: "B612", "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif; font-size: 12.5px; }
+.dw .ds { fill: #4c575c; font-family: "B612", "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif; font-size: 11.5px; }
+.dw .rn { fill: #B42B1B; font-family: "B612", "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif; font-size: 11.5px; font-weight: 700; }
+.dw .rl { fill: none; stroke: #B42B1B; stroke-width: 1.1; stroke-dasharray: 4, 2.5; }
+.dw .ld { fill: none; stroke: #1d2529; stroke-width: 0.9; }
+.dw .dot { fill: #1d2529; }
+.dw .cap { fill: #687277; font-family: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; font-size: 12px; }
+.dw .arv { fill: #1d2529; }
+.dw .vz { fill: #1d2529; font-family: "Barlow Condensed", "Gothic A1", "Arial Narrow", sans-serif; font-size: 16px; font-weight: 600; }
+.dw .mk { fill: #1d2529; font-family: "B612", "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif; font-size: 15px; font-weight: 700; }
+.dw .sep { fill: none; stroke: #bfc4c3; stroke-width: 0.8; stroke-dasharray: 2, 3; }
+.dw .dt, .dw .dim text, .dw .ds, .dw .rn, .dw .cap, .dw .vz { paint-order: stroke; stroke: #fffdf9; stroke-width: 4px; stroke-linejoin: round; }
+.view .dw { max-width: 220px; }
+.bn-drawing-dialog .dw { background: white; }
+.fl-fig .dw { max-width: 460px; margin-inline: auto; }
+.dw text{font-family:ui-monospace,Menlo,Consolas,monospace}.dw .cap{font-family:Arial,Helvetica,sans-serif}.dw .cap{font-size:10.5px}</style><rect width="100%" height="100%" fill="#ffffff"/><title>Inch stainless F593·F594 7/8"-9</title><style>
+.bn-drawing .outline{fill:#fff;stroke:#213744;stroke-width:1.8;stroke-linejoin:round}.bn-drawing .edge{fill:none;stroke:#213744;stroke-width:1}.bn-drawing .thread{fill:none;stroke:#506b79;stroke-width:.8}.bn-drawing .centre{fill:none;stroke:#8a9da7;stroke-width:.65;stroke-dasharray:12 3 2 3}.bn-drawing .hidden{fill:none;stroke:#7c909c;stroke-width:.8;stroke-dasharray:5 3}.bn-drawing .dimension{fill:none;stroke:#397082;stroke-width:.8}.bn-drawing .label{fill:#23566a;font:13px monospace;paint-order:stroke fill;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.bn-drawing .viewlabel{fill:#6c808a;font:11px sans-serif;letter-spacing:1px}.bn-drawing .sheet-title{fill:#223d4a;font:600 15px sans-serif}.bn-drawing .sheet-note{fill:#647c87;font:11px sans-serif}.bn-drawing .frame{fill:none;stroke:#cad6dc;stroke-width:1}
+</style><defs><marker id="bn-dim-21" viewBox="0 0 10 8" refX="5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L9 4L0 7Z" fill="#397082"></path></marker></defs><rect width="600" height="332" fill="#fff"></rect><path class="frame" d="M16 16H584V316H16ZM16 273H584"></path><text class="viewlabel" x="32" y="37">ORTHOGRAPHIC VIEWS · NTS</text><path class="outline" d="M102 105H137.375V197H102L100 195V107Z"></path><path class="edge" d="M100 128H137.375M100 174H137.375"></path><path class="outline" d="M137.375 122.25H264.80357142857144L268.80357142857144 126.25V175.75L264.80357142857144 179.75H137.375Z"></path><path class="thread" d="M144.375 130.3H267.80357142857144M144.375 171.7H267.80357142857144"></path><path class="edge" d="M144.375 122.25V179.75"></path><path class="centre" d="M86 151H282.80357142857144"></path><g><path class="dimension" d="M137.375 105L137.375 75M268.80357142857144 105L268.80357142857144 75"></path><path class="dimension" d="M137.375 75L268.80357142857144 75" marker-start="url(#bn-dim-21)" marker-end="url(#bn-dim-21)"></path><text class="label" x="203.08928571428572" y="68" text-anchor="middle">L 2″</text></g><g><path class="dimension" d="M268.80357142857144 122.25L295.80357142857144 122.25M268.80357142857144 179.75L295.80357142857144 179.75"></path><path class="dimension" d="M295.80357142857144 122.25L295.80357142857144 179.75" marker-start="url(#bn-dim-21)" marker-end="url(#bn-dim-21)"></path><text class="label" x="295.80357142857144" y="144" text-anchor="middle" transform="rotate(-90 295.80357142857144 144)">7/8"-9 UNC-2A</text></g><polygon class="outline" points="518,151 495,190.83716857408416 449,190.8371685740842 426,151 449,111.16283142591584 495,111.16283142591583"></polygon><path class="centre" d="M414 151H530"></path><path class="centre" d="M472 93V209"></path><text class="viewlabel" x="170" y="259" text-anchor="middle">side view</text><text class="viewlabel" x="468" y="259" text-anchor="middle">end view</text><text class="sheet-title" x="32" y="296">Inch stainless F593·F594 7/8"-9</text><text class="sheet-note" x="32" y="312">ASME B18.2.1 · unit in · reference only, not for manufacture</text></svg>
