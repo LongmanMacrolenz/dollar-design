@@ -161,7 +161,7 @@ def note_html_en(n, by, info):
             + f'<p class="byline">{EN["by"]} <b>{EN["role"]}</b> · <time datetime="{n["date"]}">{dates}</time></p>'
             + markdown(n["body"])
             + f'<section class="note-basis"><h2>{EN["basis"]}</h2><p>{EN["basis_p"]}</p><div class="chips">{basis}</div><p>{EN["docs"]}: {e(" · ".join(srcs))}</p><p>{EN["disclaim"]}</p></section>'
-            + f'<div class="note-cta"><p><b>{EN["cta_h"]}</b> {EN["cta_p"]}</p><a class="cta" href="/en/#rfq">{EN["cta"]}</a></div>'
+            + f'<div class="note-cta"><p><b>{EN["cta_h"]}</b> {EN["cta_p"]}</p><a class="cta" href="/en/rfq">{EN["cta"]}</a></div>'
             + '</article></div></main>' + en_footer(info))
     return document(f'{n["title"]} | Boltnote engineer notes', n["desc"], path, body, crumbs, extra=[article], main_entity=article["@id"], lang="en").replace("</style>", NOTE_CSS + "</style>", 1)
 
@@ -173,7 +173,7 @@ def index_html_en(notes, info):
             + '<div class="product-intro"><p class="eyebrow">ENGINEER NOTES</p><h1>Engineer notes</h1>'
             + '<p>How a single specification line from an RFQ is read, what is asked back, and how it is split between the quotation and the C&amp;D list. Figures are only those recorded with their sources in the glossary.</p></div>'
             + f'<ul class="note-list">{items}</ul>'
-            + '<div class="product-actions"><a class="cta" href="/en/#rfq">Send a BOM / RFQ →</a><a href="/en/lib/">Glossary</a><a href="/en/tables/">Dimension tables</a></div>'
+            + '<div class="product-actions"><a class="cta" href="/en/rfq">Send a BOM / RFQ →</a><a href="/en/lib/">Glossary</a><a href="/en/tables/">Dimension tables</a></div>'
             + "</div></main>" + en_footer(info))
     return document("Engineer notes: reading bolting specifications | Boltnote", "How a mechanical engineer reads, questions and quotes the bolting specifications found in RFQs and BOMs.", "en/notes/", body, [("Home", "/en/"), ("Engineer notes", "/en/notes/")], True, lang="en").replace("</style>", NOTE_CSS + "</style>", 1)
 

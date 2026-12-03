@@ -8,7 +8,7 @@
   site/en/tables.json    규격표 열 이름·범위 문구 {labels: {한국어: 영어}, texts: {한국어: 영어}}
   site/en/guide.json     규격 사전 주제·읽기 경로 제목과 설명
 번역 자료에 빠진 문장이 있으면 빌드가 멈춘다 (영문 쪽에 한국어가 섞여 나가지 않게). tools/check_search.py가 영문 쪽 한글 잔존도 막는다.
-재고·가격·납기 약속, 후기·인증, 회사·출처 사이트 이름, 지어낸 숫자는 한국어 쪽과 마찬가지로 쓰지 않는다. 납품은 국내(한국), 견적은 원화(KRW).
+재고·가격·납기 약속, 후기·인증, 회사·출처 사이트 이름, 지어낸 숫자는 한국어 쪽과 마찬가지로 쓰지 않는다. 국내 고객은 원화(KRW), 해외 고객은 USD(EXW·FOB) 견적(대표 결정 2026-12-04).
 """
 import html
 import json
@@ -86,7 +86,7 @@ def lib_sub(x):
     return x.get("en") or LIBT[x["id"]]["en_title"]
 
 
-CTA = '<a class="cta" href="/en/#rfq">Send a BOM or RFQ →</a>'
+CTA = '<a class="cta" href="/en/rfq">Send a BOM or RFQ →</a>'
 NOTE_REF = "Reference rendering · not a product photo"
 
 
@@ -96,8 +96,8 @@ def strip_html(info):
              if info.get("kakaoChat") else "")
     return ('<aside class="bn-strip" aria-label="Contact Boltnote"><div class="w">'
             '<p class="bn-strip-line"><img src="/brand/boltnote-mark.svg" width="34" height="34" alt="">Boltnote · fasteners for plants in Korea</p>'
-            '<p class="bn-strip-lead"><b>Send your BOM or RFQ as it is.</b> We check the specification and the supplier; quotations are in KRW for delivery within Korea.</p>'
-            f'<p class="bn-strip-actions"><a class="bn-strip-btn" href="/en/#rfq">Send a BOM or RFQ <span aria-hidden="true">→</span></a>{kakao}</p>'
+            '<p class="bn-strip-lead"><b>Send your BOM or RFQ as it is.</b> We check the specification and the supplier; quotations in KRW for Korea, or in USD on EXW / FOB terms for overseas buyers.</p>'
+            f'<p class="bn-strip-actions"><a class="bn-strip-btn" href="/en/rfq">Send a BOM or RFQ <span aria-hidden="true">→</span></a>{kakao}</p>'
             '</div></aside>')
 
 
@@ -165,7 +165,7 @@ def table_page(id, f, t, ctx):
             + drawing_html(id, "en") +
             '<div class="product-grid"><article><h2 id="table">Dimensions</h2>' + table
             + (f'<p class="tbl-extra">{e(extra)}</p>' if extra else "")
-            + f'<div class="tbl-quote"><p><b>Need {e(name)} to this standard?</b> Send the BOM or drawing as it is. We check against the applicable standard and then quote in KRW for delivery within Korea.</p>{CTA}</div>'
+            + f'<div class="tbl-quote"><p><b>Need {e(name)} to this standard?</b> Send the BOM or drawing as it is. We check against the applicable standard and then quote in KRW for Korea, or in USD (EXW / FOB) for overseas buyers.</p>{CTA}</div>'
             + (f'<h2>About this item</h2><p>{e(use)}</p>' if use else "")
             + '<h2 id="basis-detail">Basis and limits of this table</h2><ul class="f">' + "".join(f"<li>{e(x)}</li>" for x in limits) + "</ul>"
             + '<h2>Sizes or lengths not in the table</h2><p>Send the BOM or drawing as it is. We check the required dimensions against the applicable standard before quoting.</p></article>'
@@ -228,7 +228,7 @@ def product_page(id, f, ctx):
     title = f"{name} specifications and quotation | Boltnote"
     if len(title) > 70:
         title = f"{name} | Boltnote"
-    desc = compact(f"Buying guide for {name}: applicable standards, what to specify, and how to send a BOM or RFQ for a quotation in KRW (delivery within Korea).")
+    desc = compact(f"Buying guide for {name}: applicable standards, what to specify, and how to send a BOM or RFQ for a quotation in KRW or USD.")
     image = image_for(id, ctx["shapes"])
     visual = (f'<figure><img src="{image}" width="576" height="432" alt="{e(name)} reference 3D shape" fetchpriority="high">'
               f'<figcaption>{NOTE_REF}<br>Dimensions, material and surface treatment are confirmed against your specification.</figcaption></figure>') if image else ""
@@ -299,7 +299,7 @@ def listing_page(ctx, category=None):
             '<nav class="category-nav" aria-label="Product groups">' + "".join(f'<a class="chip" href="/en/products/category/{t["id"]}">{e(t["en"])}</a>' for t in tiles) + "</nav>"
             '<p class="product-note">Items are grouped as core families, conditionally sourced items, and items reviewed from the standard text or drawing. Counts are a browsing aid, not a stock or supply commitment; availability and lead time are confirmed in the quotation.</p>'
             f'<p class="product-note">{NOTE_REF}</p>' + "".join(sections) + "</div></main>" + strip_html(ctx["info"]) + en_footer(ctx["info"]))
-    return finish(f"{label}: buying guides, standards, quotation | Boltnote", compact(f"{label}: specifications and buying checks per item. Send your BOM, notes or RFQ in English; quoted in KRW for delivery within Korea."),
+    return finish(f"{label}: buying guides, standards, quotation | Boltnote", compact(f"{label}: specifications and buying checks per item. Send your BOM, notes or RFQ in English; quoted in KRW or USD (EXW / FOB)."),
                   path, body, crumbs, collection=True)
 
 

@@ -135,7 +135,7 @@ def main():
         assert "noindex" not in doc.meta.get("robots", ""), file
         assert doc.ld, f"Missing structured data: {file}"
         if en_page:
-            assert "/en/#rfq" in doc.links or file.name == "index.html" and file.parent.name == "en", f"Missing English inquiry link: {file}"
+            assert "/en/rfq" in doc.links or file.name == "index.html" and file.parent.name == "en", f"Missing English inquiry link: {file}"
         elif file != files[0]:   # 정적 페이지(사전·제품)는 끝의 볼트노트 띠에 문의 길 두 개를 둔다: 사이트 안의 Sales 화면과 카카오톡 채널
             assert "/#list" in doc.links and (not kakao or kakao in doc.links), f"Missing inquiry links: {file}"
         for href in [*doc.links, *doc.images]:
