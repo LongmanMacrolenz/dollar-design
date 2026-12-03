@@ -44,10 +44,20 @@ EN_CSS = """
 .en-sheet .res{margin-top:16px;padding-top:14px;border-top:1px solid var(--hair-2)}.en-sheet .res b{display:block}.en-sheet .res small{color:var(--ink-3);font-size:12.5px}.en-sheet .disc{font-size:12px;color:var(--ink-3);margin:12px 0 0}
 .en-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 10px}.en-tiles a{display:block;padding:18px;border:1px solid var(--hair-2);border-radius:12px;background:var(--sheet);text-decoration:none}
 .en-tiles b{display:block;font-size:17px;color:var(--ink-1,#1d2330)}.en-tiles span{display:block;font-size:13px;color:var(--ink-3);margin-top:4px}
+.en-ptiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:24px 0 10px;padding:0;list-style:none}
+.en-ptiles a{display:block;text-decoration:none;color:inherit}.en-pvis{display:block;aspect-ratio:1;background:#f3f4f4 url('/media/boltnote-lineup.webp') no-repeat;background-size:300% 200%;border-radius:4px}
+.en-pv-bolt{background-position:0 0}.en-pv-nut{background-position:50% 0}.en-pv-washer{background-position:100% 0}.en-pv-stud{background-position:0 100%}.en-pv-pin{background-position:50% 100%}.en-pv-rivet{background-position:100% 100%}
+.en-ptop{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);margin:12px 0 4px}.en-ptiles h3{font-size:18px;margin:0}.en-pdesc{display:block;font-size:13px;color:var(--ink-2);margin:6px 0 10px}.en-plink{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;border-top:1px solid var(--hair-2);padding-top:10px}
+.en-colls{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;border-top:1px solid var(--hair-2);border-bottom:1px solid var(--hair-2);padding:12px 0;margin:18px 0 0;font-size:13.5px}.en-colls span{color:var(--ink-3)}.en-colls a{font-weight:700;text-decoration:none}
+.en-dark{background:#0e1319;color:#dfe5ea;padding:56px 0;margin-top:48px}.en-dark h2{color:#fff}.en-dark .sub{color:#aab5bf}.en-dark .en-steps li{background:#151c24;border-color:#26303a;color:#dfe5ea}
+.en-card{background:#fff;color:#1b2129;border-radius:6px;padding:22px 24px;box-shadow:0 20px 40px rgba(0,0,0,.35);border-left:6px solid #F15A38}.en-card .row{display:flex;justify-content:space-between;align-items:center}.en-card small{font-size:11px;letter-spacing:.1em;color:#7a8590}
+.en-card .who{margin:14px 0 4px;font-size:13px;color:#555}.en-card .nm{font-size:22px;font-weight:800}.en-card .en-mail{background:none;color:#1b2129;padding:0;min-height:0;border-radius:0}.en-card .mail{display:block;margin:14px 0;font-size:20px;font-weight:800;user-select:all;overflow-wrap:anywhere}
+.en-card .bar{display:block;background:#F15A38;color:#10151B;font-weight:800;padding:12px 14px;border-radius:4px;text-decoration:none}.en-card a.ghost{color:#1b2129;border-color:#b9c0c8}.en-card .note{font-size:12.5px;color:#555;margin:10px 0 0}
+.en-fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:6px 0 10px}.en-fcols b{display:block;margin-bottom:6px}.en-fcols a{display:block;font-size:13px;margin:3px 0}
 .en-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin:14px 0 0}.en-links a{font-weight:700}
 .en-contact .ghost{color:#10151B;border-color:#8a96a2}.en-contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 .en-about{display:grid;gap:0;border-top:1px solid var(--hair-2);margin-top:18px}.en-about>div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair-2);font-size:14.5px}.en-about .lab{font-weight:800}
-@media(max-width:860px){.en-grid,.en-hero2 .grid,.en-review,.en-contact{grid-template-columns:minmax(0,1fr)}.en-tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.en-strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.en-strip>*{border-left:0;padding-left:0}.en-about>div{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:860px){.en-ptiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.en-fcols{grid-template-columns:minmax(0,1fr)}.en-grid,.en-hero2 .grid,.en-review,.en-contact{grid-template-columns:minmax(0,1fr)}.en-tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.en-strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.en-strip>*{border-left:0;padding-left:0}.en-about>div{grid-template-columns:minmax(0,1fr);gap:4px}}
 """
 
 
@@ -64,7 +74,7 @@ def header(on: str = ""):
     """한국어 머리(site/build_lib.py header)와 같은 메뉴 순서·같은 단추. 영문 쪽은 규격표·제품·사전·노트가 /en/ 아래 짝이다."""
     nav = [("/en/products/", "Products", "products"), ("/en/tables/", "Dimension tables", "tables"), ("/en/#rfq", "Sales", ""), ("/en/lib/", "Glossary", "lib"), ("/en/notes/", "Notes", "notes"), ("/en/ads/", "Advertise", "ads"), ("/en/#about", "About", "")]
     return ('<header><div class="w"><a class="brand" href="/en/" aria-label="Boltnote home (English)">' + MARK + '</a>'
-            '<nav class="top" aria-label="Main">' + "".join('<a href="%s"%s>%s</a>' % (h, ' class="on" aria-current="page"' if k == on else "", t) for h, t, k in nav) + '</nav>'
+            '<nav class="top" aria-label="Main">' + "".join('<a href="%s"%s>%s</a>' % (h, ' class="on" aria-current="page"' if k and k == on else "", t) for h, t, k in nav) + '</nav>'
             '<nav class="lang" aria-label="Language"><a href="@@KO@@" lang="ko" hreflang="ko" title="한국어">KO</a> · <b aria-current="true">EN</b></nav>'
             '<a class="cta" href="/en/#rfq">Send an RFQ →</a></div></header>')
 
@@ -79,8 +89,11 @@ def brand_strip(info):
 
 
 def footer(info):
-    return (brand_strip(info) + '<footer><div class="w"><a class="brand" href="/" aria-label="Boltnote home">' + MARK + '</a>'
-            f'<div class="r"><span><b>Boltnote (볼트노트)</b> · fastener quotation and supply, Republic of Korea</span>'
+    cols = ('<div class="en-fcols"><div><b>Quotation</b><a href="/en/#contact">Send an RFQ</a><a href="/en/products/">Products</a><a href="/en/ads/">Advertise</a></div>'
+            '<div><b>Collections</b><a href="/en/products/category/stud">Plant bolting</a><a href="/en/products/category/pin">Pump overhaul fasteners</a><a href="/en/products/category/stud">Flange bolt sets</a></div>'
+            '<div><b>Drawings &amp; specs</b><a href="/en/lib/">Glossary</a><a href="/en/tables/">Dimension tables</a><a href="/en/notes/">Engineer notes</a></div></div>')
+    return (brand_strip(info) + '<footer><div class="w"><a class="brand" href="/" aria-label="Boltnote home">' + MARK + '</a>' + cols
+            + f'<div class="r"><span><b>Boltnote (볼트노트)</b> · fastener quotation and supply, Republic of Korea</span>'
             + (f'<span>Business registration no. {e(info["bizNo"])}</span>' if info["bizNo"] else "") + '</div>'
             f'<div class="r"><span>E-mail {e(info["rfq"])}</span>' + (f'<span>Phone {e(info["tel"])} (weekdays 09:00–18:00 KST)</span>' if info["tel"] else "")
             + '<span>Hosting: Cloudflare, Inc. (USA)</span></div>'
@@ -103,7 +116,9 @@ def build():
            "Attachments: [BOM .xlsx / drawing / photo]")
     from catalog import catalog as _cat
     n_items = len(families)
-    tile_cards = "".join(f'<a href="/en/products/category/{t["id"]}"><b>{e(t["en"])}</b><span>{sum(1 for f in families.values() if f["t"] == t["id"])} product guides</span></a>' for t in tiles)
+    count = lambda t: sum(1 for f in families.values() if f["t"] == t["id"])
+    subs = lambda t: " · ".join(re.sub(r" \(.*?\)", "", x["en"]) for x in t["subs"][:3])
+    tile_cards = "".join(f'<li><a href="/en/products/category/{t["id"]}"><span class="en-pvis en-pv-{t["id"]}" role="img" aria-label="{e(t["en"])}, reference rendering"></span><span class="en-ptop"><span>0{i + 1}</span><span>{count(t)} items</span></span><h3>{e(t["en"])}</h3><span class="en-pdesc">{e(subs(t))}</span><span class="en-plink">View products <span aria-hidden="true">↗</span></span></a></li>' for i, t in enumerate(tiles))
     body = (header() + '<main style="padding-top:0">'
             # hero (한국어 홈 첫 화면과 같은 구성: 제목·소개·단추·그림·띠)
             '<section class="en-hero2"><div class="w"><div class="grid"><div>'
@@ -138,19 +153,25 @@ def build():
             # 02 products
             '<section class="en-sec"><p class="k">02 / FASTENER COLLECTION</p><h2>Start with the part you need.</h2>'
             '<p class="sub">Industrial fasteners in metric and inch standards. Check the item that fits the shape and the use.</p>'
-            f'<div class="en-tiles">{tile_cards}</div>'
+            f'<ul class="en-ptiles" role="list">{tile_cards}</ul>'
             '<p class="en-note">Reference renderings of each group, not product photos. Check dimensions, material and finish per item.</p>'
+            '<nav class="en-colls" aria-label="Find by use"><span>Find by use</span><a href="/en/products/category/stud">Plant bolting (ASME · ASTM) ↗</a><a href="/en/products/category/pin">Pump overhaul fasteners ↗</a><a href="/en/products/category/stud">Flange bolt sets (KS · JIS) ↗</a></nav>'
             f'<nav class="en-links" aria-label="Resources"><a href="/en/products/">All products →</a><a href="/en/lib/">Glossary ↗</a><a href="/en/tables/">Dimension tables ↗</a><a href="/en/notes/">Engineer notes →</a></nav></section>'
             # 03 contact (한국어 홈의 「지금 가지고 계신 자료로 시작하세요」)
-            '<section class="en-sec" id="contact"><div class="en-contact"><div><p class="k">03 / START WITH YOUR LIST</p><h2>Start with<br>the documents you have.</h2>'
+            '</div><section class="en-dark" id="contact"><div class="w"><div class="en-contact"><div><p class="k">03 / START WITH YOUR LIST</p><h2>Start with<br>the documents you have.</h2>'
             '<p class="sub">BOMs, RFQs, drawings and photos, as they are. No need to send the same request to several places.</p>'
             '<ol class="en-steps"><li><b>Check the documents</b> — each line is read, and missing specifications are asked in one go.</li>'
             '<li><b>Confirm with suppliers</b> — once we have your answers, we confirm the conditions with suppliers.</li>'
-            '<li><b>Quotation</b> — confirmed conditions go on the quotation; unconfirmed conditions and deviations go on the C&amp;D list. Lines we cannot supply are listed with the reason.</li></ol></div>'
-            f'<div><h2 style="font-size:20px">Where to send it</h2><div class="en-actions"><span class="en-mail" title="Select to copy">{e(info["rfq"])}</span>{kakao}</div>'
-            f'<p class="en-note">Weekdays 09:00–18:00 KST. Up to 20 lines are quoted within {days} business day{"s" if days > 1 else ""}; for longer lists we tell you the reply date first.</p>'
-            '<h2 style="font-size:20px;margin-top:22px">RFQ example</h2><p class="en-note">Copy it into your own e-mail and replace the brackets. Your existing format is fine too.</p>'
-            f'<pre class="en-rfq">{e(rfq)}</pre></div></div></section>'
+            '<li><b>Quotation</b> — confirmed conditions go on the quotation; unconfirmed conditions and deviations go on the C&amp;D list. Lines we cannot supply are listed with the reason.</li></ol>'
+            '<p style="margin-top:16px"><a href="#rfq-example" style="color:#fff;font-weight:700">RFQ example ↗</a></p></div>'
+            f'<div class="en-card"><div class="row"><img src="/brand/boltnote-logo.svg" alt="Boltnote" height="24"><small>SALES · RFQ</small></div>'
+            f'<p class="who">Where to send your list</p><div class="nm">Park Sejung <small style="letter-spacing:0;font-size:12px">Owner · specification review &amp; quotation</small></div>'
+            f'<span class="mail en-mail" title="Select to copy">{e(info["rfq"])}</span>'
+            f'<span class="bar">E-mail your BOM, RFQ, drawing or photo</span>'
+            f'<p class="note">Weekdays 09:00–18:00 KST. Up to 20 lines are quoted within {days} business day{"s" if days > 1 else ""}; for longer lists we tell you the reply date first.</p>'
+            f'<div class="en-actions" style="margin-top:12px">{kakao}</div></div></div></div></section><div class="w">'
+            '<section class="en-sec" id="rfq-example"><h2 style="font-size:22px">RFQ example</h2><p class="sub">Copy it into your own e-mail and replace the brackets. Your existing format is fine too.</p>'
+            f'<pre class="en-rfq">{e(rfq)}</pre></section>'
             # About (한국어 「회사 소개」)
             '<section class="en-sec" id="about"><p class="k">ABOUT</p><h2>About Boltnote</h2><div class="en-about">'
             + (f'<div><span class="lab">Who</span><span>Park Sejung, mechanical engineer, {e(years)} years in rotating equipment. A one-person business, so the owner personally looks at every quoted line.</span></div>' if years and info.get("owner") else "")
