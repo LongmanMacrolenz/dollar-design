@@ -43,18 +43,19 @@ function shapeFigHtml(id, name, look, hasTabs) {
 // 도면 칸(.dbox)은 그대로 두고 탭 상자로 옮기기만 하므로, 호칭·길이를 바꿀 때 다시 그리는 코드는 그대로 동작한다.
 // 처음 보는 화면은 늘 3D, 한 번 2D를 고르면 그 방문 동안은 품목을 옮겨도 2D로 연다 (저장하지 않음).
 // 품목 페이지(#c-)는 도면이 없어도 2D 칸이 있다(v7_iadraw.js의 안내 칸). 그래서 3D가 있는 모든 품목에 탭이 생긴다.
-state.shapeTab = '3d';
+state.shapeTab = '';   // 대표 결정 2026-12-04: 품목을 열면 치수 도면이 바로 보이게. 고른 탭이 없으면 도면이 있을 때 2D, 없을 때 3D
 function shapeTabs(slot) {
   const box = slot.nextElementSibling;
   if (!box || !box.classList.contains('dbox') || slot.closest('.shp-tabs')) return;
   const w = document.createElement('div'); w.className = 'shp-tabs';
-  w.innerHTML = '<div class="shp-tb" role="group" aria-label="보기 방식"><button type="button" class="shp-tab" data-shp-tab="3d">3D 형상</button><button type="button" class="shp-tab" data-shp-tab="2d">2D 치수 도면</button></div>';
+  w.innerHTML = '<div class="shp-tb" role="group" aria-label="보기 방식"><button type="button" class="shp-tab" data-shp-tab="2d">2D 치수 도면</button><button type="button" class="shp-tab" data-shp-tab="3d">3D 형상</button></div>';
   slot.before(w); w.append(slot, box);
 }
 // 탭 상자의 보임·숨김을 지금 상태(state.shapeTab)와 3D 유무에 맞춘다
 function shapeTabApply(w) {
   const slot = w.querySelector('#shp-slot'), box = w.querySelector('.dbox'), has3d = !!slot && !!slot.innerHTML.trim();
-  const tab = has3d ? state.shapeTab : '2d';
+  const hasDw = !!box && !!box.querySelector('svg.dw');
+  const tab = has3d ? (state.shapeTab || (hasDw ? '2d' : '3d')) : '2d';
   w.dataset.tab = tab; w.classList.toggle('only2d', !has3d);
   if (slot) slot.hidden = tab !== '3d';
   if (box) box.hidden = tab !== '2d';

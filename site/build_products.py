@@ -128,10 +128,10 @@ def drawing_html(id, lang="ko"):
     if not d:
         return ""
     if lang == "en":
-        return (f'<section class="product-dwg"><h2>2D dimension drawing</h2><figure><img src="/media/dwg/{id}-en.svg" width="560" height="250" loading="lazy" alt="2D dimension drawing, size {e(d["size"])}">'
-                f'<figcaption>Shown for size {e(d["size"])}. Values only where checked against the source; other sizes are confirmed in the quotation. Reference drawing, not for manufacture.</figcaption></figure></section>')
-    return (f'<section class="product-dwg"><h2>2D 치수 도면</h2><figure><img src="/media/dwg/{id}.svg" width="560" height="250" loading="lazy" alt="호칭 {e(d["size"])} 2D 치수 도면">'
-            f'<figcaption>호칭 {e(d["size"])} 기준. 원문 대조 값만 그렸습니다. 다른 호칭은 <a href="/#c-{id}">2D 도면·사양 선택</a>에서 보거나 견적 때 확인합니다. 참고 도면이며 제작 도면이 아닙니다.</figcaption></figure></section>')
+        return (f'<section class="product-dwg"><h2>2D dimension drawing</h2><figure><img src="/media/dwg/{id}-en.svg" width="560" height="250" loading="lazy" alt="{e(d["en"])}">'
+                f'<figcaption>{e(d["en"])}. Shown for one typical size; values only where checked against the source. Other sizes are confirmed in the quotation. Reference drawing, not for manufacture.</figcaption></figure></section>')
+    return (f'<section class="product-dwg"><h2>2D 치수 도면</h2><figure><img src="/media/dwg/{id}.svg" width="560" height="250" loading="lazy" alt="{e(d["ko"])}">'
+            f'<figcaption>{e(d["ko"])}. 대표 호칭 하나로 그렸고 원문 대조 값만 썼습니다. 다른 호칭은 <a href="/#c-{id}">2D 도면·사양 선택</a>에서 보거나 견적 때 확인합니다. 참고 도면이며 제작 도면이 아닙니다.</figcaption></figure></section>')
 
 
 def image_for(id, shapes):

@@ -2462,7 +2462,7 @@ function drawStud(size, lenTxt, f = null) {
   const ser = d > 1 ? '8UN' : 'UNC';
   b += `<path class="dl" d="M${r2(xb - 6)} ${r2(cy + dd / 2 - 2)}L${r2(xb + 14)} ${r2(cy + e * sc / 2 + 18)}H${r2(Math.min(W - 10, xb + 120))}" marker-start="url(#${P})"/><text class="dt" x="${r2(Math.min(W - 10, xb + 120))}" y="${r2(cy + e * sc / 2 + 34)}" text-anchor="end">${fmtIn(size)} ${ser}-2A</text>`;
   b += `<text class="ds" x="${r2((n1 + n2 + m * sc) / 2)}" y="${r2(cy + e * sc / 2 + 20)}" text-anchor="middle">헤비너트 2개 (ASME B18.2.2)</text>`;
-  return `<svg class="dw" viewBox="0 0 ${W} ${H}" role="img" aria-label="스터드볼트 ${fmtIn(size)} 길이 ${esc(lenTxt)}인치, 헤비너트 2개"><defs>${marker(P)}</defs>${b}<text class="cap" x="${W - 8}" y="${H - 8}" text-anchor="end">${ats ? 'ASME B18.31.2 스터드' : 'ASME B16.5 스터드'} · 단위 in · 비례 없음</text></svg>`;
+  return `<svg class="dw" viewBox="0 0 ${W} ${H}" role="img" aria-label="스터드볼트 ${esc(fmtIn(size))} 길이 ${esc(lenTxt)}인치, 헤비너트 2개"><defs>${marker(P)}</defs>${b}<text class="cap" x="${W - 8}" y="${H - 8}" text-anchor="end">${ats ? 'ASME B18.31.2 스터드' : 'ASME B16.5 스터드'} · 단위 in · 비례 없음</text></svg>`;
 }
 function drawInch(f, size, lenTxt) {
   if (f.stud) return drawStud(size, lenTxt, f);
