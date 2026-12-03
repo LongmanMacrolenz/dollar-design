@@ -373,7 +373,7 @@ def main() -> None:
     urls += [SITE_URL + "en/" + u[len(SITE_URL):] for u in urls[:-1] if u != SITE_URL]   # 영문 쪽 (site/build_en_site.py)
     from build_notes import note_urls   # 엔지니어 노트는 한국어 쪽만 (site/build_notes.py)
     urls += note_urls()
-    urls.append(SITE_URL + "en/rfq")   # 영문 견적 요청 (site/build_en.py rfq_page)
+    urls += [SITE_URL + "en/rfq", SITE_URL + "en/bom"]   # 영문 견적 요청·BOM 읽기 (site/build_en.py)
     from build_ads import ads_urls   # 광고 문의 (site/build_ads.py)
     urls += ads_urls()
     (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
