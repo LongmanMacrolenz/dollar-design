@@ -91,6 +91,7 @@ EXTRA_CSS = """
 .category-nav{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.product-category{scroll-margin-top:24px;margin:32px 0 52px}.product-category h2{font-size:24px}.product-count{font-size:13px;color:var(--ink-3)}
 .product-search{max-width:720px;margin:24px 0}.product-search label{font-weight:700}.product-search p{font-size:13px;color:var(--ink-3)}
 .product-note{color:var(--ink-2);font-size:14px}.product-intro{max-width:800px}.product-intro p{font-size:17px;color:var(--ink-2)}
+.product-dwg{margin:0 0 30px}.product-dwg figure{margin:0;border:1px solid var(--hair-2);border-radius:10px;background:#fff;padding:12px}.product-dwg img{width:100%;max-width:760px;height:auto;display:block;margin:auto}.product-dwg figcaption{font-size:12.5px;color:var(--ink-3);margin-top:8px}
 .rfq-example{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;background:#edf0f4;padding:18px;border-radius:8px}
 @media(max-width:860px){.product-hero,.product-grid{grid-template-columns:minmax(0,1fr)}.product-hero{gap:20px}.product-hero figure{max-width:640px}.product-hero figure img{max-width:400px}}
 """
@@ -111,6 +112,26 @@ def document(title, description, path, body, crumbs, collection=False, extra=Non
         *(extra or []),
     ]}
     return page(title, description, path, body, ld, lang=lang).replace("</style>", EXTRA_CSS + "</style>", 1)
+
+
+DWG_INDEX = None
+
+
+def drawing_html(id, lang="ko"):
+    """홈 앱의 품목 2D 도면을 정적 SVG로 옮긴 것(tools/render_drawings.mjs → docs/media/dwg/)이 있으면 그림 칸을 만든다. 없으면 빈 문자열.
+    도면 값은 원문 대조 행만 쓰므로(app/SOURCE_RULE.md) 앱이 도면을 그리지 않는 품목은 여기서도 나오지 않는다."""
+    global DWG_INDEX
+    if DWG_INDEX is None:
+        f = DOCS / "media/dwg/index.json"
+        DWG_INDEX = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    d = DWG_INDEX.get(id)
+    if not d:
+        return ""
+    if lang == "en":
+        return (f'<section class="product-dwg"><h2>2D dimension drawing</h2><figure><img src="/media/dwg/{id}-en.svg" width="560" height="250" loading="lazy" alt="2D dimension drawing, size {e(d["size"])}">'
+                f'<figcaption>Shown for size {e(d["size"])}. Values only where checked against the source; other sizes are confirmed in the quotation. Reference drawing, not for manufacture.</figcaption></figure></section>')
+    return (f'<section class="product-dwg"><h2>2D 치수 도면</h2><figure><img src="/media/dwg/{id}.svg" width="560" height="250" loading="lazy" alt="호칭 {e(d["size"])} 2D 치수 도면">'
+            f'<figcaption>호칭 {e(d["size"])} 기준. 원문 대조 값만 그렸습니다. 다른 호칭은 <a href="/#c-{id}">2D 도면·사양 선택</a>에서 보거나 견적 때 확인합니다. 참고 도면이며 제작 도면이 아닙니다.</figcaption></figure></section>')
 
 
 def image_for(id, shapes):
@@ -180,6 +201,7 @@ def product_html(id, f, families, tiles, paths, library, shapes, info):
             + f'<h1>{e(name)}</h1><p class="product-en" lang="en">{e(f["en"])}</p>'
             + f'<div class="product-meta"><span>{TIERS[f["p"]]}</span><span>{SYSTEM[f["sys"]]} 표기 확인</span></div>{aka}<p class="lead">{e(public_label(intro))}</p>'
             + f'<div class="product-actions"><a class="cta" href="/#list">BOM·RFQ로 Sales 문의 →</a><a href="/#c-{id}">2D 도면·사양 선택 보기 ↗</a></div></div>{visual}</section>'
+            + drawing_html(id)
             + '<div class="product-grid"><article><h2>적용 규격·구매 시 구분할 표기</h2>'
             + '<p class="product-note">아래 규격은 같은 치수·요건을 보장하는 대체 규격 목록이 아닙니다. BOM의 규격과 판본, 도면 요구를 기준으로 대조합니다.</p>'
             + f'<table><caption class="sr">{e(name)} 카탈로그 규격 표기</caption><thead><tr><th>기관·기준</th><th>규격과 적용 범위</th></tr></thead><tbody>{standards}</tbody></table>'

@@ -17,7 +17,7 @@ import re
 
 from build_lib import page, site_info, MARK, KAKAO_MARK, CHECKED, GUIDE, STL, KIND_ORDER
 from build_en import header as en_header, footer as en_footer, EN_CSS
-from build_products import document, image_for, TIERS_EN, SYSTEM_EN, QUESTIONS_EN, TITLE_NAMES
+from build_products import document, image_for, drawing_html, TIERS_EN, SYSTEM_EN, QUESTIONS_EN, TITLE_NAMES
 from build_tables import TABLE_CSS, cell
 from catalog import catalog, declaration, table_data, table_name, TABLE_ALIAS, T2_NOTE, SITE_URL, SITE_REV
 
@@ -162,6 +162,7 @@ def table_page(id, f, t, ctx):
             f'<div class="product-meta"><span>{e(standard)}</span><span>{count} sizes · {e(span)}</span><span>Units {e(unit)}</span></div>'
             f'<p class="lead">Nominal-size dimensions of {e(name)} in one table. Not the standard text: values cross-checked in public sources and arranged in Boltnote’s format, for reference.</p><p class="tbl-facts">{e(facts)}</p>'
             f'<div class="product-actions">{CTA}<a href="/en/products/{slug}">Buying guide</a></div></div>{visual}</section>'
+            + drawing_html(id, "en") +
             '<div class="product-grid"><article><h2 id="table">Dimensions</h2>' + table
             + (f'<p class="tbl-extra">{e(extra)}</p>' if extra else "")
             + f'<div class="tbl-quote"><p><b>Need {e(name)} to this standard?</b> Send the BOM or drawing as it is. We check against the applicable standard and then quote in KRW for delivery within Korea.</p>{CTA}</div>'
@@ -259,6 +260,7 @@ def product_page(id, f, ctx):
             '<section class="product-hero"><div><p class="eyebrow">FASTENER PRODUCT GUIDE</p>'
             f'<h1>{e(name)}</h1><div class="product-meta"><span>{TIERS_EN[f["p"]]}</span><span>Check {SYSTEM_EN[f["sys"]]} designations</span></div>'
             f'<p class="lead">{e(intro)}</p><div class="product-actions">{CTA}</div></div>{visual}</section>'
+            + drawing_html(id, "en") +
             '<div class="product-grid"><article><h2>Applicable standards and designations to distinguish</h2>'
             '<p class="product-note">The standards below are not a list of interchangeable substitutes with the same dimensions and requirements. We compare against the standard and edition in your BOM and the drawing requirements.</p>'
             f'<table><caption class="sr">{e(name)} catalog standard designations</caption><thead><tr><th>Body / basis</th><th>Standard and scope</th></tr></thead><tbody>{standards}</tbody></table>'
