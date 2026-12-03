@@ -95,7 +95,7 @@ def strip_html(info):
     kakao = (f'<a class="bn-strip-btn ghost" href="{e(info["kakaoChat"])}" target="_blank" rel="noopener noreferrer">{KAKAO_MARK}KakaoTalk <span aria-hidden="true">↗</span></a>'
              if info.get("kakaoChat") else "")
     return ('<aside class="bn-strip" aria-label="Contact Boltnote"><div class="w">'
-            '<p class="bn-strip-line"><img src="/brand/boltnote-mark.svg" width="34" height="34" alt="">Boltnote · fasteners for plants in Korea</p>'
+            '<p class="bn-strip-line"><img src="/brand/boltnote-mark.svg" width="34" height="34" alt="">Boltnote · industrial fasteners sourced in Korea, quoted in English</p>'
             '<p class="bn-strip-lead"><b>Send your BOM or RFQ as it is.</b> We check the specification and the supplier; quotations in KRW for Korea, or in USD on EXW / FOB terms for overseas buyers.</p>'
             f'<p class="bn-strip-actions"><a class="bn-strip-btn" href="/en/rfq">Send a BOM or RFQ <span aria-hidden="true">→</span></a>{kakao}</p>'
             '</div></aside>')
@@ -345,9 +345,13 @@ def lib_page(x, ctx):
              + (f'<span class="st">{e(status.split(" ")[0])}</span>' if status and not is_current else ""))
     title_x = lib_title(x)
     sub = lib_sub(x)
-    page_title = f"{title_x} · {sub} | Boltnote standards glossary" if sub and sub != title_x else f"{title_x} | Boltnote standards glossary"
-    if len(page_title) > 110:
-        page_title = f"{title_x} | Boltnote standards glossary"
+    # 검색 결과 제목: 부제가 같은 말로 시작하면 한 번만, 길면 꼬리를 "| Boltnote"로 (구글이 60자 남짓에서 자른다)
+    words = lambda s: re.findall(r"[a-z0-9]+", s.lower())
+    same = not sub or sub == title_x or words(sub)[:2] == words(title_x)[:2]
+    base = title_x if same else f"{title_x} · {sub}"
+    page_title = f"{base} | Boltnote standards glossary" if len(base) <= 38 else f"{base} | Boltnote"
+    if len(page_title) > 78:
+        page_title = f"{title_x} | Boltnote"
     crumbs = [("Home", "/en/"), ("Standards glossary", "/en/lib/"), (topic_en["title"], f'/en/lib/#topic-{topic["id"]}'), (title_x, f'/en/lib/{x["id"]}')]
     eq = x.get("eq") or []
     eqn = tr.get("eq_notes", [])

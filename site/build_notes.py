@@ -95,7 +95,7 @@ def markdown(text):
 
 
 def note_html(n, by, info):
-    title = f'{n["title"]} | 볼트노트 엔지니어 노트'
+    title = f'{n["title"]} | 볼트노트 엔지니어 노트' if len(n["title"]) <= 30 else f'{n["title"]} | 볼트노트'
     path = "notes/" + n["slug"]
     crumbs = [("홈", "/"), ("엔지니어 노트", "/notes/"), (n["title"], "/" + path)]
     missing = [x for x in n["lib"] if x not in by]
@@ -163,7 +163,7 @@ def note_html_en(n, by, info):
             + f'<section class="note-basis"><h2>{EN["basis"]}</h2><p>{EN["basis_p"]}</p><div class="chips">{basis}</div><p>{EN["docs"]}: {e(" · ".join(srcs))}</p><p>{EN["disclaim"]}</p></section>'
             + f'<div class="note-cta"><p><b>{EN["cta_h"]}</b> {EN["cta_p"]}</p><a class="cta" href="/en/rfq">{EN["cta"]}</a></div>'
             + '</article></div></main>' + en_footer(info))
-    return document(f'{n["title"]} | Boltnote engineer notes', n["desc"], path, body, crumbs, extra=[article], main_entity=article["@id"], lang="en").replace("</style>", NOTE_CSS + "</style>", 1)
+    return document(f'{n["title"]} | Boltnote engineer notes' if len(n["title"]) <= 45 else f'{n["title"]} | Boltnote', n["desc"], path, body, crumbs, extra=[article], main_entity=article["@id"], lang="en").replace("</style>", NOTE_CSS + "</style>", 1)
 
 
 def index_html_en(notes, info):

@@ -1,4 +1,4 @@
-"""English page for buyers in Korea who work in English → docs/en/index.html (대표 요청 2026-11-11).
+"""English pages for overseas and English-speaking buyers → docs/en/index.html (대표 요청 2026-11-11).
 
 대상: 한국에 있는 외국계 공장·플랜트·EPC 현장의 엔지니어와 구매 담당. 해외 판매 페이지가 아니다:
 국내 고객은 원화(KRW)·세금계산서, 해외 고객은 USD로 EXW·FOB 조건 견적(대표 결정 2026-12-04, 해외 고객이 주 고객).
@@ -72,7 +72,7 @@ def facts():
 
 def header(on: str = ""):
     """한국어 머리(site/build_lib.py header)와 같은 메뉴 순서·같은 단추. 영문 쪽은 규격표·제품·사전·노트가 /en/ 아래 짝이다."""
-    nav = [("/en/products/", "Products", "products"), ("/en/tables/", "Dimension tables", "tables"), ("/en/rfq", "Sales", "rfq"), ("/en/lib/", "Glossary", "lib"), ("/en/notes/", "Notes", "notes"), ("/en/ads/", "Advertise", "ads"), ("/en/#about", "About", "")]
+    nav = [("/en/products/", "Products", "products"), ("/en/tables/", '<span class="nd">Dimension tables</span><span class="nm">Tables</span>', "tables"), ("/en/rfq", "Sales", "rfq"), ("/en/lib/", "Glossary", "lib"), ("/en/notes/", "Notes", "notes"), ("/en/ads/", '<span class="nd">Advertise</span><span class="nm">Ads</span>', "ads"), ("/en/#about", "About", "")]
     return ('<header><div class="w"><a class="brand" href="/en/" aria-label="Boltnote home (English)">' + MARK + '</a>'
             '<nav class="top" aria-label="Main">' + "".join('<a href="%s"%s>%s</a>' % (h, ' class="on" aria-current="page"' if k and k == on else "", t) for h, t, k in nav) + '</nav>'
             '<nav class="lang" aria-label="Language"><a href="@@KO@@" lang="ko" hreflang="ko" title="한국어">KO</a> · <b aria-current="true">EN</b></nav>'
@@ -241,7 +241,7 @@ def rfq_page(info, days):
             '<div><span>01</span><b>Check the documents</b>Each line is read, and missing specifications and questions are collected and asked in one go.</div>'
             '<div><span>02</span><b>Confirm with suppliers</b>Once we have your answers, we confirm the conditions with suppliers.</div>'
             '<div><span>03</span><b>Quotation</b>Confirmed conditions go on the quotation; unconfirmed conditions and deviations go on the C&amp;D list.</div></section>'
-            '<p class="rq-note">Price, lead time and documents are stated after the supplier confirms. Customers in Korea are quoted in KRW; overseas customers in USD on EXW or FOB terms. See <a href="/en/#about">About Boltnote</a> for how we work.</p>'
+            '<p class="rq-note">Price, lead time and documents are stated after the supplier confirms. Overseas customers are quoted in USD on EXW or FOB terms (Korea); customers in Korea in KRW. See <a href="/en/#about">About Boltnote</a> for how we work.</p>'
             '</div></main>' + footer(info) + RFQ_JS)
     title = "Send an RFQ – BOM, notes or drawings as they are | Boltnote"
     desc = "Send your BOM, RFQ, drawing or photo by e-mail as it is. An engineer reads every line and replies with a quotation and a C&D list."
@@ -257,7 +257,7 @@ def build():
     kakao = (f'<a class="ghost" href="{e(info["kakaoChat"])}" target="_blank" rel="noopener noreferrer">{KAKAO_MARK}KakaoTalk channel ↗</a>'
              if info.get("kakaoChat") else "")
     rfq = ("Subject: RFQ – [project / plant name] – [number of lines] lines\n\n"
-           "Company / plant: [name, site in Korea]\nContact: [name, e-mail, phone]\nDelivery to: [city / site in Korea]   Needed by: [date]\n\n"
+           "Company / plant: [name, country]\nContact: [name, e-mail, phone]\nDelivery: [EXW / FOB Busan, or destination city and country]   Needed by: [date]\n\n"
            "Line | Description | Standard | Size | Grade / material | Finish | Qty\n"
            "1    | Stud bolt w/ 2 heavy hex nuts | ASME B18.31.2 / B18.2.2 | 3/4\"-10UNC x 120 mm | A193 B7 / A194 2H | HDG | 64 sets\n"
            "2    | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]\n\n"
@@ -273,7 +273,7 @@ def build():
             '<section class="en-hero2"><div class="w"><div class="grid"><div>'
             '<p class="eyebrow">BOLTNOTE / INDUSTRIAL FASTENERS</p>'
             '<h1><span>An engineer reads the specification,</span><span>and sources your fasteners.</span></h1>'
-            '<p class="lead">A mechanical engineer reads your BOM and drawings for plants and maintenance in Korea line by line, and returns the supplier-confirmed result as a quotation and a clarification &amp; deviation (C&amp;D) list. '
+            '<p class="lead">A mechanical engineer reads your BOM and drawings line by line, sources each item from manufacturers and suppliers, mainly in Korea, and returns the supplier-confirmed result as a quotation and a clarification &amp; deviation (C&amp;D) list. '
             'Mixed lists of bolts, nuts, washers and special materials, and English RFQs, are accepted as they are.</p>'
             '<div class="en-actions" id="rfq"><a class="en-send" href="/en/rfq">Send a BOM / drawing →</a><a class="ghost" href="/en/tables/">Dimension tables →</a></div>'
             '<p class="inv">Excel, PDF, photos or the e-mail text as it is. No need to reformat anything.</p>'
@@ -324,7 +324,7 @@ def build():
             # About (한국어 「회사 소개」)
             '<section class="en-sec" id="about"><p class="k">ABOUT</p><h2>About Boltnote</h2><div class="en-about">'
             + (f'<div><span class="lab">Who</span><span>Park Sejung, mechanical engineer, {e(years)} years in rotating equipment. A one-person business, so the owner personally looks at every quoted line.</span></div>' if years and info.get("owner") else "")
-            + '<div><span class="lab">How we work</span><span>Business-to-business quotation and supply. An order is placed after the quotation and an e-mail confirmation. We hold no stock; each order is sourced from suppliers in Korea. Customers in Korea are quoted in KRW with Korean tax invoices; overseas customers are quoted in USD on EXW or FOB terms.</span></div>'
+            + '<div><span class="lab">How we work</span><span>Business-to-business quotation and supply. An order is placed after the quotation and an e-mail confirmation. We hold no stock; each order is sourced from manufacturers and suppliers, mainly in Korea. Overseas customers are quoted in USD on EXW or FOB terms (Korea); customers in Korea are quoted in KRW with Korean tax invoices.</span></div>'
             f'<div><span class="lab">Replies</span><span>Weekdays 09:00–18:00 KST. Up to 20 lines are quoted within {days} business day{"s" if days > 1 else ""}.</span></div>'
             '<div><span class="lab">Documents</span><span>Mill certificates and other documents are quoted only when the supplier confirms they can be provided. Nothing is ordered automatically from this website.</span></div>'
             '<div><span class="lab">We do</span><span>Check specification, mating parts and documents line by line · list lines we cannot supply with the reason · state any change in the confirmation e-mail</span></div>'
@@ -333,8 +333,8 @@ def build():
             '</div><p class="en-note" style="margin-top:22px">The quotation tool, privacy policy and terms are available in Korean only. Korean-speaking colleagues can use the '
             '<a href="/#list" lang="ko">Sales inquiry page (Korean)</a>.</p></section>'
             '</div></main>' + footer(info))
-    title = "Fasteners for plants in Korea – RFQ in English | Boltnote"
-    desc = "Bolts, nuts and studs for plants in Korea. Send your BOM or RFQ in English; quoted in KRW or USD."
+    title = "Industrial fasteners from Korea – RFQ in English | Boltnote"
+    desc = "Bolts, nuts and studs to ASTM, ASME, ISO and DIN, sourced in Korea. Send your BOM or RFQ in English; quoted in USD (EXW or FOB) or KRW."
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": SITE_URL + "en/", "name": title, "description": desc, "url": SITE_URL + "en/", "inLanguage": "en", "dateModified": SITE_REV,
          "publisher": {"@id": SITE_URL + "#organization"}},
