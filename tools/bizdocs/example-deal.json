@@ -1,0 +1,176 @@
+{
+  "_설명": "예시 거래입니다. 고객·공급처·가격·번호는 모두 가상입니다. 실제 거래는 이 파일을 tools/bizdocs/out/<거래번호>/deal.json 으로 복사해 채웁니다 (out/ 은 git 무시).",
+  "id": "20261204-EX",
+  "lang": "en",
+  "currency": "USD",
+  "supplierLang": "ko",
+  "rev": "A",
+  "dates": {
+    "rfq": "2026-12-04",
+    "ack": "2026-12-04",
+    "quoteDue": "2026-12-08",
+    "srfq": "2026-12-04",
+    "srfqDue": "2026-12-07",
+    "quote": "2026-12-08",
+    "po": "2026-12-15",
+    "oa": "2026-12-15",
+    "pi": "2026-12-15",
+    "poDelivery": "2027-01-12",
+    "ci": "2027-01-20",
+    "dn": "2027-01-20"
+  },
+  "customer": {
+    "name": "Example Industrial Trading LLC",
+    "attn": "Procurement Team",
+    "address": "PO Box 00000, Example Street",
+    "country": "United Arab Emirates",
+    "email": "buyer@example.com",
+    "ref": "RFQ-EX-0001",
+    "po": "PO-EX-0001"
+  },
+  "supplier": {
+    "name": "(예시) 공급처",
+    "attn": "영업 담당자",
+    "address": "",
+    "email": "sales@example.com",
+    "quoteRef": "EX-Q-0001"
+  },
+  "items": [
+    {
+      "desc": "Stud bolt with 2 heavy hex nuts",
+      "spec": "ASTM A193 B7 / A194 2H, 3/4\"-10UNC x 120 mm, plain (uncoated)",
+      "qty": 600,
+      "unit": "SET",
+      "price": 1.1,
+      "buy": 1000,
+      "hs": "7318.15",
+      "cert": "EN 10204 3.1 (manufacturer)",
+      "heat": "",
+      "certRef": "",
+      "tds": {
+        "title": "Stud bolt, continuous thread, 3/4\"-10 UNC x 120 mm, ASTM A193 B7, with two heavy hex nuts ASTM A194 2H, plain",
+        "product": [
+          [
+            "Item",
+            "Stud bolt with two (2) heavy hex nuts; 1 set = 1 stud + 2 nuts"
+          ],
+          [
+            "Thread",
+            "3/4\"-10 UNC; stud class 2A, nut class 2B (ASME B1.1)"
+          ],
+          [
+            "Nut type",
+            "Heavy hex nut, ASME B18.2.2"
+          ],
+          [
+            "Finish",
+            "Plain (uncoated)"
+          ],
+          [
+            "Marking",
+            "Per ASTM A193 (stud) and ASTM A194 (nut): grade symbol and manufacturer's identification"
+          ]
+        ],
+        "tables": [
+          {
+            "title": "Material and mechanical properties (specified minimums)",
+            "cols": [
+              "Property",
+              "Stud: ASTM A193 B7",
+              "Nut: ASTM A194 2H"
+            ],
+            "rows": [
+              [
+                "Tensile strength, min.",
+                "125 ksi (862 MPa), dia. up to 2-1/2\"",
+                "-"
+              ],
+              [
+                "Yield strength (0.2 %), min.",
+                "105 ksi (724 MPa), dia. up to 2-1/2\"",
+                "-"
+              ],
+              [
+                "Hardness",
+                "321 HBW (35 HRC) max.",
+                "248-327 HBW"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          [
+            "Certificate",
+            "EN 10204 3.1 issued by the manufacturer, for studs and nuts"
+          ],
+          [
+            "Applicable standards",
+            "ASTM A193/A193M, ASTM A194/A194M, ASME B18.2.2, ASME B1.1, EN 10204"
+          ]
+        ]
+      }
+    },
+    {
+      "desc": "Stud bolt with 2 heavy hex nuts",
+      "spec": "ASTM A193 B7 / A194 2H, 5/8\"-11UNC x 100 mm, plain (uncoated)",
+      "qty": 400,
+      "unit": "SET",
+      "price": 0.85,
+      "buy": 780,
+      "hs": "7318.15",
+      "cert": "EN 10204 3.1 (manufacturer)",
+      "heat": "",
+      "certRef": ""
+    }
+  ],
+  "buyCurrency": "KRW",
+  "fx": 1400,
+  "incoterms": "FOB Busan",
+  "origin": "Republic of Korea",
+  "leadTime": "4 weeks after receipt of advance payment",
+  "validUntil": "2026-12-22",
+  "payment": "100% T/T in advance",
+  "advancePct": 100,
+  "certificates": "EN 10204 3.1 issued by the manufacturer (original, unaltered)",
+  "marking": "Grade and manufacturer marking per ASTM",
+  "cd": [
+    {
+      "line": "1-2",
+      "type": "C",
+      "req": "Finish not stated",
+      "text": "Offered plain (uncoated). Please confirm, or state the coating required (e.g. HDG, zinc-nickel); coating changes price and lead time."
+    },
+    {
+      "line": "1",
+      "type": "D",
+      "req": "Length 125 mm",
+      "text": "Offered 120 mm (standard stock length). Please approve, or confirm that 125 mm is mandatory."
+    }
+  ],
+  "shipping": {
+    "via": "Sea freight, FOB Busan",
+    "marks": "EX-TRADING / PO-EX-0001 / DUBAI / C/NO. 1-2",
+    "packages": [
+      {
+        "no": "1/2",
+        "type": "Wooden case",
+        "contents": "Line 1: 600 SET",
+        "dims": "60 x 40 x 30",
+        "net": 210,
+        "gross": 225
+      },
+      {
+        "no": "2/2",
+        "type": "Wooden case",
+        "contents": "Line 2: 400 SET",
+        "dims": "50 x 40 x 30",
+        "net": 95,
+        "gross": 106
+      }
+    ]
+  },
+  "poDeliveryPlace": "볼트노트 지정 장소 (발주 때 통보)",
+  "poPayment": "납품·서류 확인 후 7일 이내 계좌 이체",
+  "evalPeriod": "2026 H2",
+  "quoteNote": "Quantities as requested. Prices are per set (1 stud + 2 nuts)."
+}

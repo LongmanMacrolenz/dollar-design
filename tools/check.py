@@ -72,6 +72,18 @@ def main():
     if node:
         r = run(["node", "tools/build_bom_reader.mjs", "--check"])
         step("BOM 표 읽기 원본 일치", r.returncode == 0, "" if r.returncode == 0 else r.stderr[-600:])
+        bd = pathlib.Path(tempfile.mkdtemp(prefix="bn-check-docs-"))
+        r = run(["node", "tools/bizdocs/make.mjs", "tools/bizdocs/example-deal.json", "--no-pdf", "--out", str(bd)])
+        made = sorted(bd.glob("*.html"))
+        bad = [] if r.returncode == 0 else [(r.stdout + r.stderr).strip()[-300:]]
+        for f in made:   # 영문 고객 문서에 한글이 남거나, 인증을 받은 것처럼 쓰면 안 된다 (공급처·내부 문서는 한국어 가능)
+            t = re.sub(r"<style.*?</style>|<img[^>]*>", "", f.read_text(encoding="utf-8"), flags=re.S)
+            if not f.name.startswith(("BNSR-", "BNP-", "BNI-", "BNN-", "BNSE-", "BNR-")) and re.search("[가-힣]", t):
+                bad.append(f"{f.name}: 영문 문서에 한글")
+            if re.search(r"ISO\s*9001|certified company|accredited", t, re.I):
+                bad.append(f"{f.name}: 인증 문구")
+        step("업무 문서 양식 16종 (예시 거래)", not bad and len(made) == 16, "; ".join(bad) or f"{len(made)}종")
+        shutil.rmtree(bd, ignore_errors=True)
         r = run(["npm", "run", "test:procurement"])
         step("견적·메일·접근 제어 점검", r.returncode == 0, "" if r.returncode == 0 else (r.stdout + r.stderr).strip()[-1000:])
     page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
