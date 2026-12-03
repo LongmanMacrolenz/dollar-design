@@ -58,6 +58,8 @@ export default {
       const url=new URL(request.url);url.pathname=path.slice(0,-5);
       return env.ASSETS.fetch(new Request(url,request));
     }
+    // 해외 고객용 짧은 주소 (2026-12-03): /rfq 는 영문 견적 요청 화면으로 영구 이동한다 (한국어 견적은 홈의 Sales #list)
+    if(path==='/rfq'||path==='/rfq/')return Response.redirect('https://boltnote.net/en/rfq',301);
     if(path==='/admin'||path==='/admin/') {
       const url=new URL('/admin/',request.url);const response=await env.ASSETS.fetch(new Request(url,request));
       const headers=new Headers(response.headers);headers.set('Cache-Control','no-store');headers.set('Referrer-Policy','no-referrer');headers.set('X-Robots-Tag','noindex, nofollow');

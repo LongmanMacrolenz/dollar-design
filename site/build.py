@@ -52,7 +52,7 @@ def head_meta() -> str:
         f'<link rel="canonical" href="{SITE_URL}">\n'
         f'<link rel="alternate" hreflang="ko" href="{SITE_URL}">\n'
         f'<link rel="alternate" hreflang="en" href="{SITE_URL}en/">\n'
-        f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}">\n'
+        f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}en/">\n'   # 해외 기본은 영문판 (2026-12-03)
         '<meta property="og:type" content="website">\n'
         '<meta property="og:locale" content="ko_KR">\n'
         '<meta property="og:site_name" content="볼트노트">\n'

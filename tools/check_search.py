@@ -193,7 +193,8 @@ def main():
         assert text.startswith("# 볼트노트") and SITE_URL in text and "workers.dev" not in text and SITE_REV in text, name
     assert (ROOT / "docs/llms.txt").read_text(encoding="utf-8").count("/tables/") >= len(table_data())
     sitemap = (ROOT / "docs/sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<lastmod>" + SITE_REV + "</lastmod>") == sitemap.count("<url>")
+    lastmods = _re.findall(r"<lastmod>([0-9-]+)</lastmod>", sitemap)   # 쪽마다의 본문 수정일 (site/lastmod.py, 2026-12-03)
+    assert len(lastmods) == sitemap.count("<url>") and all(datetime.date(2026, 10, 1) <= datetime.date.fromisoformat(d) <= datetime.date.today() + datetime.timedelta(days=1) for d in lastmods), "sitemap lastmod"
     sample = next(iter(table_data()))
     ld = json.loads(_re.search(r'<script type="application/ld\+json">(.*?)</script>', (ROOT / "docs" / table_path(sample).lstrip("/")).with_suffix(".html").read_text(encoding="utf-8"), _re.S).group(1))
     kinds = {n["@type"] for n in ld["@graph"]}
