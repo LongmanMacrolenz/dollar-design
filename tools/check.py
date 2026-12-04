@@ -87,6 +87,11 @@ def main():
         r = run(["npm", "run", "test:procurement"])
         step("견적·메일·접근 제어 점검", r.returncode == 0, "" if r.returncode == 0 else (r.stdout + r.stderr).strip()[-1000:])
     page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    # 홈 앱 스크립트는 바깥 파일 docs/assets/app/app.<해시>.js 이고 본문 끝의 작은 로더가 붙인다 (site/build.py, 2026-12-04). 문법·금지어 점검이 그 파일도 본다.
+    app_srcs = sorted(set(re.findall(r"""['"]/(assets/app/app\.[0-9a-f]+\.js)['"]""", page)))
+    app_files = [ROOT / "docs" / src for src in app_srcs]
+    step("홈 앱 스크립트 파일", len(app_files) == 1 and all(f.exists() for f in app_files),
+         ", ".join(app_srcs) if app_srcs else "docs/index.html 에 /assets/app/…js 가 없음")
     if node:
         scripts = re.findall(r"<script(?![^>]*\b(?:src=|type=\"application/ld\+json\"))[^>]*>(.*?)</script>", page, re.S)
         bad = []
@@ -101,12 +106,17 @@ def main():
             r = subprocess.run([node, "--check", str(ROOT / "site" / name)], capture_output=True, text=True)
             if r.returncode:
                 bad.append(f"site/{name}: {r.stderr.strip().splitlines()[0] if r.stderr.strip() else '문법 오류'}")
-        step("스크립트 문법", not bad, "; ".join(bad) if bad else f"{len(scripts)}개 + 정적 페이지용 4개")
+        for f in app_files:
+            if f.exists():
+                r = subprocess.run([node, "--check", str(f)], capture_output=True, text=True)
+                if r.returncode:
+                    bad.append(f"{f.relative_to(ROOT)}: {r.stderr.strip().splitlines()[0] if r.stderr.strip() else '문법 오류'}")
+        step("스크립트 문법", not bad, "; ".join(bad) if bad else f"{len(scripts)}개 + 홈 앱 파일 {len(app_files)}개 + 정적 페이지용 4개")
     else:
         print("건너뜀  스크립트 문법 (node 없음)")
 
     base, extra = banned_words()
-    texts = {"docs/index.html": page}
+    texts = {"docs/index.html": page + "".join(f.read_text(encoding="utf-8") for f in app_files if f.exists())}   # 본문 + 앱 스크립트
     for p in sorted((ROOT / "docs" / "lib").glob("*.html")):
         texts[str(p.relative_to(ROOT))] = p.read_text(encoding="utf-8")
     for p in sorted((ROOT / "docs" / "products").rglob("*.html")):

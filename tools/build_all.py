@@ -52,7 +52,7 @@ def build(root: pathlib.Path):
 
 
 def tree(root: pathlib.Path):
-    keep = [root / "site" / "page.html", root / "docs" / "index.html", root / "docs" / "404.html", root / "docs" / "sitemap.xml", root / "docs" / "sitemap-all.xml", root / "docs" / "robots.txt", root / "docs" / "ads.txt", root / "docs" / "llms.txt", root / "docs" / "llms-full.txt", root / "docs" / "favicon.ico"]
+    keep = [root / "site" / "page.html", root / "docs" / "index.html", root / "docs" / "404.html", root / "docs" / "sitemap.xml", root / "docs" / "sitemap-all.xml", root / "docs" / "robots.txt", root / "docs" / "ads.txt", root / "docs" / "llms.txt", root / "docs" / "llms-full.txt"]
     keep += sorted((root / "docs" / "lib").glob("*.html"))
     keep += sorted((root / "docs" / "products").rglob("*.html"))
     keep += sorted((root / "docs" / "tables").glob("*.html"))
@@ -63,6 +63,7 @@ def tree(root: pathlib.Path):
     keep += sorted(p for p in (root / "docs" / "assets" / "tr-ad").rglob("*") if p.is_file())
     keep += sorted((root / "docs" / "admin").glob("*"))
     keep += [root / "docs" / "assets" / "bn-bom-engine.js"]
+    keep += sorted((root / "docs" / "assets" / "app").glob("*"))   # 홈 앱 스크립트 (site/build.py, 이름에 내용 해시)
     return keep
 
 
@@ -92,6 +93,8 @@ def main():
         bad += [f"{p} (원본에 없는 품목의 낡은 페이지)" for p in sorted(old_products)]
         old_tables = {p.relative_to(ROOT) for p in (ROOT / "docs/tables").glob("*.html")} - {p.relative_to(t) for p in (t / "docs/tables").glob("*.html")}
         bad += [f"{p} (대상이 아닌 규격표의 낡은 페이지)" for p in sorted(old_tables)]
+        old_app = {p.relative_to(ROOT) for p in (ROOT / "docs/assets/app").glob("*")} - {p.relative_to(t) for p in (t / "docs/assets/app").glob("*")}
+        bad += [f"{p} (지난 빌드의 홈 앱 스크립트)" for p in sorted(old_app)]
         old_en = {p.relative_to(ROOT) for p in (ROOT / "docs/en").rglob("*.html")} - {p.relative_to(t) for p in (t / "docs/en").rglob("*.html")}
         bad += [f"{p} (원본에 없는 영문 페이지)" for p in sorted(old_en)]
         if bad:
