@@ -8,6 +8,7 @@ import json
 import pathlib
 
 from build_lib import page, header, footer, site_info, brand_strip, org_graph, ad_slot
+import search_boost as sb
 from catalog import catalog, declaration, public_label, compact_description, table_data, table_name, TABLE_ALIAS, SITE_URL, SITE_REV
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -40,18 +41,15 @@ QUESTIONS_EN = {
 }
 # 네이버 서치어드바이저 검색어(2026-11)에 맞춰 제목·설명·다른 이름을 손본 품목.
 # 값은 모두 공개 카탈로그(ea_catdata.js)의 품목명·kw 별칭·안내 문구에서 가져왔습니다. 80자를 넘기지 않습니다.
+# 검색어 맞춤 쪽(site/search_boost.json)에 든 품목은 제목·설명을 그쪽에서 정하고, 여기에는 다른 이름(aka)만 남깁니다.
 SEARCH_META = {
     "clinch": {
-        "title": "클린칭 너트(압입 너트)·스터드·스탠드오프 선택·견적 | 볼트노트",
-        "desc": "Self-Clinching Fastener. 판금에 눌러 박는 너트·스터드·스탠드오프, 판 두께·판 재질에 맞춰 고릅니다.",
         "aka": ["클린칭너트", "압입너트", "셀프클린칭", "압입스터드", "클린칭 스터드", "압입 스탠드오프"]},
     "standoff": {
         "title": "육각 서포트(스페이서) 암-암·암-수 선택·견적 | 볼트노트",
         "desc": "기판·패널을 띄워 고정하는 육각서포트. 나사 호칭·몸통 길이·형식(암-암·암-수)·맞변·재질로 견적합니다.",
         "aka": ["육각서포트", "서포트", "육각 스페이서", "기판 서포트", "PCB 서포트", "암수 서포트", "암암 서포트"]},
     "keyinsert": {
-        "title": "키인서트(키 잠금 인서트) 선택·견적 | 볼트노트",
-        "desc": "키를 박아 돌림을 막는 키인서트(키 잠금 인서트). 나사 호칭·길이·재질을 알려 주시면 사양을 확인합니다.",
         "aka": ["키인서트", "키 인서트", "키락 인서트", "셀프태핑 인서트", "자체 탭 인서트"]},
     "cotter": {
         "title": "분할핀(코터핀) 규격 ISO 1234·KS B ISO 1234·DIN 94 | 볼트노트",
@@ -66,12 +64,8 @@ SEARCH_META = {
         "desc": "Heavy Hex 너트 미터(A194M 2H·2HM·8M). 미터 스터드볼트와 짝이 되는 고온·고압용 헤비너트 단품입니다.",
         "aka": ["heavy hex 너트", "미터 헤비너트", "헤비 육각너트", "2H 너트", "8M 너트", "Metric Heavy Hex Nut"]},
     "fbolt": {
-        "title": "기초볼트 L형·J형(앵커볼트) KS B 1016·JIS B 1178 | 볼트노트",
-        "desc": "J형·L형 기초볼트와 앵커판 LA형·JA형. KS B 1016·JIS B 1178, 인치 ASME B18.31.5·ASTM F1554.",
         "aka": ["J형 기초볼트", "J볼트", "L볼트", "L형 앵커볼트", "J형 앵커볼트", "매립볼트", "LA형", "JA형"]},
     "weldstud": {
-        "title": "용접 볼트·머리붙이 스터드 규격 KS B 1057·KS B 1062 | 볼트노트",
-        "desc": "머리붙이 스터드볼트(용접 볼트) 규격: KS B 1057(용접 볼트)·KS B 1062(머리붙이 스터드)·ISO 13918.",
         "aka": ["머리붙이 스터드", "머리붙이 스터드볼트", "weld볼트", "용접볼트", "웰드 스터드", "Weld Stud"]},
     "weldnut": {
         "title": "용접너트 육각·사각·플랜지 규격 DIN 929·DIN 928·KS B 1058 | 볼트노트",
@@ -177,6 +171,9 @@ def product_html(id, f, families, tiles, paths, library, shapes, info):
     desc = compact_description(f'{name} 구매·견적 안내. {f["en"]}. 사양·규격과 필요한 서류를 확인하고 BOM·RFQ로 문의하세요.')
     search = SEARCH_META.get(id, {})
     title, desc = search.get("title", title), search.get("desc", desc)
+    boost = sb.get("products/" + paths[id])   # 검색어 맞춤 쪽 (site/search_boost.py): 제목·설명·요점·핵심 치수·자주 묻는 질문
+    if boost:
+        title, desc = boost["title"], boost["desc"]
     aka = f'<p class="product-note" style="margin:-6px 0 14px">다른 이름·검색어: {e(" · ".join(search["aka"]))}</p>' if search.get("aka") else ""
     image = image_for(id, shapes)
     visual = (f'<figure><img src="{image}" width="576" height="432" alt="{e(name)} 참고용 3D 형상" fetchpriority="high">'
@@ -199,14 +196,18 @@ def product_html(id, f, families, tiles, paths, library, shapes, info):
     body = (header("products") + f'<main><div class="w"><p class="crumbs">{crumbs}</p>'
             + '<section class="product-hero"><div><p class="eyebrow">FASTENER PRODUCT GUIDE</p>'
             + f'<h1>{e(name)}</h1><p class="product-en" lang="en">{e(f["en"])}</p>'
+            + (sb.answer_html(boost) if boost else "")
             + f'<div class="product-meta"><span>{TIERS[f["p"]]}</span><span>{SYSTEM[f["sys"]]} 표기 확인</span></div>{aka}<p class="lead">{e(public_label(intro))}</p>'
             + f'<div class="product-actions"><a class="cta" href="/#list">BOM·RFQ로 Sales 문의 →</a><a href="/#c-{id}">2D 도면·사양 선택 보기 ↗</a></div></div>{visual}</section>'
             + drawing_html(id)
+            + (sb.keydims_html("products/" + paths[id], table_link="/tables/" + paths.get(boost.get("keydims", {}).get("table"), ""),
+                               lib=next((x for x in library if x["id"] == boost.get("keydims", {}).get("lib")), None)) if boost else "")
             + '<div class="product-grid"><article><h2>적용 규격·구매 시 구분할 표기</h2>'
             + '<p class="product-note">아래 규격은 같은 치수·요건을 보장하는 대체 규격 목록이 아닙니다. BOM의 규격과 판본, 도면 요구를 기준으로 대조합니다.</p>'
             + f'<table><caption class="sr">{e(name)} 카탈로그 규격 표기</caption><thead><tr><th>기관·기준</th><th>규격과 적용 범위</th></tr></thead><tbody>{standards}</tbody></table>'
             + table_note(id, families, paths)
             + f'<h2>구매 전에 확인할 차이</h2><ul class="f">{notes}</ul>{options}'
+            + (sb.faq_html(boost) if boost else "")
             + '<h2>이 품목의 RFQ에 넣을 내용</h2><p>새 양식을 작성할 필요 없이 기존 BOM·메모·요청서를 보내세요. 빠진 사양은 확인 질문으로 이어갑니다.</p>'
             + f'<pre class="rfq-example">{e(example)}</pre><a class="cta" href="/#list">이메일 주소·RFQ 예시 보기 →</a>'
             + '<p class="src">기존 공개 카탈로그의 규격 표기·안내를 정리했습니다. 개별 품목 검토일은 별도 기록되지 않았습니다. 설계·계약에는 적용 규격 원문과 고객 도면을 확인하며, 공개 치수표의 범위 밖 값은 추정하지 않습니다.</p>'
@@ -218,7 +219,8 @@ def product_html(id, f, families, tiles, paths, library, shapes, info):
             + '<div class="box"><h2>구매 결정 경로</h2><p>단위 → 나사 → 재질·등급 → 코팅·환경 → 서류 순서로 확인합니다.</p><a href="/#lib?path=purchase">라이브러리에서 확인하기 →</a></div>' + ad_slot("side", f'{f["en"]} ' + " ".join(x[1] for x in f["std"])) + '</aside></div>'
             + ('<section class="product-category"><h2>함께 비교할 품목</h2><p class="product-note">참고용 렌더링 · 실제 제품 사진 아님</p><div class="cards">' + ''.join(card(k, families[k], paths) for k in related_products) + '</div></section>' if related_products else '')
             + '</div></main>' + brand_strip(info) + ad_slot("foot") + footer(info))
-    return document(title, desc, "products/" + paths[id], body, breadcrumb)
+    out = document(title, desc, "products/" + paths[id], body, breadcrumb, extra=[sb.faq_ld(boost, SITE_URL + "products/" + paths[id])] if boost else None)
+    return out.replace("</style>", sb.CSS + "</style>", 1) if boost else out
 
 
 def listing_html(families, tiles, paths, info, category=None):

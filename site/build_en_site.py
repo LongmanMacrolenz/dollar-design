@@ -19,6 +19,7 @@ from build_lib import page, site_info, MARK, KAKAO_MARK, CHECKED, GUIDE, STL, KI
 from build_en import header as en_header, footer as en_footer, EN_CSS
 from build_products import document, image_for, drawing_html, TIERS_EN, SYSTEM_EN, QUESTIONS_EN, TITLE_NAMES
 from build_tables import TABLE_CSS, cell
+import search_boost as sb   # 검색어 맞춤 쪽 영문 짝 (site/en/search_boost.json)
 from catalog import catalog, declaration, table_data, table_name, TABLE_ALIAS, T2_NOTE, SITE_URL, SITE_REV
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -231,6 +232,9 @@ def product_page(id, f, ctx):
     desc = f"Buying guide for {name}: applicable standards, what to specify, and how to send a BOM or RFQ. Quoted in USD (EXW or FOB) or KRW."
     if len(desc) > 155:   # 긴 품목 이름은 앞말을 줄여 견적 통화 문구가 잘리지 않게 (mk2 2026-12-04)
         desc = f"{name}: standards, what to specify and how to send a BOM or RFQ. Quoted in USD (EXW or FOB) or KRW."
+    boost = sb.get("products/" + paths[id], "en")
+    if boost:
+        title, desc = boost["title"], boost["desc"]
     desc = compact(desc)
     image = image_for(id, ctx["shapes"])
     visual = (f'<figure><img src="{image}" width="576" height="432" alt="{e(name)} reference 3D shape" fetchpriority="high">'
@@ -261,13 +265,17 @@ def product_page(id, f, ctx):
                "Material and grade / surface treatment: [your requirement]\nQuantity and unit / required date and delivery site: [your request]\nDocuments: [e.g. EN 10204 3.1, CoC]")
     body = (en_header("products") + f'<main><div class="w"><p class="crumbs">{crumbs_html(crumbs[:-1])} › {e(name)}</p>'
             '<section class="product-hero"><div><p class="eyebrow">FASTENER PRODUCT GUIDE</p>'
-            f'<h1>{e(name)}</h1><div class="product-meta"><span>{TIERS_EN[f["p"]]}</span><span>Check {SYSTEM_EN[f["sys"]]} designations</span></div>'
+            f'<h1>{e(name)}</h1>' + (sb.answer_html(boost, "en") if boost else "") + f'<div class="product-meta"><span>{TIERS_EN[f["p"]]}</span><span>Check {SYSTEM_EN[f["sys"]]} designations</span></div>'
             f'<p class="lead">{e(intro)}</p><div class="product-actions">{CTA}</div></div>{visual}</section>'
-            + drawing_html(id, "en") +
+            + drawing_html(id, "en")
+            + (sb.keydims_html("products/" + paths[id], "en", label_fn=tr_label, text_fn=tr_text,
+                               table_link="/en/tables/" + paths.get(sb.get("products/" + paths[id]).get("keydims", {}).get("table"), ""),
+                               lib_en=LIBT.get(sb.get("products/" + paths[id]).get("keydims", {}).get("lib"))) if boost else "") +
             '<div class="product-grid"><article><h2>Applicable standards and designations to distinguish</h2>'
             '<p class="product-note">The standards below are not a list of interchangeable substitutes with the same dimensions and requirements. We compare against the standard and edition in your BOM and the drawing requirements.</p>'
             f'<table><caption class="sr">{e(name)} catalog standard designations</caption><thead><tr><th>Body / basis</th><th>Standard and scope</th></tr></thead><tbody>{standards}</tbody></table>'
             + tnote + f'<h2>Differences to check before buying</h2><ul class="f">{notes}</ul>{options}'
+            + (sb.faq_html(boost, "en") if boost else "") +
             '<h2>What to put in the RFQ for this item</h2><p>No new form is needed: send your existing BOM, notes or request. Missing specifications come back as questions.</p>'
             f'<pre class="rfq-example">{e(example)}</pre>{CTA}'
             '<p class="src">Compiled from the public catalog designations and guidance. A review date is not recorded per item. For design and contracts, check the applicable standard text and your drawing; do not estimate unconfirmed values.</p>'
@@ -278,7 +286,9 @@ def product_page(id, f, ctx):
             + '</aside></div>'
             + ('<section class="product-category"><h2>Items to compare</h2><p class="product-note">' + NOTE_REF + '</p><div class="cards">' + "".join(product_card(k, families[k], paths) for k in near) + "</div></section>" if near else "")
             + "</div></main>" + strip_html(ctx["info"]) + en_footer(ctx["info"]))
-    return finish(title, desc, "en/products/" + paths[id], body, crumbs)
+    if not boost:
+        return finish(title, desc, "en/products/" + paths[id], body, crumbs)
+    return finish(title, desc, "en/products/" + paths[id], body, crumbs, extra=[sb.faq_ld(boost, SITE_URL + "en/products/" + paths[id], "en")], css=sb.CSS)
 
 
 def listing_page(ctx, category=None):
@@ -318,6 +328,7 @@ def official_links(x):
 def lib_page(x, ctx):
     by, families, paths, tables = ctx["by"], ctx["families"], ctx["paths"], ctx["tables"]
     tr = LIBT[x["id"]]
+    boost = sb.get("lib/" + x["id"], "en")
     topic = next(t for t in GUIDE["topics"] if x["id"] in t["entries"])
     ti = GUIDE["topics"].index(topic)
     topic_en = GUIDE_EN["topics"][ti]
@@ -359,13 +370,16 @@ def lib_page(x, ctx):
     eq = x.get("eq") or []
     eqn = tr.get("eq_notes", [])
     body = (en_header("lib") + f'<main><div class="w"><p class="crumbs">{crumbs_html(crumbs[:-1])} › {e(title_x)}</p><h1>{e(title_x)}</h1>'
-            f'<p class="bd">{badge}</p><p class="en" lang="en">{e(sub)}</p>'
+            f'<p class="bd">{badge}</p><p class="en" lang="en">{e(sub)}</p>' + (sb.answer_html(boost, "en") if boost else "") +
             f'<div class="entry-tools"><a href="/en/lib/#topic-{topic["id"]}">← Back to topic</a>{CTA}</div>'
             '<nav class="toc" aria-label="On this page"><a href="#core">Key points</a>' + ('<a href="#table">Table</a>' if tbl else "") + ('<a href="#watch">Buying checks</a>' if tr.get("watch") else "") + '<a href="#source">Basis</a></nav><div class="grid"><article>'
             f'<p class="lead">{e(tr["sum"])}</p>' + (f'<p class="{STL[is_current]}">Status: {e(status)}</p>' if status else "")
             + '<h2 id="core">Key points</h2><ul class="f">' + "".join(f"<li>{e(f)}</li>" for f in tr["facts"]) + "</ul>" + tbl
+            + (sb.keydims_html("lib/" + x["id"], "en", label_fn=tr_label, text_fn=tr_text,
+                               table_link="/en/tables/" + paths.get(sb.get("lib/" + x["id"]).get("keydims", {}).get("table"), "")) if boost else "")
             + ('<section class="watch" id="watch"><h2>Checks for BOMs and buying</h2><ul class="f">' + "".join(f"<li>{e(w)}</li>" for w in tr["watch"]) + "</ul></section>" if tr.get("watch") else "")
             + ('<h2>Equivalent and superseding standards</h2><ul class="f">' + "".join(f'<li><b>{e(EQ_STD_EN.get(q.get("std", ""), q.get("std", "")))}</b> {e(n)}</li>' for q, n in zip(eq, eqn)) + "</ul>" if eq else "")
+            + (sb.faq_html(boost, "en") if boost else "")
             + official_links(x)
             + f'<p class="src" id="source">Basis: {e(" · ".join(src_en(s) for s in x.get("src", [])))} · library-wide review {CHECKED} (no per-item review date). Project edition, tolerances and service conditions must be confirmed against the standard text and supplier documents. Do not estimate unconfirmed values.</p>'
             "</article><aside>"
@@ -378,7 +392,11 @@ def lib_page(x, ctx):
     ld = {"@context": "https://schema.org", "@type": "DefinedTerm", "name": title_x, "alternateName": [x for x in [sub] + [a for a in x.get("aka", []) if not H.search(a)][:6] if x],
           "description": tr["sum"], "url": f"{SITE_URL}en/lib/{x['id']}", "inLanguage": "en", "dateModified": SITE_REV,
           "inDefinedTermSet": {"@type": "DefinedTermSet", "name": "Boltnote fastener standards glossary", "url": f"{SITE_URL}en/lib/"}}
-    return page(page_title, tr["sum"], f'en/lib/{x["id"]}', body, ld, lang="en")
+    if not boost:
+        return page(page_title, tr["sum"], f'en/lib/{x["id"]}', body, ld, lang="en")
+    ctx_ = ld.pop("@context")
+    ld = {"@context": ctx_, "@graph": [ld, sb.faq_ld(boost, f"{SITE_URL}en/lib/{x['id']}", "en")]}
+    return page(boost["title"], boost["desc"], f'en/lib/{x["id"]}', body, ld, lang="en").replace("</style>", sb.CSS + "</style>", 1)
 
 
 def lib_index(ctx):

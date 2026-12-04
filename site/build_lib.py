@@ -302,6 +302,9 @@ def entry_title(x: dict) -> str:
 
 
 def entry_html(x: dict, by: dict, info: dict) -> str:
+    import search_boost as sb   # 검색어 맞춤 쪽 (site/search_boost.py): 제목·설명·요점·핵심 치수·자주 묻는 질문
+    from catalog import table_path
+    boost = sb.get("lib/" + x["id"])
     topic = next(t for t in GUIDE["topics"] if x["id"] in t["entries"])
     path = next((p for p in GUIDE["paths"] if any(x["id"] in s["entries"] for s in p["steps"])), None)
     reading = ""
@@ -324,14 +327,17 @@ def entry_html(x: dict, by: dict, info: dict) -> str:
     body = (header() + '<main><div class="w">'
             + f'<p class="crumbs"><a href="/">홈</a> › <a href="/lib/">규격 사전</a> › <a href="/lib/#topic-{topic["id"]}">{e(topic["title"])}</a> › {e(x["t"])}</p><h1>{e(x["t"])}</h1>'
             + f'<p class="bd">{badges(x)}</p><p class="ko">{e(x.get("ko", ""))}</p>' + (f'<p class="en" lang="en">{e(x["en"])}</p>' if x.get("en") else "")
+            + (sb.answer_html(boost) if boost else "")
             + f'<div class="entry-tools"><a href="/#lib-{x["id"]}">사이트에서 이 항목 보기 ↗</a><a href="/lib/#topic-{topic["id"]}">← 주제 목록으로</a><a href="/#list">BOM·RFQ 보내기 →</a></div>'
             + '<nav class="toc" aria-label="항목 안에서 이동"><a href="#core">핵심</a>'
             + ('<a href="#table">표·조건</a>' if tbl else '') + ('<a href="#watch">구매 시 주의</a>' if x.get("watch") else '')
             + '<a href="#source">근거</a></nav><div class="grid"><article>'
             + f'<p class="lead">{e(x.get("sum", ""))}</p>' + (f'<p class="{STL[x["status"].startswith("현행")]}">상태: {e(x["status"])}</p>' if x.get("status") else "")
             + '<h2 id="core">핵심</h2><ul class="f">' + "".join(f"<li>{e(f)}</li>" for f in x.get("facts", [])) + "</ul>" + tbl
+            + (sb.keydims_html("lib/" + x["id"], table_link=table_path(boost.get("keydims", {}).get("table", "")) if boost.get("keydims", {}).get("table") else None) if boost else "")
             + ('<section class="watch" id="watch"><h2>BOM·구매 때 주의</h2><ul class="f">' + "".join(f"<li>{e(w)}</li>" for w in x["watch"]) + "</ul></section>" if x.get("watch") else "")
             + ('<h2>대응·대체 규격</h2><ul class="f">' + "".join(f'<li><b>{e(q.get("std", ""))}</b> {e(q.get("note", ""))}</li>' for q in x["eq"]) + "</ul>" if x.get("eq") else "")
+            + (sb.faq_html(boost) if boost else "")
             + official_links(x)
             + f'<p class="src" id="source">근거: {e(" · ".join(x.get("src", [])))} · 라이브러리 일괄 검토 {CHECKED} (개별 항목 검토일 미기록). 프로젝트 판본·허용차·사용 조건은 규격 원문과 공급처 서류로 확인해야 합니다. 미확인 값은 추정하지 마세요.</p>'
             + '<p class="tr-ad-q"><a class="cta" href="/#list">이 규격이 들어간 BOM·RFQ로 Sales 문의 →</a></p>' + ad_slot("inline", x["t"] + " " + x.get("en", ""))
@@ -345,7 +351,11 @@ def entry_html(x: dict, by: dict, info: dict) -> str:
     ld = {"@context": "https://schema.org", "@type": "DefinedTerm", "name": x["t"], "alternateName": [x.get("ko", "")] + x.get("aka", [])[:6],
           "description": x.get("sum", ""), "url": f"{SITE_URL}lib/{x['id']}",
           "inDefinedTermSet": {"@type": "DefinedTermSet", "name": "볼트노트 체결부품 규격 사전", "url": f"{SITE_URL}lib/"}}
-    return page(entry_title(x), x.get("sum", ""), f'lib/{x["id"]}', body, ld)
+    if not boost:
+        return page(entry_title(x), x.get("sum", ""), f'lib/{x["id"]}', body, ld)
+    ctx = ld.pop("@context")
+    ld = {"@context": ctx, "@graph": [ld, sb.faq_ld(boost, f"{SITE_URL}lib/{x['id']}")]}
+    return page(boost["title"], boost["desc"], f'lib/{x["id"]}', body, ld).replace("</style>", sb.CSS + "</style>", 1)
 
 
 def index_html(L: list, info: dict) -> str:
