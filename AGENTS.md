@@ -22,7 +22,7 @@
 | `site/build_products.py`, `site/product-paths.json` | 제품별 구매 안내와 고정 검색 주소. 관리 안내는 `site/SEARCH.md` | 예 |
 | `site/build_en.py` | 영문 페이지 `docs/en/` (해외 구매자·국내 외국계 공장 대상. 해외는 USD로 EXW·FOB(한국) 견적, 국내는 원화(KRW)). 사이트에 있는 사실만 옮긴다. 관리 안내는 `site/SEARCH.md` | 예 |
 | `site/build_tables.py` | 규격표(품목별 치수표) 정적 페이지 `docs/tables/`. 근거 기록이 있는 표만 올린다(`site/catalog.py` `table_data`, 규칙은 `app/SOURCE_RULE.md`). 값은 카탈로그·`DIM`에서 읽을 뿐 여기서 고치지 않는다 | 예 |
-| `site/page.html`, `docs/` | **만들어지는 결과물**. 배포되는 파일 | **아니오** — `python3 tools/build_all.py`로만 |
+| `site/page.html`, `docs/` | **만들어지는 결과물**. 배포되는 파일. 홈(`docs/index.html`)은 정적 첫 화면만 담고, 앱 스크립트는 `docs/assets/app/app.<내용 해시>.js`로 빠져 첫 그림 뒤에 붙는다(`site/build.py`, 홈 속도 2026-12-04). `site/page.html`은 한 파일 그대로 | **아니오** — `python3 tools/build_all.py`로만 |
 | `tools/` | `build_all.py`(전체 빌드·검증), `sync_lib.py`(규격 사전 반영), `check.py`(점검 한 번에) | 예 |
 | `tools/shapes/` | 품목 형상 이미지 만드는 도구 (Blender 렌더, `README.md` 참고). CI에서는 돌리지 않음 | 예 |
 | `worker/client/landed*.{html,mjs,css}` | 대표 전용 수입 원가 계산 화면(`/admin/landed.html`, 안내는 `worker/SETUP.md`). 로그인 없이 열리는 주소라 실제 원가·세율·환율을 코드에 적지 않는다 | 예 |

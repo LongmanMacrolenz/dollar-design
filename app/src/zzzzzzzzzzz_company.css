@@ -97,7 +97,7 @@ body.ia-at-home .bn-footer-sign img { width:min(100%,360px); }
 .bn-boot-stage { background:#101b22; min-height:0; padding:72px 0 60px; }
 .bn-boot .bn-wrap { max-width:1440px; padding-inline:clamp(24px,4vw,64px); }
 .bn-boot-grid { display:grid; grid-template-columns:1.05fr 1fr; align-items:center; gap:clamp(32px,4vw,64px); }
-.bn-boot-grid>div { min-width:0; }.bn-boot-grid>figure { margin:0; }.bn-boot-grid img { width:100%; aspect-ratio:1.5; object-fit:cover; display:block; }.bn-boot-grid figcaption { color:#a6b4ba; font-size:10px; margin-top:13px; line-height:1.7; }
+.bn-boot-grid>div { min-width:0; }.bn-boot-grid>figure { margin:0; }.bn-boot-grid img { width:100%; height:auto; aspect-ratio:1.5; object-fit:cover; display:block; }.bn-boot-grid figcaption { color:#a6b4ba; font-size:10px; margin-top:13px; line-height:1.7; }
 .bn-boot h1 { font:600 clamp(35px,3.65vw,56px)/1.28 var(--f-sans); color:#f4f5ef; margin:0; min-height:0; letter-spacing:-.065em; }.bn-boot h1>span { display:block; }.bn-boot h1>span:first-child { font-weight:350; color:#b7c4c8; }
 .bn-boot-eyebrow { margin-bottom:25px; line-height:1.6; }.bn-boot-lead { font-size:15px; line-height:1.95; max-width:440px; margin:28px 0 30px; }.bn-boot-btn { min-height:50px; border-radius:3px; background:#ee5835; border-color:#ee5835; color:#fff; font-size:13px; padding:0 23px; }.bn-boot .bn-company-invitation { margin-top:17px; }.bn-boot-more { background:#f7f7f3; color:#4b5b61; }.bn-boot-more h2,.bn-boot-more a { color:#19272c; }
 

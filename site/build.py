@@ -3,6 +3,7 @@
 사용법: python3 site/build.py [출력 경로]   (기본값: docs/index.html, Cloudflare 배포 폴더)
 공통 도메인·검색 문구는 site/catalog.py에서 관리한다.
 """
+import hashlib
 import html
 import json
 import pathlib
@@ -25,12 +26,13 @@ PAPER_BG = "#f4f3ef"    # 다른 화면의 밝은 바탕 (app/src/zzz_experience
 # 첫 그림 전에 도는 작은 스크립트. (1) 저장해 둔 화면 밝기를 먼저 적용해 밝은 화면이 번쩍이지 않게 한다 (app/base.html themePref와 같은 값).
 # (2) <html class="bn-boot-home">은 정적으로 붙어 있다. 홈이 아닌 화면(#list 등)으로 바로 들어오면 bn-boot-route로 바꿔 홈 개요가 잠깐 보이지 않게 한다.
 #     본 스크립트가 끝까지 돌면 iaAfterNav(app/src/v7_ia.js)가 두 클래스를 지운다. 실패해서 남아 있으면 개요를 다시 보인다.
+#     본 스크립트는 APP_LOADER가 나중에 붙이므로(아래) 확인은 문서 load 때 한다. 붙인 스크립트가 끝나야 load가 오므로 정상이면 이미 지워져 있다.
 BOOT_SCRIPT = (
     "(function(){var d=document.documentElement;"
     "try{var t=JSON.parse(localStorage.getItem('bn.theme')||'null');if(t==='dark'||t==='auto')d.setAttribute('data-theme',t);}catch(e){}"
     "try{var h=location.hash.slice(1);if(h&&h!=='home'){d.classList.remove('bn-boot-home');d.classList.add('bn-boot-route');"
     "var m=document.querySelector('meta[name=\"theme-color\"]');if(m&&!d.hasAttribute('data-theme'))m.content='" + PAPER_BG + "';"
-    "document.addEventListener('DOMContentLoaded',function(){if(d.classList.contains('bn-boot-route')){d.classList.remove('bn-boot-route');d.classList.add('bn-boot-home');}});}}catch(e){}"
+    "addEventListener('load',function(){if(d.classList.contains('bn-boot-route')){d.classList.remove('bn-boot-route');d.classList.add('bn-boot-home');}});}}catch(e){}"
     "})();"
 )
 
@@ -121,9 +123,62 @@ def initial_home() -> str:
             '</div></section></main>')
 
 
+# 홈 모바일 속도 (2026-12-04, 대표 지시 "검색 유입 키우기 1단계"): 예전에는 앱 스크립트(약 2.5MB)가 홈 HTML 안에 통째로 있어
+# 휴대폰에서 첫 그림·LCP가 늦었다(PageSpeed 모바일 60점, LCP 9.3초). 배포용 문서에서만 그 스크립트를 바깥 파일
+# docs/assets/app/app.<내용 해시>.js 로 뺀다. 첫 화면은 initial_home()의 정적 본문(글·제품 그림)이 먼저 그리고,
+# 본문 끝의 작은 APP_LOADER가 제품 그림이 한 번 그려진 뒤에 앱 스크립트를 붙인다. 그래서 LCP(제품 그림)가 앱 스크립트를
+# 내려받는 일과 겹치지 않는다. 그림이 3초 안에 안 오거나 창이 숨겨져 있어도 붙이고, 다른 화면(#list 등)으로 바로 오면 곧바로 붙인다.
+# 앱은 그때 location.hash 를 읽어 화면을 그리므로 그 사이에 누른 링크도 그대로 열린다.
+# site/page.html(엔진 점검 3종이 여는 본문 조각)은 그대로 한 파일이다. 내용이 바뀔 때만 파일 이름이 바뀌므로
+# docs/_headers 에서 /assets/app/* 를 오래 캐시한다. 지난 이름의 파일은 빌드가 지운다.
+APP_DIR = "assets/app"
+APP_SCRIPT_START = "<script>\n(() => {\n'use strict';\n"
+APP_LOADER = (
+    "(function(){var d=document,i=d.querySelector('.bn-boot-grid img'),done=0;"
+    "function go(){if(done)return;done=1;var s=d.createElement('script');s.src='__SRC__';d.body.appendChild(s);}"
+    "if(i&&!d.documentElement.classList.contains('bn-boot-route')){"
+    "var paint=function(){requestAnimationFrame(function(){setTimeout(go,0);});};"
+    "if(i.complete)paint();else{i.addEventListener('load',paint);i.addEventListener('error',go);}"
+    "setTimeout(go,3000);}else go();"
+    "})();"
+)
+FONT_CSS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Barlow+Condensed:wght@600'
+            '&family=Manrope:wght@400;500;600;700;800&family=Gothic+A1:wght@400;700;800&display=swap">')
+
+
+def split_app_script(body: str, docs: pathlib.Path) -> str:
+    """본문 끝의 앱 스크립트를 떼어 docs/assets/app/app.<해시>.js 로 쓰고, 그 자리에 APP_LOADER를 둔 본문을 돌려준다."""
+    if body.count(APP_SCRIPT_START) != 1:
+        raise ValueError("앱 스크립트 시작을 한 번만 찾아야 합니다 (app/base.html의 <script> 첫 줄)")
+    start = body.index(APP_SCRIPT_START)
+    end = body.index("</script>", start)
+    if body[end + len("</script>"):].strip():
+        raise ValueError("앱 스크립트는 본문의 맨 끝에 있어야 합니다 (정적 본문을 다 읽은 뒤에 붙도록)")
+    js = body[start + len("<script>"):end]
+    name = f"app.{hashlib.sha256(js.encode('utf-8')).hexdigest()[:12]}.js"
+    folder = docs / APP_DIR
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.glob("app.*.js"):
+        if old.name != name:
+            old.unlink()
+    (folder / name).write_text(js, encoding="utf-8")
+    return body[:start].rstrip() + "\n<script>" + APP_LOADER.replace("__SRC__", f"/{APP_DIR}/{name}") + "</script>\n"
+
+
+def async_fonts(body: str) -> str:
+    """글꼴 CSS가 첫 그림을 막지 않게 한다 (display=swap 이라 글꼴이 오면 바꿔 그린다). 자바스크립트가 꺼져 있으면 noscript 로 그대로 부른다."""
+    if body.count(FONT_CSS) != 1:
+        raise ValueError("app/base.html의 글꼴 <link>를 한 번만 찾아야 합니다")
+    href = FONT_CSS[len('<link rel="stylesheet" href="'):-2]
+    return body.replace(FONT_CSS, f'<link rel="stylesheet" href="{href}" media="print" onload="this.media=\'all\'">'
+                                  f'<noscript>{FONT_CSS}</noscript>', 1)
+
+
 def build(out: pathlib.Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     body = SRC.read_text(encoding="utf-8")
+    body = split_app_script(body, out.parent)
+    body = async_fonts(body)
     m = re.match(r"\s*<title>(.*?)</title>\s*", body, re.S)
     if m:
         body = body[m.end():]
