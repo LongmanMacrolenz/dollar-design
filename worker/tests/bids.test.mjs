@@ -73,7 +73,7 @@ test('Worker: 키 없으면 호출하지 않고, 키가 있으면 모아서 관�
   }finally{await none.dispose();}
   const mf=make({DATA_GO_KR_KEY:'synthetic-key'});
   try{
-    let s;for(let i=0;i<4;i++)s=JSON.parse((await call(mf,'bids/run',{})).text);   // 백필은 여러 번에 걸쳐 끝난다
+    let s;for(let i=0;i<12;i++)s=JSON.parse((await call(mf,'bids/run',{})).text);   // 백필은 여러 번에 걸쳐 끝난다(6일 구간 × 검색어 ≈ 300회, 한 번에 40회)
     assert.equal(s.state.configured,true);assert.equal(s.state.pending,0);assert.ok(s.state.lastSuccess);
     assert.deepEqual(s.bids.map(b=>b.id),['S1-000']);assert.equal(s.bids[0].closed,false);
     assert.ok(!JSON.stringify(s).includes('synthetic-key'));
