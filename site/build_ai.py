@@ -21,7 +21,7 @@ DOCS = ROOT.parent / "docs"
 def header_block(info, years):
     lines = ["# 볼트노트 (Boltnote)", "",
              "> 산업용 볼트·너트·스터드 등 체결부품의 사양을 검토하고 견적·공급하는 사업자 간(B2B) 거래 사이트. "
-             "한국 국내 납품, 견적은 원화(KRW). 규격표·규격 사전·제품 구매 안내를 정적 페이지로 공개한다.", "",
+             "국내 고객은 원화(KRW), 해외 고객은 USD로 EXW·FOB(한국) 조건 견적. 규격표·규격 사전·제품 구매 안내를 정적 페이지로 공개한다.", "",
              f"- 운영: 볼트노트, 대표 {info['owner']}" + (f" (기계엔지니어, 회전기기 분야 {years}년)" if years else "") if info["owner"] else "- 운영: 볼트노트",
              ]
     if info["bizNo"]:
@@ -59,7 +59,7 @@ def build():
         sec += ["", "## 엔지니어 노트 (대표 박세중이 쓴 사양 읽기 글)", "", f"- [엔지니어 노트 전체]({SITE_URL}notes/)"]
         sec += [f"- [{n['title']}]({SITE_URL}notes/{n['slug']}): {n['desc']}" for n in notes]
         sec += [f"- [Engineer notes (English)]({SITE_URL}en/notes/)"]
-    sec += ["", "## English (same pages in English)", "", f"- [English home, RFQ in English]({SITE_URL}en/): quoted in KRW for delivery within Korea",
+    sec += ["", "## English (same pages in English)", "", f"- [English home, RFQ in English]({SITE_URL}en/): overseas customers are quoted in USD on EXW or FOB terms (Korea); customers in Korea in KRW",
             f"- [Dimension tables]({SITE_URL}en/tables/) · [Product guides]({SITE_URL}en/products/) · [Standards glossary]({SITE_URL}en/lib/): each page has the same path under /en/ (e.g. {SITE_URL}en/tables/<slug>)"]
     sec += ["", "## Optional", "",
             f"- [사이트맵]({SITE_URL}sitemap.xml)", ""]

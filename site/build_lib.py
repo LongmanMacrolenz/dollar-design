@@ -16,6 +16,7 @@ from catalog import catalog, SITE_URL, SITE_REV, SOCIAL_IMAGE, product_path, pro
 ROOT = pathlib.Path(__file__).resolve().parent
 DOCS = ROOT.parent / "docs"
 CHECKED = "2026-10"
+EN_DESC_LIMIT = 155   # 영문 meta description 한도 (한국어는 catalog.compact_description 기본 80자)
 KIND = {"std": "규격", "grade": "등급", "mat": "재질", "thread": "나사", "concept": "개념·설계", "doc": "서류", "test": "시험", "coat": "코팅·부식", "part": "부품 용어"}
 KIND_ORDER = ["std", "grade", "mat", "thread", "concept", "doc", "test", "coat", "part"]
 GUIDE = json.loads((ROOT / "lib-guide.json").read_text(encoding="utf-8"))
@@ -29,8 +30,10 @@ def org_node(info: dict | None = None, lang: str = "ko") -> dict:
     t = (ROOT / "page.html").read_text(encoding="utf-8")
     m = re.search(r"ownerYears: '(\d+)'", t)
     node = {"@type": "Organization", "@id": SITE_URL + "#organization", "name": "볼트노트", "alternateName": "Boltnote", "url": SITE_URL,
-            "logo": SITE_URL + "brand/boltnote-mark.svg", "description": ("Specification review, quotation and supply of industrial fasteners (bolts, nuts, studs) for business customers in Korea." if lang == "en" else "산업용 볼트·너트·스터드 등 체결부품의 사양 검토와 견적·공급 (사업자 간 거래)."),
-            "areaServed": "KR", "knowsAbout": (["fasteners", "bolts", "nuts", "studs", "ASTM A193 / A194", "ISO 4017 / ISO 4032"] if lang == "en" else ["체결부품", "볼트", "너트", "스터드", "ASTM A193 / A194", "ISO 4017 / ISO 4032"])}
+            "logo": SITE_URL + "brand/boltnote-mark.svg", "description": ("Specification review, quotation and supply of industrial fasteners (bolts, nuts, studs), business to business. Overseas customers are quoted in USD on EXW or FOB terms (Korea); customers in Korea in KRW." if lang == "en" else "산업용 볼트·너트·스터드 등 체결부품의 사양 검토와 견적·공급 (사업자 간 거래)."),
+            "knowsAbout": (["fasteners", "bolts", "nuts", "studs", "ASTM A193 / A194", "ISO 4017 / ISO 4032"] if lang == "en" else ["체결부품", "볼트", "너트", "스터드", "ASTM A193 / A194", "ISO 4017 / ISO 4032"])}
+    if lang != "en":   # 영문 쪽은 해외 고객도 받으므로(USD·EXW/FOB, 대표 결재 a11 2026-12-04) 지역을 한국으로 묶지 않는다
+        node["areaServed"] = "KR"
     if info.get("owner"):
         person = {"@type": "Person", "@id": SITE_URL + "#owner", "name": info["owner"], "jobTitle": ("Owner · Mechanical engineer" if lang == "en" else "대표 · 기계엔지니어"), "worksFor": {"@id": SITE_URL + "#organization"}}
         if m:
@@ -183,9 +186,10 @@ def page(title: str, desc: str, path: str, body: str, ld: dict | None = None, in
 
 
 def _page(title: str, desc: str, path: str, body: str, ld: dict | None = None, index: bool = True, lang: str = "ko", alternates: dict | None = None) -> str:
-    """정적 페이지의 공통 틀. index=False는 검색에 넣지 않는 페이지(404 안내)로, 표준 주소와 og:url을 내지 않는다."""
+    """정적 페이지의 공통 틀. index=False는 검색에 넣지 않는 페이지(404 안내)로, 표준 주소와 og:url을 내지 않는다.
+    설명(meta description)은 한국어 80자, 영문 155자 안팎까지 (영어는 같은 뜻에 글자가 더 든다. mk2 2026-12-04)."""
     url = SITE_URL + path
-    desc = compact_description(desc)
+    desc = compact_description(desc, EN_DESC_LIMIT if lang == "en" else 80)
     return (
         f'<!doctype html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<link rel="icon" href="/brand/boltnote-mark.svg" type="image/svg+xml">\n'
