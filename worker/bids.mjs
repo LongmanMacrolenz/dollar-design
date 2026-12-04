@@ -4,8 +4,8 @@
 // - 이 서비스는 명세상 SSL이 없어 http로 부른다(https는 연결이 끊긴다). 실패하면 https로 한 번 더 시도한다.
 // - 모으는 것은 공개된 공고 정보뿐이다. 담당자 이름·전화·메일은 저장하지 않는다.
 // - 참가 자격 표시는 응답 필드·공고명으로 고른 "확인할 점"이다. 자격을 판정하지 않는다(공고문을 봐야 한다).
-export const BID_BASE='apis.data.go.kr/1230000/ad/BidPublicInfoService';
-export const BID_OPERATION='getBidPblancListInfoThngPPSSrch';   // 물품, 공고명(bidNtceNm) 부분일치 검색
+export const BID_BASE='apis.data.go.kr/1230000/ad/BidPublicInfoService02';   // 2026-12 기준 서비스. 예전 주소(02 없음)는 새 키를 '등록되지 않은 서비스키'(30)로 거절한다.
+export const BID_OPERATION='getBidPblancListInfoThngPPSSrch02';   // 물품, 공고명(bidNtceNm) 부분일치 검색
 // 공고명 검색어. 서버가 부분일치로 찾고, 아래 FASTENER로 한 번 더 거른다.
 export const BID_KEYWORDS=['볼트','너트','스터드','와셔','와샤','앵커','리벳','스크류','스크루','나사','분할핀','스프링핀','평행핀','테이퍼핀','스냅링','멈춤링','패스너','화스너','체결구'];
 const FASTENER=/볼트|너트|스터드|와셔|와샤|앵커|리벳|스크[류루]|나사|분할\s*핀|스프링\s*핀|평행\s*핀|테이퍼\s*핀|스냅\s*링|멈춤\s*링|[패화]스너|체결구|fastener|bolt|nut|washer|stud|rivet|screw/i;
@@ -19,7 +19,7 @@ const NOT_FASTENER=[
 export const RUN_LIMIT=40;            // 한 번 실행에 부를 최대 호출 수 (무료 요금제 하위 요청 50개 아래)
 export const ROWS=100;
 export const BACKFILL_DAYS=90;
-export const WINDOW_DAYS=30;          // 조회 기간 상한(약 1개월)에 맞춘 구간 길이
+export const WINDOW_DAYS=6;           // 02 API 조회 기간 상한(7일 미만, 넘으면 resultCode 07 입력범위값 초과)에 맞춘 구간 길이
 export const KEEP_DAYS=200;           // 마감 지난 지 이만큼 된 공고는 지운다
 
 const KST=9*3600000;
@@ -44,7 +44,7 @@ export function parseBidResponse(body){
   if(t.startsWith('{')){
     let p;try{p=JSON.parse(t);}catch{return {code:'PARSE',message:'응답을 읽지 못했습니다.',items:[],total:0};}
     const err=p.OpenAPI_ServiceResponse?.cmmMsgHeader;if(err)return {code:String(err.returnReasonCode||'ERR'),message:String(err.returnAuthMsg||err.errMsg||''),items:[],total:0};
-    const r=p.response||p,header=r.header||{},bodyPart=r.body||{};
+    const r=p.response||p['nkoneps.com.response.ResponseError']||p,header=r.header||{},bodyPart=r.body||{};
     let items=bodyPart.items??[];if(items&&!Array.isArray(items))items=items.item??[];if(items&&!Array.isArray(items))items=[items];
     return {code:String(header.resultCode??''),message:String(header.resultMsg??''),items:(items||[]).filter(x=>x&&typeof x==='object'),total:Number(bodyPart.totalCount||0)};
   }
@@ -118,8 +118,11 @@ export function dailyTasks(now){const from=dayStart(now-86400000);return BID_KEY
 
 // 한 번 실행: 할 일을 limit 호출까지 처리한다. fetchText(url)는 본문 문자열을 돌려준다(시험에서 바꿔 끼운다).
 // 반환: {records, tasks(남은 할 일), calls, error}
+// 예전에 저장된 긴 구간(30일) 할 일도 WINDOW_DAYS 단위로 잘라 쓴다.
+export function splitTasks(tasks){const out=[],span=WINDOW_DAYS*86400000;for(const t of tasks||[]){if(t.to-t.from<span){out.push(t);continue;}for(let s=t.from;s<t.to;s+=span)out.push({...t,from:s,to:Math.min(s+span-60000,t.to),page:1});}return out;}
+
 export async function runBidTasks(key,tasks,fetchText,limit=RUN_LIMIT){
-  const queue=[...tasks],records=[];let calls=0,error=null;
+  const queue=splitTasks(tasks),records=[];let calls=0,error=null;
   while(queue.length&&calls<limit){
     const t=queue[0];let body=null;
     for(const scheme of ['http','https']){
