@@ -7,7 +7,7 @@ import {MAIL_ACCOUNT,MAX_MAIL_BYTES,MailError,mailErrorMessage,ImapClient,parseM
 import {productCandidate} from './product.mjs';
 import {businessDate} from './dates.mjs';
 import {BUSINESS,quoteMessage,inquiryMessage} from './templates.mjs';
-import {backfillTasks,dailyTasks,runBidTasks,bidsCSV,bidTime,kstDay,kstHour,KEEP_DAYS} from './bids.mjs';
+import {backfillTasks,dailyTasks,splitTasks,runBidTasks,bidsCSV,bidTime,kstDay,kstHour,KEEP_DAYS} from './bids.mjs';
 import {parseBOM,mailBOM,workflowFor,workflowCSV,requirementsFor,supplierSearches,inquiryConditions,replyTarget,supplierRequest} from './workflow.mjs';
 
 function expectedRevision(body,old){if(old&&body.revision!==old.revision)throw new DomainError('다른 창에서 변경되었습니다. 다시 불러오세요.',409);return body.revision;}
@@ -264,6 +264,7 @@ export class ProcurementStore extends DurableObject {
       if(!force&&s.pausedUntil&&now<s.pausedUntil)return this.bidState();
       if(!s.tasks&&!s.backfilled){s.tasks=backfillTasks(now);s.backfilled=true;s.lastDaily=today;s.startedAt=new Date(now).toISOString();}
       if(s.lastDaily!==today&&kstHour(now)>=6){s.tasks=[...(s.tasks||[]),...dailyTasks(now)];s.lastDaily=today;}
+      s.tasks=s.tasks?splitTasks(s.tasks):s.tasks;   // 옛 30일 구간을 6일 구간으로 (02 API 기간 한도)
       if(s.tasks?.length){
         const r=await runBidTasks(key,s.tasks,async url=>(await fetch(url,{headers:{Accept:'application/json'}})).text());
         let added=0;
