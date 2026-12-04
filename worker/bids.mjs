@@ -4,8 +4,8 @@
 // - 이 서비스는 명세상 SSL이 없어 http로 부른다(https는 연결이 끊긴다). 실패하면 https로 한 번 더 시도한다.
 // - 모으는 것은 공개된 공고 정보뿐이다. 담당자 이름·전화·메일은 저장하지 않는다.
 // - 참가 자격 표시는 응답 필드·공고명으로 고른 "확인할 점"이다. 자격을 판정하지 않는다(공고문을 봐야 한다).
-export const BID_BASE='apis.data.go.kr/1230000/ad/BidPublicInfoService';
-export const BID_OPERATION='getBidPblancListInfoThngPPSSrch';   // 물품, 공고명(bidNtceNm) 부분일치 검색
+export const BID_BASE='apis.data.go.kr/1230000/ad/BidPublicInfoService02';   // 2026-12-04: 옛 주소(02 없음)는 같은 키로 resultCode 30(등록되지 않은 서비스키). 포털 안내 주소는 02
+export const BID_OPERATION='getBidPblancListInfoThngPPSSrch02';   // 물품, 공고명(bidNtceNm) 부분일치 검색
 // 공고명 검색어. 서버가 부분일치로 찾고, 아래 FASTENER로 한 번 더 거른다.
 export const BID_KEYWORDS=['볼트','너트','스터드','와셔','와샤','앵커','리벳','스크류','스크루','나사','분할핀','스프링핀','평행핀','테이퍼핀','스냅링','멈춤링','패스너','화스너','체결구'];
 const FASTENER=/볼트|너트|스터드|와셔|와샤|앵커|리벳|스크[류루]|나사|분할\s*핀|스프링\s*핀|평행\s*핀|테이퍼\s*핀|스냅\s*링|멈춤\s*링|[패화]스너|체결구|fastener|bolt|nut|washer|stud|rivet|screw/i;
@@ -19,7 +19,7 @@ const NOT_FASTENER=[
 export const RUN_LIMIT=40;            // 한 번 실행에 부를 최대 호출 수 (무료 요금제 하위 요청 50개 아래)
 export const ROWS=100;
 export const BACKFILL_DAYS=90;
-export const WINDOW_DAYS=30;          // 조회 기간 상한(약 1개월)에 맞춘 구간 길이
+export const WINDOW_DAYS=6;           // 02 API는 조회 기간이 7일 이상이면 resultCode 07(입력범위값 초과). 6일 구간
 export const KEEP_DAYS=200;           // 마감 지난 지 이만큼 된 공고는 지운다
 
 const KST=9*3600000;
@@ -108,7 +108,10 @@ export function bidTime(s){
   if(!m)return null;const t=Date.parse(`${m[1]}-${m[2]}-${m[3]}T${m[4]||'00'}:${m[5]||'00'}:00+09:00`);return Number.isFinite(t)?t:null;
 }
 
-// 할 일 목록: [{from,to,keyword,page}]. 백필은 30일 구간 × 검색어, 매일은 전날 0시~지금 × 검색어
+// 저장된 옛 할 일(30일 구간)을 WINDOW_DAYS 구간으로 나눈다. 짧은 것은 그대로
+export function splitTasks(tasks){const W=WINDOW_DAYS*86400000,out=[];for(const t of tasks||[]){if(!(t.to-t.from>W)){out.push(t);continue;}for(let a=t.from;a<t.to;a+=W)out.push({...t,from:a,to:Math.min(a+W-60000,t.to),page:1});}return out;}
+
+// 할 일 목록: [{from,to,keyword,page}]. 백필은 WINDOW_DAYS 구간 × 검색어, 매일은 전날 0시~지금 × 검색어
 export function backfillTasks(now,days=BACKFILL_DAYS){
   const tasks=[];const end=now;let start=dayStart(now-days*86400000);
   while(start<end){const to=Math.min(start+WINDOW_DAYS*86400000-60000,end);for(const keyword of BID_KEYWORDS)tasks.push({from:start,to,keyword,page:1});start+=WINDOW_DAYS*86400000;}

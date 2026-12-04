@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Miniflare,convertV4MiniflareOptions} from 'miniflare';
 import {build} from 'esbuild';
-import {parseBidResponse,normalizeBid,isFastener,runBidTasks,bidURL,backfillTasks,dailyTasks,bidsCSV,bidTime,normalizeKey,BID_KEYWORDS} from '../bids.mjs';
+import {parseBidResponse,normalizeBid,isFastener,runBidTasks,bidURL,backfillTasks,splitTasks,dailyTasks,bidsCSV,bidTime,normalizeKey,BID_KEYWORDS} from '../bids.mjs';
 
 // 합성 응답 (실제 공고가 아님). 필드 이름은 나라장터 입찰공고정보서비스 PPSSrch 응답 명세의 이름을 쓴다.
 const item=(no,title,extra={})=>({bidNtceNo:no,bidNtceOrd:'000',bidNtceNm:title,ntceKindNm:'등록공고',ntceInsttNm:'시험기관',dminsttNm:'시험수요기관',bidNtceDt:'2026-11-20 10:00:00',bidClseDt:'2099-12-01 10:00:00',opengDt:'2099-12-01 11:00:00',presmptPrce:'12000000',cntrctCnclsMthdNm:'제한경쟁',sucsfbidMthdNm:'적격심사',rgnLmtBidLocplcJdgmBssNm:'',indstrytyLmtYn:'Y',bidNtceDtlUrl:'https://example.com/bid/'+no,ntceSpecDocUrl1:'https://example.com/file/'+no,ntceSpecFileNm1:'규격서.hwp',ntceInsttOfclNm:'담당자',ntceInsttOfclTelNo:'000-0000-0000',...extra});
@@ -38,7 +38,10 @@ test('조회 주소: http, 키는 한 번만 인코딩, 공고명 검색',()=>{
   assert.equal(u.searchParams.get('inqryBgnDt'),'202611230000');assert.equal(u.searchParams.get('inqryEndDt'),'202611240600');assert.equal(u.searchParams.get('pageNo'),'2');
   const now=Date.parse('2026-11-24T06:00:00+09:00');
   assert.equal(dailyTasks(now).length,BID_KEYWORDS.length);
-  const back=backfillTasks(now);assert.ok(back.length>=BID_KEYWORDS.length*3);assert.ok(back.every(t=>t.to-t.from<=30*86400000));
+  const back=backfillTasks(now);assert.ok(back.length>=BID_KEYWORDS.length*3);assert.ok(back.every(t=>t.to-t.from<7*86400000));
+  const split=splitTasks([{from:now-30*86400000,to:now,keyword:'볼트',page:3},{from:now-86400000,to:now,keyword:'너트',page:2}]);
+  assert.ok(split.length>=6&&split.every(t=>t.to-t.from<7*86400000));assert.equal(split.at(-1).keyword,'너트');assert.equal(split.at(-1).page,2);assert.equal(split[0].page,1);
+  assert.ok(bidURL('KEY',{from:now-86400000,to:now,keyword:'볼트',page:1}).includes('BidPublicInfoService02/getBidPblancListInfoThngPPSSrch02'));
 });
 
 test('실행: 쪽 넘김, 자료 없음, https 재시도, 오류에서 멈춤, 호출 상한',async()=>{
@@ -73,7 +76,7 @@ test('Worker: 키 없으면 호출하지 않고, 키가 있으면 모아서 관�
   }finally{await none.dispose();}
   const mf=make({DATA_GO_KR_KEY:'synthetic-key'});
   try{
-    let s;for(let i=0;i<4;i++)s=JSON.parse((await call(mf,'bids/run',{})).text);   // 백필은 여러 번에 걸쳐 끝난다
+    let s;for(let i=0;i<20;i++){s=JSON.parse((await call(mf,'bids/run',{})).text);if(!s.state.pending)break;}   // 백필은 여러 번에 걸쳐 끝난다 (6일 구간이라 약 8번)
     assert.equal(s.state.configured,true);assert.equal(s.state.pending,0);assert.ok(s.state.lastSuccess);
     assert.deepEqual(s.bids.map(b=>b.id),['S1-000']);assert.equal(s.bids[0].closed,false);
     assert.ok(!JSON.stringify(s).includes('synthetic-key'));
