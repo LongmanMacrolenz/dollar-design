@@ -52,7 +52,7 @@ def build(root: pathlib.Path):
 
 
 def tree(root: pathlib.Path):
-    keep = [root / "site" / "page.html", root / "docs" / "index.html", root / "docs" / "404.html", root / "docs" / "sitemap.xml", root / "docs" / "robots.txt", root / "docs" / "ads.txt", root / "docs" / "llms.txt", root / "docs" / "llms-full.txt"]
+    keep = [root / "site" / "page.html", root / "docs" / "index.html", root / "docs" / "404.html", root / "docs" / "sitemap.xml", root / "docs" / "sitemap-all.xml", root / "docs" / "robots.txt", root / "docs" / "ads.txt", root / "docs" / "llms.txt", root / "docs" / "llms-full.txt"]
     keep += sorted((root / "docs" / "lib").glob("*.html"))
     keep += sorted((root / "docs" / "products").rglob("*.html"))
     keep += sorted((root / "docs" / "tables").glob("*.html"))

@@ -394,6 +394,15 @@ def check_sales(page, BASE, OUT):
 
 def check_trad(page, BASE, OUT):
   """Transition 광고 (대표 요청 2026-11-19): 규격표 낱장에서 A·B·C가 그려지고 견적 단추 뒤에 오며, 핸드폰에서 B는 숨고, /en/에는 없고, 앱의 견적 화면에서는 띠가 숨는다."""
+  if 'adsOn: false' in (ROOT/'site'/'page.html').read_text(encoding='utf-8'):
+    # 광고 끔 (대표 결정 2026-12-04, SHOP.adsOn): 정적 쪽과 홈 어디에도 광고 스크립트·광고 링크·애드센스가 없고 가로 넘침도 없다
+    ctx=page.context.browser.new_context(viewport={'width':1280,'height':900});w=ctx.new_page();problems=[];w.on('pageerror',lambda e:problems.append(str(e)))
+    for url in ('/tables/clevis-pin','/products/hex-nut','/'):
+      w.goto(BASE+url);w.wait_for_timeout(700)
+      assert w.locator('.tr-ad a, .tr-ad img').count()==0 and w.locator('script[src*="tr-ad"], script[src*="adsbygoogle"], link[href*="tr-ad"]').count()==0,url
+      assert w.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),url
+    assert not problems,problems
+    ctx.close();print('광고 끔: 정적 쪽·홈에 광고 스크립트·광고 없음: PASS');return
   wide=page.context.browser.new_context(viewport={'width':1280,'height':900});w=wide.new_page();problems=[];w.on('pageerror',lambda e:problems.append(str(e)))
   w.goto(BASE+'/tables/clevis-pin');w.wait_for_selector('.tr-ad[data-slot=inline] a')
   inline=w.locator('.tr-ad[data-slot=inline] a');side=w.locator('.tr-ad[data-slot=side] a');foot=w.locator('.tr-ad[data-slot=foot] a')

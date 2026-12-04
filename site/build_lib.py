@@ -68,6 +68,7 @@ def site_info() -> dict:
         "analyticsToken": val(r"analyticsToken: '([^']*)'"),   # 비어 있고 analyticsAuto가 true면 Cloudflare 자동 설치(스크립트를 직접 넣지 않는다)
         "adsenseClient": val(r"adsenseClient: '([^']*)'"),
         "funnelCount": val(r"funnelCount: (true|false)") == "true",   # 문의 집계 스위치 (e1_data.js SHOP.funnelCount)
+        "adsOn": val(r"adsOn: (true|false)") != "false",   # 광고 스위치 (e1_data.js SHOP.adsOn, 2026-12-04 끔). 값이 없으면 켠 것으로 본다
     }
 
 
@@ -84,18 +85,23 @@ def beacon_tag(info: dict | None = None) -> str:
 
 # Transition 광고 (대표 요청 2026-11-19, 원본 site/tr-ad/, README는 대표가 준 패키지): 한국어 쪽에서만 불러온다.
 # 자리는 빈 상자(<div class="tr-ad" data-slot=…>)이고 스크립트가 채운다. 규칙: 견적 안내 다음에 둔다, 팝업·고정 띠 없음, 영문·견적함·견적 요청·BOM 화면 없음.
-TRAD = '<link rel="stylesheet" href="/assets/tr-ad/tr-ad.css">\n<link rel="stylesheet" href="/assets/tr-ad/bn-ad.css">\n<script src="/assets/tr-ad/tr-ad.js" defer></script>\n<script src="/assets/tr-ad/bn-ad.js" defer></script>\n'
+# 광고 스위치 (대표 결정 2026-12-04, SHOP.adsOn): 끄면 애드센스·Transition 광고의 스크립트와 자리를 어느 쪽에도 넣지 않는다. 광고 파일(docs/assets/tr-ad/)과 ads.txt 는 다시 켤 때를 위해 둔다
+ADS_ON = site_info()["adsOn"]
+TRAD = ('<link rel="stylesheet" href="/assets/tr-ad/tr-ad.css">\n<link rel="stylesheet" href="/assets/tr-ad/bn-ad.css">\n<script src="/assets/tr-ad/tr-ad.js" defer></script>\n<script src="/assets/tr-ad/bn-ad.js" defer></script>\n' if ADS_ON else "")
 
 
 def ad_slot(slot: str, topic: str = "", cls: str = "") -> str:
     """slot: inline(본문 카드) · side(옆 칸 카드, 넓은 화면만) · foot(바닥 띠). topic은 쪽의 주제(스터드·플랜지·펌프 쪽에서 광고 순서를 고른다)."""
+    if not ADS_ON:   # 광고 끔 (2026-12-04): 빈 상자도 남기지 않는다
+        return ""
     return f'<div class="tr-ad{" " + cls if cls else ""}" data-slot="{slot}"' + (f' data-topic="{e(topic)}"' if topic else "") + "></div>"
 
 
 def adsense_tag(info: dict | None = None) -> str:
     """구글 애드센스 스크립트. SHOP.adsenseClient(e1_data.js)가 비어 있으면 아무것도 넣지 않는다. 게시자 ID는 공개 값이다."""
-    cid = (info or site_info()).get("adsenseClient", "")
-    if not cid:
+    info = info or site_info()
+    cid = info.get("adsenseClient", "")
+    if not cid or not info.get("adsOn", True):   # 광고 끔(SHOP.adsOn false, 2026-12-04)이면 넣지 않는다
         return ""
     if not re.fullmatch(r"ca-pub-\d{10,}", cid):
         raise ValueError("SHOP.adsenseClient 형식이 이상합니다")
@@ -103,6 +109,9 @@ def adsense_tag(info: dict | None = None) -> str:
 
 
 ADSENSE = adsense_tag()
+# 구글에서만 뺄 얇은 제품 안내 (대표 결정 2026-12-04, 목록과 기준은 site/google_noindex.json): 그 쪽에 meta googlebot noindex 를 달고 docs/sitemap.xml 에서 뺀다.
+# 네이버·빙은 그대로 색인한다(robots 는 index,follow 그대로, 모든 주소는 docs/sitemap-all.xml).
+GOOGLE_NOINDEX = frozenset(json.loads((ROOT / "google_noindex.json").read_text(encoding="utf-8"))["paths"])
 
 
 CSS = """
@@ -194,6 +203,7 @@ def _page(title: str, desc: str, path: str, body: str, ld: dict | None = None, i
         f'<!doctype html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<link rel="icon" href="/brand/boltnote-mark.svg" type="image/svg+xml">\n'
         + ('<meta name="robots" content="index,follow">\n' if index else '<meta name="robots" content="noindex,follow">\n')
+        + ('<meta name="googlebot" content="noindex,follow">\n' if index and path in GOOGLE_NOINDEX else "")   # 구글에서만 뺀 얇은 제품 안내 (site/google_noindex.json)
         + f"<title>{e(title)}</title>\n<meta name=\"description\" content=\"{e(desc)}\">\n" + (f"<link rel=\"canonical\" href=\"{url}\">\n" if index else "")
         + "".join(f'<link rel="alternate" hreflang="{k}" href="{SITE_URL}{v}">\n' for k, v in (alternates or {}).items())
         +
@@ -386,8 +396,14 @@ def main() -> None:
     urls += [SITE_URL + "en/rfq", SITE_URL + "en/bom"]   # 영문 견적 요청·BOM 읽기 (site/build_en.py)
     from build_ads import ads_urls   # 광고 문의 (site/build_ads.py)
     urls += ads_urls()
-    (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                      + "".join(f"  <url><loc>{u}</loc><lastmod>{SITE_REV}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    def sitemap(name, chosen):
+        (DOCS / name).write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                 + "".join(f"  <url><loc>{u}</loc><lastmod>{SITE_REV}</lastmod></url>\n" for u in chosen) + "</urlset>\n", encoding="utf-8")
+    stale = GOOGLE_NOINDEX - {u[len(SITE_URL):] for u in urls}
+    if stale:
+        raise SystemExit(f"site/google_noindex.json 에 사이트에 없는 주소가 있습니다(품목 이름이 바뀌었으면 목록도 고친다): {sorted(stale)[:5]}")
+    sitemap("sitemap.xml", [u for u in urls if u[len(SITE_URL):] not in GOOGLE_NOINDEX])   # 구글용(robots.txt·서치 콘솔): 구글에서 뺀 얇은 쪽은 넣지 않는다
+    sitemap("sitemap-all.xml", urls)   # 네이버·빙·IndexNow 용 모든 주소. 서치어드바이저·빙 웹마스터에 따로 내고 robots.txt 에는 적지 않는다 (2026-12-04)
     (DOCS / "robots.txt").write_text(f"# 검색엔진과 AI 로봇 모두 허용한다 (규격표·제품 안내는 인용되도록 열어 둔다). AI 요약 안내: {SITE_URL}llms.txt\nUser-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
     # ads.txt: 애드센스 게시자 ID가 있을 때만 만든다 (f08c47fec0942fa0은 Google의 공개 인증기관 ID)
     cid = info.get("adsenseClient", "")
