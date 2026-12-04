@@ -17,7 +17,8 @@
     "pi": "2026-12-15",
     "poDelivery": "2027-01-12",
     "ci": "2027-01-20",
-    "dn": "2027-01-20"
+    "dn": "2027-01-20",
+    "customerPo": "2026-12-15"
   },
   "customer": {
     "name": "Example Industrial Trading LLC",

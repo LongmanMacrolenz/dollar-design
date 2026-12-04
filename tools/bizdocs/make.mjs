@@ -166,7 +166,7 @@ const BODY = {
     + itemsTable({ buy: true, extra: [[t('Documents', '서류'), x => x.cert || TERMS.certs]] })
     + termsBox([[t('Delivery place', '납품 장소'), D.poDeliveryPlace || ''], [t('Payment', '결제'), D.poPayment || ''], [t('Packing / marking', '포장·표시'), D.poPacking || t('Export packing; heat/lot number on each carton label', '수출 포장, 상자마다 히트·로트 번호 표시')], [t('Certificates', '성적서'), t('Original manufacturer EN 10204 3.1 (unaltered), matching heat/lot of the delivered goods', '제조사 원본 EN 10204 3.1 (수정 없음), 납품품 히트·로트와 일치')], [t('Substitution', '대체'), t('Not permitted without written approval', '서면 승인 없는 대체 금지')]])
     + sign(`${t('Accepted by supplier (signature, date)', '공급자 확인 (서명·일자)')}:`, `<b>${esc(T(SELF.owner, SELF.ownerKo))}</b> · ${t('Boltnote', '볼트노트')}`); },
-  oa: () => head('oa') + meta([[T('Document no.', '문서 번호'), num('oa')], [T('Date', '일자'), fmtDate(dt('oa'))], [T('Your PO no.', '귀사 발주 번호'), C.po], [T('Your PO date', '발주 일자'), fmtDate(D.dates && D.dates.po)], [T('Our quotation', '견적 번호'), num('quote')]])
+  oa: () => head('oa') + meta([[T('Document no.', '문서 번호'), num('oa')], [T('Date', '일자'), fmtDate(dt('oa'))], [T('Your PO no.', '귀사 발주 번호'), C.po], [T('Your PO date', '발주 일자'), fmtDate(D.dates && D.dates.customerPo)], [T('Our quotation', '견적 번호'), num('quote')]])
     + `<div class="parties">${party(T('TO', '수신'), C)}${party(T('FROM', '발신'), selfParty())}</div>`
     + `<p>${T('We acknowledge and accept your purchase order on the terms below. Any difference from your order is listed under Deviations.', '아래 조건으로 귀사 발주를 확인합니다. 발주와 다른 점은 편차 칸에 적었습니다.')}</p>`
     + itemsTable() + termsBox([[T('Incoterms', '인도 조건'), TERMS.incoterms], [T('Delivery', '납기'), TERMS.lead], [T('Payment', '결제'), TERMS.payment], [T('Certificates', '성적서'), TERMS.certs], [T('Deviations', '편차'), TERMS.deviations || T('None', '없음')]])
@@ -228,6 +228,11 @@ const MAIL = {
 };
 const signoff = `\nBest regards,\n${SELF.owner}\nBoltnote\n${SELF.email} | ${SELF.tel}\n${SELF.web}\n`;
 
+// 발주서(F06)에 꼭 있어야 할 값이 비면 경고 (dates.po = 볼트노트 발주일, dates.customerPo = 고객 PO 일자로 서로 다르다)
+if (want.includes('po')) {
+  const miss = [[!(D.dates && D.dates.poDelivery), 'dates.poDelivery (납기 요청일)'], [!D.poPayment, 'poPayment (결제 조건·시점)'], [!(S.email || S.attn), 'supplier.email/attn (공급처 연락처)'], [!S.quoteRef, 'supplier.quoteRef (공급처 견적 번호)']].filter(x => x[0]).map(x => x[1]);
+  if (miss.length) console.log('주의: 발주서에 빈 값 — ' + miss.join(', '));
+}
 // ── 출력 ──
 fs.mkdirSync(OUT, { recursive: true });
 const docs = want.map(k => { CURL = langOf(k); return { k, no: num(k), html: `<!doctype html><html lang="${CURL}"><head><meta charset="utf-8"><title>${num(k)}</title><style>${CSS}</style></head><body>${BODY[k]()}</body></html>` }; });
