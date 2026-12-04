@@ -7,7 +7,7 @@ import {MAIL_ACCOUNT,MAX_MAIL_BYTES,MailError,mailErrorMessage,ImapClient,parseM
 import {productCandidate} from './product.mjs';
 import {businessDate} from './dates.mjs';
 import {BUSINESS,quoteMessage,inquiryMessage} from './templates.mjs';
-import {backfillTasks,dailyTasks,splitTasks,runBidTasks,bidsCSV,bidTime,kstDay,kstHour,KEEP_DAYS} from './bids.mjs';
+import {backfillTasks,dailyTasks,splitTasks,isFastener,runBidTasks,bidsCSV,bidTime,kstDay,kstHour,KEEP_DAYS} from './bids.mjs';
 import {parseBOM,mailBOM,workflowFor,workflowCSV,requirementsFor,supplierSearches,inquiryConditions,replyTarget,supplierRequest} from './workflow.mjs';
 
 function expectedRevision(body,old){if(old&&body.revision!==old.revision)throw new DomainError('다른 창에서 변경되었습니다. 다시 불러오세요.',409);return body.revision;}
@@ -251,7 +251,7 @@ export class ProcurementStore extends DurableObject {
   bidState(){const s=this.get('bidsync','main')||{};const {tasks,...rest}=s;return {...rest,configured:!!this.env.DATA_GO_KR_KEY,pending:tasks?.length||0};}
   bids(){
     const now=Date.now();
-    const list=this.list('bid').map(b=>({...b,closed:(bidTime(b.closeAt)??Infinity)<now}));
+    const list=this.list('bid').filter(b=>isFastener(b.title)).map(b=>({...b,closed:(bidTime(b.closeAt)??Infinity)<now}));
     list.sort((a,b)=>(a.closed-b.closed)||((bidTime(a.closeAt)??9e15)-(bidTime(b.closeAt)??9e15)));
     return {state:this.bidState(),bids:list};
   }
