@@ -228,7 +228,10 @@ def product_page(id, f, ctx):
     title = f"{name} specifications and quotation | Boltnote"
     if len(title) > 70:
         title = f"{name} | Boltnote"
-    desc = compact(f"Buying guide for {name}: applicable standards, what to specify, and how to send a BOM or RFQ for a quotation in KRW or USD.")
+    desc = f"Buying guide for {name}: applicable standards, what to specify, and how to send a BOM or RFQ. Quoted in USD (EXW or FOB) or KRW."
+    if len(desc) > 155:   # 긴 품목 이름은 앞말을 줄여 견적 통화 문구가 잘리지 않게 (mk2 2026-12-04)
+        desc = f"{name}: standards, what to specify and how to send a BOM or RFQ. Quoted in USD (EXW or FOB) or KRW."
+    desc = compact(desc)
     image = image_for(id, ctx["shapes"])
     visual = (f'<figure><img src="{image}" width="576" height="432" alt="{e(name)} reference 3D shape" fetchpriority="high">'
               f'<figcaption>{NOTE_REF}<br>Dimensions, material and surface treatment are confirmed against your specification.</figcaption></figure>') if image else ""

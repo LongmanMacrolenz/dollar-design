@@ -128,6 +128,12 @@ def main():
         assert doc.h1 == 1 and doc.title.strip(), file
         en_page = file.relative_to(ROOT / "docs").parts[0] == "en"   # 영문 쪽 (site/build_en_site.py): 영어 설명은 80자보다 길다
         assert 0 < len(doc.meta["description"]) <= (160 if en_page else 80), file
+        if en_page:   # 영문 설명은 한국어 기준 80자에서 자르지 않는다 (mk2 2026-12-04): 잘렸다면(…) 120자 이상은 남아야 한다
+            assert not doc.meta["description"].endswith("…") or len(doc.meta["description"]) >= 120, f"English description cut too short: {file}"
+            # 영문 쪽 회사 문구는 화면과 같은 말 (대표 결재 a11): 해외 USD·EXW/FOB, 국내 KRW. 전화는 국제 표기
+            ld_text = json.dumps(doc.ld, ensure_ascii=False)
+            assert "customers in Korea." not in ld_text and '"areaServed": "KR"' not in ld_text, f"English structured data says Korea only: {file}"
+            assert "010-" not in " ".join(doc.visible) and not any(x.startswith("tel:0") for x in doc.links), f"English page phone must be international (+82): {file}"
         assert doc.meta["og:description"] == doc.meta["description"], file
         assert doc.meta["og:title"] == doc.title, file
         assert doc.meta["og:url"] == url, file
@@ -191,6 +197,7 @@ def main():
     for name in ("llms.txt", "llms-full.txt"):
         text = (ROOT / "docs" / name).read_text(encoding="utf-8")
         assert text.startswith("# 볼트노트") and SITE_URL in text and "workers.dev" not in text and SITE_REV in text, name
+        assert "delivery within Korea" not in text and "한국 국내 납품" not in text and "USD" in text, f"{name}: overseas quotation (USD, EXW/FOB) must match the English pages"
     assert (ROOT / "docs/llms.txt").read_text(encoding="utf-8").count("/tables/") >= len(table_data())
     sitemap = (ROOT / "docs/sitemap.xml").read_text(encoding="utf-8")
     lastmods = _re.findall(r"<lastmod>([0-9-]+)</lastmod>", sitemap)   # 쪽마다의 본문 수정일 (site/lastmod.py, 2026-12-03)

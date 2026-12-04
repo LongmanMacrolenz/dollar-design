@@ -1,6 +1,6 @@
 """English pages for overseas and English-speaking buyers → docs/en/index.html (대표 요청 2026-11-11).
 
-대상: 한국에 있는 외국계 공장·플랜트·EPC 현장의 엔지니어와 구매 담당. 해외 판매 페이지가 아니다:
+대상: 해외 구매자와 한국에 있는 외국계 공장·플랜트·EPC 현장의 엔지니어·구매 담당.
 국내 고객은 원화(KRW)·세금계산서, 해외 고객은 USD로 EXW·FOB 조건 견적(대표 결정 2026-12-04, 해외 고객이 주 고객).
 문구는 사이트에 이미 있는 사실만 영어로 옮긴다(회신 영업일·응대 시간·연락처는 site/page.html에서 읽는다).
 재고·가격·납기 약속, 실적·후기·인증, 회사·거래처 이름, 주소는 쓰지 않는다. 메일 앱을 여는 링크(mailto)는 두지 않는다.
@@ -88,6 +88,15 @@ def brand_strip(info):
             f'<p class="bn-strip-actions"><a class="bn-strip-btn" href="/en/rfq">Send a BOM / RFQ <span aria-hidden="true">→</span></a>{kakao}</p></div></aside>')
 
 
+def intl_tel(tel):
+    """국내 표기 전화(010-2093-0196, e1_data.js CONTACT.tel)를 해외에서 거는 국제 표기(+82-10-2093-0196)로. 영문 쪽만 쓴다 (대표 결재 a11 2026-12-04)."""
+    digits = re.sub(r"[^0-9]", "", tel)
+    if not digits.startswith("0"):
+        return tel
+    groups = re.findall(r"[0-9]+", tel)
+    return "+82-" + "-".join([groups[0][1:]] + groups[1:])
+
+
 def footer(info):
     cols = ('<div class="en-fcols"><div><b>Quotation</b><a href="/en/rfq">Send an RFQ</a><a href="/en/products/">Products</a><a href="/en/ads/">Advertise</a></div>'
             '<div><b>Collections</b><a href="/en/products/category/stud">Plant bolting</a><a href="/en/products/category/pin">Pump overhaul fasteners</a><a href="/en/products/category/stud">Flange bolt sets</a></div>'
@@ -95,7 +104,7 @@ def footer(info):
     return (brand_strip(info) + '<footer><div class="w"><a class="brand" href="/" aria-label="Boltnote home">' + MARK + '</a>' + cols
             + f'<div class="r"><span><b>Boltnote (볼트노트)</b> · fastener quotation and supply, Republic of Korea</span>'
             + (f'<span>Business registration no. {e(info["bizNo"])}</span>' if info["bizNo"] else "") + '</div>'
-            f'<div class="r"><span>E-mail {e(info["rfq"])}</span>' + (f'<span>Phone {e(info["tel"])} (weekdays 09:00–18:00 KST)</span>' if info["tel"] else "")
+            f'<div class="r"><span>E-mail {e(info["rfq"])}</span>' + (f'<span>Phone <a href="tel:{intl_tel(info["tel"]).replace("-", "")}">{e(intl_tel(info["tel"]))}</a> (weekdays 09:00–18:00 KST)</span>' if info["tel"] else "")
             + '<span>Hosting: Cloudflare, Inc. (USA)</span></div>'
             '<div class="r"><span><a href="/#privacy" lang="ko">개인정보 처리방침 (privacy policy, Korean)</a></span><span><a href="/#terms" lang="ko">이용약관 (terms, Korean)</a></span><span><a href="/en/#about">About</a></span></div>'
             '</div></footer>')
@@ -165,7 +174,7 @@ def bom_page(info):
     title = "BOM reader – paste your fastener BOM, read line by line | Boltnote"
     desc = "Paste a fastener BOM and see each line matched to standard, size, grade and finish, then turn it into an RFQ e-mail. Runs in your browser."
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": SITE_URL + "en/bom", "name": "Boltnote BOM reader", "description": desc, "url": SITE_URL + "en/bom",
-          "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en", "isAccessibleForFree": True, "publisher": {"@id": SITE_URL + "#organization"}}, *org_graph(info)]}
+          "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en", "isAccessibleForFree": True, "publisher": {"@id": SITE_URL + "#organization"}}, *org_graph(info, "en")]}
     (DOCS / "en" / "bom.html").write_text(page(title, desc, "en/bom", body, ld, lang="en", alternates={"ko": "", "en": "en/bom", "x-default": "en/bom"}).replace("</style>", EN_CSS + BOM_CSS + "</style>", 1), encoding="utf-8")
 
 
@@ -246,7 +255,7 @@ def rfq_page(info, days):
     title = "Send an RFQ – BOM, notes or drawings as they are | Boltnote"
     desc = "Send your BOM, RFQ, drawing or photo by e-mail as it is. An engineer reads every line and replies with a quotation and a C&D list."
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "ContactPage", "@id": SITE_URL + "en/rfq", "name": title, "description": desc, "url": SITE_URL + "en/rfq", "inLanguage": "en",
-          "dateModified": SITE_REV, "publisher": {"@id": SITE_URL + "#organization"}}, *org_graph(info)]}
+          "dateModified": SITE_REV, "publisher": {"@id": SITE_URL + "#organization"}}, *org_graph(info, "en")]}
     (DOCS / "en" / "rfq.html").write_text(page(title, desc, "en/rfq", body, ld, lang="en", alternates={"ko": "", "en": "en/rfq", "x-default": "en/rfq"}).replace("</style>", EN_CSS + RFQ_CSS + "</style>", 1), encoding="utf-8")
 
 
@@ -338,7 +347,7 @@ def build():
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": SITE_URL + "en/", "name": title, "description": desc, "url": SITE_URL + "en/", "inLanguage": "en", "dateModified": SITE_REV,
          "publisher": {"@id": SITE_URL + "#organization"}},
-        *org_graph(info)]}
+        *org_graph(info, "en")]}
     out = DOCS / "en"
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page(title, desc, "en/", body, ld, lang="en", alternates={"ko": "", "en": "en/", "x-default": "en/"}).replace("</style>", EN_CSS + "</style>", 1), encoding="utf-8")
