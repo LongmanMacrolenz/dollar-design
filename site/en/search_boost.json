@@ -1,0 +1,406 @@
+{
+  "_about": "English counterpart of site/search_boost.json (same keys, same meaning). Translated from the Korean source; values come from the same records. No Hangul.",
+  "products/foundation-bolt": {
+    "title": "Foundation (anchor) bolt standards, L and J type | Boltnote",
+    "desc": "Foundation bolt standards: KS B 1016, JIS B 1178, inch ASME B18.31.5 and ASTM F1554. L, J, LA and JA types and the dimensions we need for a quotation.",
+    "answer": "A foundation bolt (anchor bolt) is embedded before the concrete is poured to fix pumps, motors and steel columns. Metric bolts are specified by KS B 1016 and JIS B 1178; inch bolts by ASME B18.31.5 for the shape and ASTM F1554 (Grade 36, 55, 105) for the material. Shapes include the bent L and J types and the LA and JA types with an anchor plate; overall length, thread length and bend length come from the foundation drawing.",
+    "h2": "ASTM F1554 anchor bolt grades (inch material)",
+    "dimnote": "KS B 1016 dimensions per size (bend length, radius and so on) are not listed because they have not been checked against the standard text (to be confirmed). We quote from the dimensions on your foundation drawing.",
+    "faq": [
+      [
+        "What types of foundation bolt are there?",
+        "Bent L and J types, LA and JA types with an anchor plate, headed types, and straight rods used with nuts. Write the type exactly as it appears on the drawing."
+      ],
+      [
+        "Which standards cover foundation bolts?",
+        "Metric: KS B 1016 (foundation bolts) and JIS B 1178. Inch: ASME B18.31.5 for bent-bolt shapes together with ASTM F1554 for anchor bolt material."
+      ],
+      [
+        "Is an anchor bolt the same as a foundation bolt?",
+        "'Anchor bolt' can mean either a foundation bolt cast into the concrete or a post-installed anchor. When a BOM says only 'anchor bolt', we first confirm which one is meant."
+      ],
+      [
+        "What replaces ASTM A307 Grade C anchor bolts?",
+        "The old A307 Grade C anchor bolt designation moved to ASTM F1554 Grade 36. F1554 also specifies the mating nut and washer separately, so choose them by grade, diameter and coating."
+      ],
+      [
+        "Which dimensions are needed to quote foundation bolts?",
+        "Nominal diameter plus overall length, thread length, bend (hook) length, projection above the concrete, and the number of nuts and washers, taken from the foundation drawing. Hot-dip galvanized foundation bolts are paired with overtapped nuts."
+      ]
+    ]
+  },
+  "lib/p-split-pin": {
+    "title": "Split pin (cotter pin) ISO 1234 sizes and selection | Boltnote",
+    "desc": "Split pin standards ISO 1234 (formerly DIN 94) and KS B ISO 1234. Size is the hole diameter; pin and bolt diameters per size, inch ASME B18.8.1.",
+    "answer": "The nominal size of a split pin is the diameter of the hole it goes into, not the pin diameter. Metric split pins are specified by ISO 1234 (formerly DIN 94), KS B ISO 1234 and JIS B 1351; inch pins by ASME B18.8.1. Choose the size from the matching bolt or clevis pin diameter in the table below; length l is measured from under the eye to the end of the shorter leg.",
+    "h2": "Split pin dimensions per nominal size (ISO 1234)",
+    "faq": [
+      [
+        "Is the split pin size the pin diameter or the hole diameter?",
+        "The hole diameter. The actual pin is slightly thinner than the nominal size (for example, size 4 has a maximum pin diameter of 3.7 mm), so ordering by pin diameter gives a size one step too small."
+      ],
+      [
+        "How do I choose a split pin size for a bolt diameter?",
+        "Use the matching bolt diameter range in ISO 1234. For example, bolts over 14 mm up to 20 mm take size 4, and over 20 mm up to 27 mm take size 5. For railway use or alternating transverse loads on clevis pins, one size larger is recommended."
+      ],
+      [
+        "What is the inch split pin standard?",
+        "ASME B18.8.1 (Clevis Pins and Cotter Pins). Its size system differs from metric, so do not convert it to metric sizes. The inch table is not listed because public sources were not enough to check it; we confirm it against the standard when quoting."
+      ],
+      [
+        "How is split pin length measured?",
+        "From under the eye to the end of the shorter leg. Allow for passing through the bolt or pin and for spreading the legs."
+      ],
+      [
+        "Are cotter pins different from split pins?",
+        "Cotter pin is another name for a split pin. The spring cotter (R-clip), pushed in without tools, is a different item. A split pin that has been spread and straightened is not reused."
+      ]
+    ]
+  },
+  "products/tension-control-structural-bolt-set": {
+    "title": "TS bolt (S10T, KS B 2819) vs TC bolt F1852 | Boltnote",
+    "desc": "TC and TS bolts use the same torque-shear method. The Korean S10T set (KS B 2819) and the US F1852 and F2280 (ASTM F3125) are different standards.",
+    "answer": "KS B 2819 covers the Korean torque-shear high-strength bolt set, graded S10T and called a TS bolt, T/S bolt or, in Korea, also a TC bolt. A dedicated tool tightens the bolt until the pintail at the end breaks off, which gives the specified axial force, and the missing pintail confirms the installation. It is not interchangeable with the hex-head F10T set (KS B 1010) because the tightening method and the shape differ. A TC bolt on a US drawing means ASTM F3125 Grade F1852 or F2280 (inch), so a line that says only 'TC bolt' is checked for its standard.",
+    "dimnote": "KS B 2819 dimensions (round head diameter and height, pintail length) are not listed because they have not been checked against the standard text (to be confirmed). We confirm them from the standard and your drawing when quoting.",
+    "faq": [
+      [
+        "What is the difference between a TC bolt and a TS bolt?",
+        "The tightening method is the same. TC (tension control) is originally the name of the US F1852 and F2280 sets; in Korea the S10T set (KS B 2819) is also called a TC bolt, so tell them apart by standard and grade."
+      ],
+      [
+        "How does a TS bolt (S10T) differ from an F10T high-strength bolt?",
+        "F10T is the grade of the hex bolt set for friction joints (KS B 1010); S10T is the round-head torque-shear set. Under the Japanese standards (F10T JIS B 1186, S10T JSS II 09) their strength level is the same (not KS values), but the tightening method and shape differ, so they are not interchanged."
+      ],
+      [
+        "What is the strength of S10T?",
+        "Under the Japanese association standard JSS II 09: tensile strength 1000 to 1200 MPa and yield strength 900 MPa or more. The values in the KS B 2819 text have not been checked (to be confirmed)."
+      ],
+      [
+        "What does a TS bolt set contain?",
+        "One bolt, one nut and one washer. The head is round with a wide bearing face, so no washer is used under the head. We do not supply tightening tools."
+      ],
+      [
+        "What are the TC bolts in other standards?",
+        "In the US, inch ASTM F3125 Grade F1852 and F2280 use the same method; in Japan, JSS II 09. The European EN 14399-10 (HRC) is a preload-calibrated system and not the same standard."
+      ]
+    ]
+  },
+  "products/self-clinching-fastener": {
+    "title": "Self-clinching nut and stud: standards, selection | Boltnote",
+    "desc": "Self-clinching nuts, studs and standoffs have no common standard; they follow the maker's specification. Sheet thickness and material decide the part.",
+    "answer": "Self-clinching nuts, studs and standoffs are pressed into a hole in sheet metal. There is no common ISO or KS product standard, so they are chosen by the manufacturer's specification, and besides the thread size the sheet thickness and sheet material (hardness) must match. For lines that give only a manufacturer part number, we suggest buying through that manufacturer's distributor.",
+    "faq": [
+      [
+        "Which standard covers self-clinching nuts?",
+        "There is no common ISO or KS product standard; they follow the manufacturer's specification. Even for the same thread size, the suitable sheet thickness and hole diameter differ by product."
+      ],
+      [
+        "How do self-clinching nuts differ from rivet nuts?",
+        "A self-clinching nut is pressed into the sheet; a rivet nut is crimped from one side to form an internal thread. They are different items, so state which one in the BOM."
+      ],
+      [
+        "What should I include when asking about self-clinching nuts?",
+        "Thread size, sheet thickness and hole, and sheet material (hardness). An engineer checks them and replies."
+      ]
+    ]
+  },
+  "products/retaining-ring-for-bore": {
+    "title": "Internal circlip (bore retaining ring) DIN 472 sizes | Boltnote",
+    "desc": "Retaining rings for bores (internal circlips), DIN 472 and KS B 1336. Size is the bore diameter d1; thickness, groove diameter and width per size.",
+    "answer": "The nominal size of a retaining ring for bores (internal circlip) is the housing bore diameter d1; it is specified by DIN 472, KS B 1336 and JIS B 2804. Choose the size equal to the bearing outside diameter, and cut the groove in the bore to groove diameter d2 and groove width m. Lugs on the inside mean a bore ring; lugs on the outside mean a shaft ring.",
+    "h2": "Internal retaining ring dimensions per size (DIN 472)",
+    "faq": [
+      [
+        "Which standards cover retaining rings (circlips)?",
+        "DIN 472 for bores and DIN 471 for shafts; KS B 1336 (C-type retaining rings) and JIS B 2804. Whether KS B 1336 dimensions equal DIN 472 has not been checked against the text (to be confirmed)."
+      ],
+      [
+        "What does the size of a bore retaining ring refer to?",
+        "The housing bore diameter d1. When the ring holds a bearing, choose the value equal to the bearing outside diameter."
+      ],
+      [
+        "What are the groove dimensions for a bore retaining ring?",
+        "Under DIN 472, size 47 has groove diameter d2 49.5 mm and groove width m 1.85 mm; size 62 has d2 65 mm and m 2.15 mm (public dimension tables; not yet checked against the standard text). For other sizes see the table above and the full dimension table."
+      ],
+      [
+        "How do I tell a shaft ring from a bore ring?",
+        "If the lugs (the part with the plier holes) are on the outside it is a shaft ring; on the inside, a bore ring. Lines that say only 'snap ring' are checked for which one is meant."
+      ],
+      [
+        "What materials and finishes are used?",
+        "Catalog review items: heat-treated spring steel (C67S, C75S) and stainless spring steel (1.4122 or 1.4310); finishes are phosphate coating with rust-preventive oil, black oxide, or plain stainless."
+      ]
+    ]
+  },
+  "lib/ks-b-2819": {
+    "title": "KS B 2819 TS bolt (S10T) torque-shear bolt sets | Boltnote",
+    "desc": "KS B 2819: torque-shear high-strength bolt, hex nut and plain washer sets for structures (S10T, TS or TC bolts). Scope and the difference from F10T.",
+    "answer": "KS B 2819 is the Korean Industrial Standard for sets of torque-shear high-strength bolts, hex nuts and plain washers for structural joints; in Korea they are called S10T, TS bolts or TC bolts. The set is tightened until the pintail at the end breaks off to obtain the specified axial force, and its scope is mainly sets fastened in steel structures and used between 0 °C and 60 °C. It is not interchanged with the hex-head F10T set (KS B 1010) because the tightening method differs.",
+    "faq": [
+      [
+        "What does KS B 2819 cover?",
+        "Sets of torque-shear high-strength bolt, hex nut and plain washer for structural joints, established in 2003. It cites KS B 1010, the standard for friction-joint sets."
+      ],
+      [
+        "Are TC bolts and TS bolts the same?",
+        "The method is the same. In Korea the S10T set goes by both names, but TC is originally the name of ASTM F3125 F1852 and F2280, so when a line says only 'TC bolt' we ask which standard."
+      ],
+      [
+        "Can S10T and F10T be interchanged?",
+        "No. S10T is tightened by breaking off the pintail, while F10T is the hex set for friction joints (KS B 1010); the tightening methods differ."
+      ],
+      [
+        "What temperature range does KS B 2819 cover?",
+        "Mainly sets used between 0 °C and 60 °C (KS portal). Use outside this range is decided separately by the designer."
+      ],
+      [
+        "What are the Japanese, European and US counterparts?",
+        "Japan uses the association standard JSS II 09 (buildings) rather than JIS; in the US, inch ASTM F3125 Grade F1852 and F2280 use the same method. The European EN 14399-10 (HRC) is a preload-calibrated system and not the same standard."
+      ]
+    ]
+  },
+  "products/hexagon-socket-head-cap-screw-low-head": {
+    "title": "Low head socket cap screw DIN 7984 dimensions | Boltnote",
+    "desc": "Low head socket cap screws: DIN 7984, DIN 6912 and ASME B18.3. Head height and hex key size per size, and the difference from standard socket screws.",
+    "answer": "A low head socket cap screw has a lower head than a standard socket head cap screw; metric screws are specified by DIN 7984 (no ISO equivalent) and inch screws by ASME B18.3. DIN 7984 M10 has head height k 6 mm and a 7 mm hex key, while ISO 4762 M10 has k 10 mm and an 8 mm key, so the tools differ. The small socket cannot be tightened as much as a standard socket head cap screw, so it is not used where loads or vibration are large.",
+    "h2": "Low head socket cap screw dimensions per size (DIN 7984)",
+    "faq": [
+      [
+        "Which standards cover low head socket cap screws?",
+        "Metric DIN 7984 (no ISO equivalent) and DIN 6912 with a centre hole in the head; inch ASME B18.3 (Low Head Socket Cap Screws)."
+      ],
+      [
+        "How do low head screws differ from standard socket head cap screws?",
+        "Head height and key size differ. For M8, DIN 7984 low head is 5 mm high with a 5 mm key; ISO 4762 standard is 8 mm high with a 6 mm key (DIN 7984 values from public dimension tables; not yet checked against the standard text). Low head screws are not used where loads or vibration are large."
+      ],
+      [
+        "How does DIN 7984 differ from DIN 6912?",
+        "DIN 6912 is a low head type with a centre hole in the head, and its head height and key size differ from DIN 7984. DIN 6912 dimensions are not in this table."
+      ],
+      [
+        "What hex key size does an M10 low head screw take?",
+        "DIN 7984 M10 takes a 7 mm hex key, unlike the 8 mm key of a standard M10 socket head cap screw."
+      ],
+      [
+        "Do inch low head socket cap screws meet A574 strength?",
+        "Inch low head socket cap screws (ASME B18.3) are for light fastening, and the A574 tensile requirements do not apply to them."
+      ]
+    ]
+  },
+  "products/weld-stud": {
+    "title": "Weld stud standards KS B 1057, KS B 1062 | Boltnote",
+    "desc": "Weld studs and headed studs: KS B 1057, KS B 1062 and ISO 13918, and what we confirm in a quotation.",
+    "answer": "A weld stud is welded onto sheet metal or ducts to stand as a bolt; it is specified by KS B 1057 (weld bolts), KS B 1062 (headed studs) and ISO 13918. Dimensions per size are not listed because they have not been checked against the standard text; we confirm them from your drawing and the standard number when quoting. Welding conditions and quality are outside our scope and are set by the installer.",
+    "dimnote": "Dimensions per size under KS B 1057, KS B 1062 and ISO 13918 are not listed because they have not been checked against the standard text (to be confirmed).",
+    "faq": [
+      [
+        "Which standards cover weld studs?",
+        "KS B 1057 (weld bolts), KS B 1062 (headed studs) and the international ISO 13918. Write the standard number together with size and length in the BOM."
+      ],
+      [
+        "Are weld bolts and headed studs the same item?",
+        "In KS they have different numbers: weld bolts are KS B 1057 and headed studs KS B 1062. We tell them apart by the standard number on the drawing."
+      ],
+      [
+        "Is there a weld stud dimension table?",
+        "Dimensions per size are not listed because they have not been checked against the standard text (to be confirmed). Send your drawing or standard number and we quote to those dimensions."
+      ],
+      [
+        "Do you also do the welding?",
+        "No. We check and quote the stud item only; welding conditions are set by the installer."
+      ]
+    ]
+  },
+  "products/key-locking-threaded-insert": {
+    "title": "Key-locking insert: standards and selection | Boltnote",
+    "desc": "Key-locking inserts follow the maker's specification. Size is the bolt thread; hole preparation, wall series, and how they differ from coil inserts.",
+    "answer": "A key-locking insert is a tubular threaded insert that screws into the hole by its outside thread and is locked against turning by keys driven into the parent material. There is no common ISO or KS standard, so it is chosen by the manufacturer's specification, and the nominal size is the thread of the bolt that goes into it. Drill diameter, tap and installation tools follow the manufacturer's table for each size.",
+    "faq": [
+      [
+        "Which standard covers key-locking inserts?",
+        "None in common: they follow the manufacturer's specification. The outside thread and hole diameter differ by product, so check the manufacturer's table."
+      ],
+      [
+        "How do key-locking inserts differ from wire thread inserts?",
+        "A key-locking insert is a tubular body locked by driven keys; a wire thread insert is a coil of wire installed in a hole cut with a dedicated STI tap. They are different families, so state the type."
+      ],
+      [
+        "How is the hole prepared for a key-locking insert?",
+        "With an ordinary drill and tap. Drill diameter, tap and installation tool follow the manufacturer's table and are set for each size."
+      ],
+      [
+        "What should the order state?",
+        "Internal thread size, length, wall series, material (carbon steel or stainless) and whether metric or inch."
+      ],
+      [
+        "Can key-locking inserts be used in cast iron?",
+        "Sources differ for brittle parent materials such as cast iron and plastics: some advise against it, some allow it. For such materials, check the manufacturer's guidance."
+      ]
+    ]
+  },
+  "products/carbon-steel-hex-bolt-a307": {
+    "title": "ASTM A307 bolt Grade A and B, hex dimensions | Boltnote",
+    "desc": "ASTM A307 inch carbon steel bolts: Grade A general purpose 60 ksi, Grade B for cast iron flanged piping. ASME B18.2.1 dimensions and A563 nuts.",
+    "answer": "ASTM A307 is the inch carbon steel bolt standard: Grade A is a general-purpose 60 ksi bolt and Grade B is for cast iron flanged piping. Hex head dimensions follow ASME B18.2.1, and the mating nut is ASTM A563 Grade A. When no grade is stated, Grade A is the standard default; the old Grade C for anchor bolts moved to F1554 Grade 36.",
+    "h2": "A307 hex bolt dimensions per size (ASME B18.2.1)",
+    "faq": [
+      [
+        "What is the difference between ASTM A307 Grade A and Grade B?",
+        "Grade A is a general-purpose 60 ksi bolt; Grade B is for cast iron flanged piping. If the grade is not stated, Grade A is the standard default."
+      ],
+      [
+        "Which nut goes with an A307 bolt?",
+        "ASTM A563 Grade A. Hot-dip galvanized bolts take overtapped nuts."
+      ],
+      [
+        "What happened to A307 Grade C?",
+        "The old Grade C for anchor bolts moved to ASTM F1554 Grade 36."
+      ],
+      [
+        "What are the head dimensions of a 1/2 in A307 bolt?",
+        "Under ASME B18.2.1 hex bolts: width across flats F 3/4 in, head height H 11/32 in, and thread length 1.25 in for lengths up to 6 in (public dimension tables; not yet checked against the standard text)."
+      ],
+      [
+        "Are heavy hex A307 bolts the same size?",
+        "No. Heavy hex bolts of the same size have larger width across flats and head height; see the inch heavy hex bolt dimension table."
+      ]
+    ]
+  },
+  "lib/p-spring-pin": {
+    "title": "Spring pin (roll pin) sizes, ISO 8752 | Boltnote",
+    "desc": "Spring pin (roll pin) standards: slotted ISO 8752 and ISO 13337, coiled ISO 8750. The size is the hole diameter (H12); wall thickness and shear load table.",
+    "answer": "The nominal size of a spring pin (roll pin) is the diameter of the hole, drilled to the nominal diameter with tolerance H12. Slotted pins are specified by heavy-duty ISO 8752 (formerly DIN 1481) and light-duty ISO 13337 (formerly DIN 7346), coiled pins by ISO 8750, 8748 and 8751, and inch pins by ASME B18.8.2. A line that says only 'spring pin' is usually read as the heavy-duty slotted type, so state light-duty or coiled pins separately.",
+    "faq": [
+      [
+        "Is the spring pin size the pin diameter or the hole diameter?",
+        "The hole diameter. The hole is drilled to the nominal diameter with tolerance H12; the pin is slightly larger than the hole and grips itself when driven in."
+      ],
+      [
+        "How do heavy-duty and light-duty spring pins differ?",
+        "Heavy-duty ISO 8752 (formerly DIN 1481) has a thicker wall and higher shear load; light-duty ISO 13337 (formerly DIN 7346) is thinner and easier to drive. For example, ISO 8752 size 6 has a wall thickness of 1.2 mm."
+      ],
+      [
+        "Are roll pins and tension pins different from spring pins?",
+        "Roll pin and tension pin are other names for the slotted spring pin. Coiled pins wound from strip (ISO 8750, 8748, 8751) are a different type."
+      ],
+      [
+        "What shear load does a spring pin carry?",
+        "The minimum double shear load of ISO 8752 steel pins is 26.04 kN for size 6 and 70.16 kN for size 10 (table below). Austenitic stainless pins have no shear load value in the standard."
+      ],
+      [
+        "Are spring pins plated?",
+        "Normally not, because of the risk of hydrogen embrittlement. Where corrosion is a concern, choose stainless steel."
+      ]
+    ]
+  },
+  "lib/p-shcs": {
+    "title": "Socket head cap screw ISO 4762: key and head sizes | Boltnote",
+    "desc": "Socket head cap screws: ISO 4762, DIN 912 and KS B 1003. Hex key size, head diameter and head height per size, and how length is measured.",
+    "answer": "Socket head cap screws are specified by metric ISO 4762 (DIN 912, KS B 1003, JIS B 1176) and by inch ASME B18.3 with ASTM A574. In ISO 4762 the maximum head height k equals the nominal diameter, and the hex key size is 5 mm for M6, 6 mm for M8, 8 mm for M10 and 10 mm for M12 (table below). Length L is measured from under the head to the end; metric property classes are 8.8, 10.9 and 12.9.",
+    "faq": [
+      [
+        "What hex key size does an M10 socket head cap screw take?",
+        "ISO 4762 M10 takes an 8 mm hex key; M8 takes 6 mm, M12 10 mm and M16 14 mm. Low head screws (DIN 7984) of the same size take a smaller key."
+      ],
+      [
+        "Where is the length of a socket head cap screw measured?",
+        "From under the head to the end. The head height is not included in the length."
+      ],
+      [
+        "Are DIN 912 and ISO 4762 the same standard?",
+        "DIN 912 was replaced by ISO 4762. KS B 1003 (corresponding to ISO 4762:1997) and JIS B 1176 belong to the same family. M14 is a non-preferred size in ISO 4762, and M18 and M22 are not in its table."
+      ],
+      [
+        "Can 12.9 socket head cap screws be zinc electroplated?",
+        "Electroplating 12.9 carries a high risk of hydrogen embrittlement, so black oxide is the default. If plating is required, confirm the baking conditions in the certificate or switch to zinc flake."
+      ],
+      [
+        "Is a CAP SCREW in an inch BOM a socket head cap screw?",
+        "'CAP SCREW' alone does not say whether it is a hex cap screw or a socket head cap screw, so we ask."
+      ]
+    ]
+  },
+  "lib/t-preload": {
+    "title": "Bolt preload (clamp load): meaning, calculation | Boltnote",
+    "desc": "Bolt preload (clamp load, bolt tension): bolt elongation, the 70 percent preload of structural bolts, the torque and preload relation, and preload loss.",
+    "answer": "Bolt preload (clamp load, bolt tension) is the tensile force produced in the bolt by tightening, and an equal force presses the clamped parts together. Structural high-strength bolts (RCSC) are preloaded to 70 percent of their minimum tensile strength, about 28 kip for a 3/4 in A325 bolt. Torque is only a means of producing preload, so the target preload is set together with the lubrication condition.",
+    "faq": [
+      [
+        "What is bolt preload?",
+        "The tensile force in the bolt produced by tightening, which also presses the clamped parts together. Until an external load releases this compression, the joint faces stay together, so they do not separate or slip, and the cyclic load on the bolt is reduced."
+      ],
+      [
+        "How is bolt preload calculated?",
+        "From elongation: δ = F·L / (E·A). In steel (E ≈ 205 GPa), a stress of 345 MPa (50 ksi) stretches the bolt about 0.17 mm per 100 mm of length. From torque it is often estimated with T = K·D·F, but K varies widely with lubrication and coating."
+      ],
+      [
+        "Why does the same torque give different preload?",
+        "Changing the washer, coating or lubricant changes the preload a lot at the same torque. So do not accept only a torque value; ask for the target preload and lubrication condition too."
+      ],
+      [
+        "Why does bolt preload decrease?",
+        "Embedding of the contact faces, gasket creep and relaxation, temperature change, and elastic interaction with neighbouring bolts during tightening. For gasketed joints, put retightening into the procedure."
+      ],
+      [
+        "What methods are used to apply preload?",
+        "Torque, turn of nut, hydraulic tensioning, elongation measurement (micrometer, ultrasonic), direct tension indicators (DTI) and TC bolts."
+      ]
+    ]
+  },
+  "products/hexagon-nut-with-flange": {
+    "title": "Hex flange nut ISO 4161, DIN 6923 dimensions | Boltnote",
+    "desc": "Hex flange nuts: ISO 4161, DIN 6923 and KS B 1043. Width across flats, height and flange diameter per size; M10 is 15 mm across flats; serrated types.",
+    "answer": "A flange nut is a hex nut with a wide bearing face that doubles as a washer; metric nuts are specified by ISO 4161, DIN 6923, EN 1661 and KS B 1043, inch nuts by ASME B18.2.2. The M10 flange nut is 15 mm across flats, unlike the ISO 4032 hex nut (16 mm; old DIN 934: 17 mm), so check the tool. State whether a serrated bearing face is required.",
+    "h2": "Hex flange nut dimensions per size (ISO 4161 = DIN 6923)",
+    "faq": [
+      [
+        "Which standards cover flange nuts?",
+        "ISO 4161 (coarse thread M5 to M20), DIN 6923 (replaced by ISO 4161 and EN 1661), KS B 1043 (hexagon nuts with flange), and for inch ASME B18.2.2 plus ASME B18.16.4 for serrated flange locknuts."
+      ],
+      [
+        "What is the width across flats of an M10 flange nut?",
+        "15 mm under ISO 4161 and DIN 6923, unlike the ISO 4032 M10 hex nut (16 mm; old DIN 934: 17 mm), so the tool differs."
+      ],
+      [
+        "What are the dimensions of an M8 flange nut?",
+        "Width across flats s 13 mm, maximum height m 8 mm, maximum flange diameter dc 17.9 mm (DIN 6923 = ISO 4161) (public dimension tables; not yet checked against the standard text)."
+      ],
+      [
+        "What is a serrated flange nut?",
+        "A flange nut whose bearing-face teeth bite into the mating surface to resist loosening. It is generally not used on painted surfaces, thin sheet or hardened washers. Serration dimensions have not been checked against the standard text (to be confirmed)."
+      ],
+      [
+        "Are there flange nuts M24 and larger?",
+        "The ISO 4161:2012 table covers M5 to M20. M24 and larger are outside its scope and are confirmed separately from the standard and your drawing."
+      ]
+    ]
+  },
+  "products/hexagon-coupling-nut": {
+    "title": "Hex coupling nut (long nut) DIN 6334 dimensions | Boltnote",
+    "desc": "Hex coupling nuts (long nuts), DIN 6334: length is three times the thread diameter, M10 is 17 mm across flats. Sizes for joining threaded rods.",
+    "answer": "A coupling nut (long nut) is a long hex nut used to join two threaded rods or extend one; metric nuts are specified by DIN 6334 and inch nuts by ASME B18.2.2. Under DIN 6334 the length is three times the thread diameter (M10: 30 mm), and the width across flats is 17 mm for M10 and 19 mm for M12, unlike ISO 4032 hex nuts (16 mm and 18 mm) and the same as old DIN 934 nuts (17 mm and 19 mm). Each rod must engage half the nut length to carry full load.",
+    "h2": "Coupling nut dimensions per size (DIN 6334)",
+    "faq": [
+      [
+        "How long is a coupling nut?",
+        "A DIN 6334 coupling nut is three times the thread diameter long: M8 24 mm, M10 30 mm, M12 36 mm, M16 48 mm (public dimension tables; not yet checked against the standard text)."
+      ],
+      [
+        "What spanner size does an M10 coupling nut take?",
+        "17 mm for M10 and 19 mm for M12, unlike ISO 4032 hex nuts (16 mm and 18 mm) and the same as old DIN 934 nuts (17 mm and 19 mm) (public dimension tables; not yet checked against the standard text)."
+      ],
+      [
+        "What should I watch when joining threaded rods with a coupling nut?",
+        "Each rod must engage half the nut length to carry full load. If you need coupling nuts with a sight hole, state it in the order."
+      ],
+      [
+        "Which coupling nut goes with hot-dip galvanized threaded rod?",
+        "Overtapped coupling nuts are matched to hot-dip galvanized threaded rod."
+      ],
+      [
+        "Which standard covers inch coupling nuts?",
+        "ASME B18.2.2 (Hex Coupling Nuts), with strength based on the ASTM A563 Grade A proof load. Inch dimensions are not in this table."
+      ]
+    ]
+  }
+}

@@ -190,7 +190,7 @@
    },
    {
     "t": "",
-    "d": "Mechanical properties are handled as the same class as F10T high-strength bolts, but the shapes differ and they are not interchangeable."
+    "d": "Under the Japanese standards (F10T JIS B 1186, S10T JSS II 09) the strength level is the same as F10T high-strength bolts (not KS values), but the shapes differ and they are not interchangeable."
    },
    {
     "t": "",
@@ -2106,7 +2106,7 @@
    },
    {
     "t": "",
-    "d": "For M10 coupling nuts, a 17 mm spanner is used, and for M12, 19 mm. The tools differ from those for regular hex nuts of the same nominal size (16 and 18 mm)."
+    "d": "For M10 coupling nuts, a 17 mm spanner is used, and for M12, 19 mm. This differs from ISO 4032 hex nuts (16 and 18 mm) and matches old DIN 934 nuts (17 and 19 mm)."
    },
    {
     "t": "",
@@ -3412,7 +3412,7 @@
   "notes": [
    {
     "t": "",
-    "d": "The width across flats of the M10 flange nut in ISO 4161 · DIN 6923 is 15 mm, which differs from a regular hex nut (16 mm)."
+    "d": "The width across flats of the M10 flange nut in ISO 4161 · DIN 6923 is 15 mm, which differs from an ISO 4032 hex nut (16 mm; old DIN 934: 17 mm)."
    },
    {
     "t": "",
