@@ -12,6 +12,8 @@ def build():
     # 소개서 PDF(boltnote-intro.pdf)는 tools/render_intro.py가 만들어 app/brand에 둔다
     for name in ("boltnote-logo.svg", "boltnote-logo-light.svg", "boltnote-mark.svg", "boltnote-social.png", "boltnote-intro.pdf"):
         shutil.copyfile(source / name, target / name)
+    # /favicon.ico: 브라우저·검색 로봇이 찾는 기본 주소 (2026-12-04: 404라 네이버 '수집제한' 1건). 원본 app/brand/favicon.ico 는 브랜드 마크(16·32·48px)
+    shutil.copyfile(source / "favicon.ico", ROOT / "docs" / "favicon.ico")
     # Transition 광고 (site/tr-ad/ → docs/assets/tr-ad/): 한국어 쪽의 광고 자리가 불러온다 (site/build_lib.py TRAD)
     ads_src, ads_dst = ROOT / "site" / "tr-ad", ROOT / "docs" / "assets" / "tr-ad"
     ads_dst.mkdir(parents=True, exist_ok=True)
