@@ -69,9 +69,9 @@ def git_dates() -> dict:
 
 
 def main() -> None:
-    sitemap_file = DOCS / "sitemap.xml"
-    sitemap = sitemap_file.read_text(encoding="utf-8")
-    urls = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+    files = [f for f in (DOCS / "sitemap.xml", DOCS / "sitemap-all.xml") if f.exists()]   # 구글용과 전체(네이버·빙) 두 사이트맵 (2026-12-04)
+    texts = {f: f.read_text(encoding="utf-8") for f in files}
+    urls = list(dict.fromkeys(u for t in texts.values() for u in re.findall(r"<loc>([^<]+)</loc>", t)))
     store = json.loads(STORE.read_text(encoding="utf-8")) if STORE.exists() else {}
     today, gits = today_kst(), None
     out, changed, added = {}, 0, 0
@@ -94,10 +94,11 @@ def main() -> None:
             added += 1
     items = sorted(out.items())
     STORE.write_text("{\n" + ",\n".join(f"  {json.dumps(u)}: {json.dumps(v, sort_keys=True)}" for u, v in items) + "\n}\n", encoding="utf-8")
-    new = re.sub(r"<url><loc>([^<]+)</loc><lastmod>[^<]*</lastmod></url>",
-                 lambda m: f"<url><loc>{m.group(1)}</loc><lastmod>{out[m.group(1)]['d']}</lastmod></url>", sitemap)
-    if new != sitemap:
-        sitemap_file.write_text(new, encoding="utf-8")
+    for f, sitemap in texts.items():
+        new = re.sub(r"<url><loc>([^<]+)</loc><lastmod>[^<]*</lastmod></url>",
+                     lambda m: f"<url><loc>{m.group(1)}</loc><lastmod>{out[m.group(1)]['d']}</lastmod></url>", sitemap)
+        if new != sitemap:
+            f.write_text(new, encoding="utf-8")
     print(f"sitemap lastmod: {len(urls)} urls, changed {changed}, new {added}, latest {max(v['d'] for v in out.values()) if out else '-'}")
 
 

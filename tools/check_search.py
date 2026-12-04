@@ -109,7 +109,11 @@ def check_tables(families, paths):
 def main():
     files = [ROOT / "docs/index.html", *sorted((ROOT / "docs/lib").glob("*.html")), *sorted((ROOT / "docs/products").rglob("*.html")),
              *sorted((ROOT / "docs/tables").glob("*.html")), *sorted((ROOT / "docs/notes").glob("*.html")), ROOT / "docs/ads/index.html", *sorted((ROOT / "docs/en").rglob("*.html"))]
-    urls = [x.text for x in ET.parse(ROOT / "docs/sitemap.xml").findall("{*}url/{*}loc")]
+    urls = [x.text for x in ET.parse(ROOT / "docs/sitemap-all.xml").findall("{*}url/{*}loc")]   # 모든 주소(네이버·빙). 구글용 sitemap.xml 은 바로 아래에서 본다 (2026-12-04)
+    google_urls = [x.text for x in ET.parse(ROOT / "docs/sitemap.xml").findall("{*}url/{*}loc")]
+    google_off = {SITE_URL + p for p in json.loads((ROOT / "site/google_noindex.json").read_text(encoding="utf-8"))["paths"]}
+    assert google_off <= set(urls) and google_urls == [u for u in urls if u not in google_off], "sitemap.xml must be sitemap-all.xml minus site/google_noindex.json"
+    assert all("/products/" in u for u in google_off), "Google-only noindex is for thin product guides only"
     assert len(urls) == len(set(urls)), "Duplicate sitemap URLs"
     families, tiles, paths = catalog()
     kakao = site_info().get("kakaoChat", "")
@@ -139,6 +143,7 @@ def main():
         assert doc.meta["og:url"] == url, file
         assert doc.meta["og:image"] == SITE_URL + SOCIAL_IMAGE, file   # 공유 그림 주소는 한 곳(catalog.py)에서만 정한다
         assert "noindex" not in doc.meta.get("robots", ""), file
+        assert ("noindex" in doc.meta.get("googlebot", "")) == (url in google_off), (file, "googlebot noindex must match site/google_noindex.json")
         assert doc.ld, f"Missing structured data: {file}"
         if en_page:
             assert "/en/rfq" in doc.links or file.name == "index.html" and file.parent.name == "en", f"Missing English inquiry link: {file}"
@@ -199,9 +204,11 @@ def main():
         assert text.startswith("# 볼트노트") and SITE_URL in text and "workers.dev" not in text and SITE_REV in text, name
         assert "delivery within Korea" not in text and "한국 국내 납품" not in text and "USD" in text, f"{name}: overseas quotation (USD, EXW/FOB) must match the English pages"
     assert (ROOT / "docs/llms.txt").read_text(encoding="utf-8").count("/tables/") >= len(table_data())
-    sitemap = (ROOT / "docs/sitemap.xml").read_text(encoding="utf-8")
-    lastmods = _re.findall(r"<lastmod>([0-9-]+)</lastmod>", sitemap)   # 쪽마다의 본문 수정일 (site/lastmod.py, 2026-12-03)
-    assert len(lastmods) == sitemap.count("<url>") and all(datetime.date(2026, 10, 1) <= datetime.date.fromisoformat(d) <= datetime.date.today() + datetime.timedelta(days=1) for d in lastmods), "sitemap lastmod"
+    for name in ("sitemap.xml", "sitemap-all.xml"):   # 구글용과 전체 (2026-12-04). 아래 영문 짝 수는 전체(sitemap-all.xml)로 센다
+        sitemap = (ROOT / "docs" / name).read_text(encoding="utf-8")
+        lastmods = _re.findall(r"<lastmod>([0-9-]+)</lastmod>", sitemap)   # 쪽마다의 본문 수정일 (site/lastmod.py, 2026-12-03)
+        assert len(lastmods) == sitemap.count("<url>") and all(datetime.date(2026, 10, 1) <= datetime.date.fromisoformat(d) <= datetime.date.today() + datetime.timedelta(days=1) for d in lastmods), f"{name} lastmod"
+    assert "sitemap-all.xml" not in (ROOT / "docs/robots.txt").read_text(), "sitemap-all.xml is submitted to Naver/Bing only, not listed in robots.txt"
     sample = next(iter(table_data()))
     ld = json.loads(_re.search(r'<script type="application/ld\+json">(.*?)</script>', (ROOT / "docs" / table_path(sample).lstrip("/")).with_suffix(".html").read_text(encoding="utf-8"), _re.S).group(1))
     kinds = {n["@type"] for n in ld["@graph"]}
@@ -237,12 +244,17 @@ def main():
             pass
     print("English site: pairs, hreflang, no Hangul: PASS")
     # Transition 광고 자리 (대표 요청 2026-11-19): 한국어 낱장은 inline·side·foot, 목록·홈은 foot만, 영문·404는 없음. 견적 안내가 광고보다 먼저
+    ads_on = site_info().get("adsOn", True)   # 광고 스위치 SHOP.adsOn (app/src/e1_data.js). 2026-12-04 대표 결정으로 끔
     slot = _re.compile(r'class="tr-ad[^"]*" data-slot="(\w+)"')
     for q in sorted((ROOT / "docs").rglob("*.html")):
         rel = q.relative_to(ROOT / "docs")
         text = q.read_text(encoding="utf-8")
         slots = slot.findall(text)
         if rel.parts[0] in ("admin",) or "googlee" in q.name or q.name.startswith("naver"):
+            continue
+        if not ads_on:   # 광고 끔: 어느 쪽에도 광고 스크립트·애드센스가 없고, 정적 쪽에는 빈 자리도 없다(홈 앱 조각의 빈 상자는 채울 스크립트가 없어 비어 있다)
+            assert "/assets/tr-ad/" not in text and "adsbygoogle" not in text, rel
+            assert not slots or rel.parts == ("index.html",), (rel, slots)
             continue
         if rel.parts[0] == "en" or rel.name == "404.html":
             assert not slots and "tr-ad" not in text, rel
@@ -264,7 +276,7 @@ def main():
     assert "localStorage" not in ad_js and "cookie" not in ad_js and "fetch(" not in ad_js and "XMLHttpRequest" not in ad_js and "sponsored" in ad_js
     bn_js = (ROOT / "docs/assets/tr-ad/bn-ad.js").read_text(encoding="utf-8")
     assert "localStorage" not in bn_js and "sessionStorage" not in bn_js and "cookie" not in bn_js and "fetch(" not in bn_js and "XMLHttpRequest" not in bn_js
-    print("Transition ad slots: KO detail pages A·B·C(one strip)·rail, lists card+C, none on /en/ and 404: PASS")
+    print("Transition ad slots: KO detail pages A·B·C(one strip)·rail, lists card+C, none on /en/ and 404: PASS" if ads_on else "Ads off (SHOP.adsOn false): no ad scripts, AdSense or ad slots on any page: PASS")
     for name, expected in [("googlee7950c29a2b5a35e.html", 53), ("naver873356c1ec7239a24ea882fae7172928.html", 67)]:
         assert len((ROOT / "docs" / name).read_bytes()) == expected, name
     print(f"{len(families)} product guides, {len(tiles)} categories, {len(urls)} canonical URLs: metadata and public links PASS")

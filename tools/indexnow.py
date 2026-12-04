@@ -20,7 +20,7 @@ HOST = "boltnote.net"
 
 def main() -> int:
     args = sys.argv[1:]
-    sitemap = (ROOT / "docs" / "sitemap.xml").read_text(encoding="utf-8")
+    sitemap = (ROOT / "docs" / ("sitemap-all.xml" if (ROOT / "docs" / "sitemap-all.xml").exists() else "sitemap.xml")).read_text(encoding="utf-8")   # 빙·네이버에는 모든 주소 (2026-12-04)
     pairs = re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", sitemap)
     if "--all" in args:
         urls = [u for u, _ in pairs]

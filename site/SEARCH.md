@@ -50,6 +50,9 @@ Google·네이버에 제출할 사이트맵은 `/sitemap.xml` 하나입니다.
 
 
 ## Transition 광고 자리 (대표 요청 2026-11-19)
+
+> 2026-12-04 대표 결정으로 애드센스·Transition 광고를 모두 꺼 두었다(`app/src/e1_data.js`의 `SHOP.adsOn: false`). 아래는 다시 켤 때(`true`)의 규칙이다.
+
 - 원본: `site/tr-ad/` (`tr-ad.css`, `tr-ad.js`, `img/*`). 대표가 준 패키지(boltnote-ads.zip) 그대로이고, 문안·그림·링크는 Transition 쪽이 정한다. 문구를 여기서 고치지 않는다. 빌드(`site/build_brand.py`)가 `docs/assets/tr-ad/`로 복사한다 (그림은 같은 폴더에 평평하게).
 - 자리: A `inline`(본문 끝, 견적 단추 다음) · B `side`(오른쪽 칸 맨 아래, 1023px 이하에서 숨김) · C `foot`(문의 띠 `bn-strip` 다음, `<footer>` 바로 위). 규격표·제품 안내·규격 사전 낱장은 A·B·C, 모음 쪽과 홈은 C만. 빈 상자는 `site/build_lib.py`의 `ad_slot()`이 만든다.
 - 한국어 쪽에서만: 머리의 `TRAD`(css·js 두 줄)는 `lang == "ko"`인 색인 쪽과 홈에만 들어간다. 영문(`/en/`)·404·관리 화면에는 상자도 파일도 없다. `tr-ad.js`도 `/en/`에서는 스스로 멈춘다.
@@ -66,3 +69,10 @@ Google·네이버에 제출할 사이트맵은 `/sitemap.xml` 하나입니다.
 - hreflang 의 x-default 는 영문 쪽이다. 한국어·영어가 아닌 해외 사용자에게 영문판이 보인다.
 - 새 쪽을 올린 뒤 `python3 tools/indexnow.py --since <그날>` 로 빙·네이버 등에 바로 알린다(열쇠 파일 `docs/283c005bdf78f6bc31fc4a695590667c.txt`, 지우지 않는다). 구글은 서치 콘솔의 URL 검사로 색인을 요청한다.
 - `/rfq` 는 영문 견적 요청 화면 `/en/rfq` 로 301 이동한다(`worker/index.mjs`).
+
+## 광고 끔과 구글 전용 검색 제외 (대표 결정 2026-12-04)
+
+- 왜: 구글 노출이 11/20 하루 692 → 11/26부터 0~4로 줄었다. 하락은 모든 쪽에 광고를 붙인 직후(11/19~20)에 시작했고, 서치 콘솔은 1,074쪽 가운데 908쪽을 '크롤링됨, 색인 안 함'으로 두었다(11/30). 네이버는 같은 때 늘고 있다(30일 노출 1.4만·클릭 120, 12/3).
+- 광고: `SHOP.adsOn: false` 하나로 정적 쪽·홈의 애드센스 스크립트, Transition 광고(css·js·자리)와 처리방침의 광고 문구가 모두 빠진다. 게시자 ID·`ads.txt`·`docs/assets/tr-ad/`는 다시 켤 때를 위해 둔다. 광고 문의 쪽(`/ads/`)은 그대로다.
+- 구글에서만 뺀 쪽: `site/google_noindex.json`의 제품 안내(한국어 83·영문 98). 그 쪽에는 `<meta name="googlebot" content="noindex,follow">`만 붙고 `robots`는 `index,follow` 그대로라 네이버·빙은 계속 색인한다. 기준: 2D 치수 도면이 없고, 구글 3개월 클릭 0·노출 5 미만이며, 네이버 검색 웹문서 TOP 30에 없는 제품 안내. 도면을 더하거나 검색 유입이 생기면 목록에서 지운다(빌드는 목록에 사이트에 없는 주소가 있으면 멈춘다).
+- 사이트맵 둘: `docs/sitemap.xml`(구글용, robots.txt·서치 콘솔)은 위 목록을 뺀 주소, `docs/sitemap-all.xml`(네이버 서치어드바이저·빙 웹마스터·IndexNow 용)은 모든 주소다. sitemap-all.xml 은 robots.txt 에 적지 않는다. lastmod 는 두 사이트맵 모두 `site/lastmod.py`가 쓴다.
