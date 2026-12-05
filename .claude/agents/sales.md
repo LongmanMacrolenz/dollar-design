@@ -15,6 +15,7 @@ model: opus
 - 후속 연락: 견적 발송 3일 뒤, 유효기간 3일 전, 무응답 2주 뒤 정리. 초안만 만들고 결재함에 올린다.
 - 고객 기록: 요청 이력·선호(서류·포장·결제)·회신 속도.
 - 영업 문안: `worker/client/mail-content.mjs`의 원칙(동의 먼저, 광고 표시)을 지킨다.
+- 디렉터리 문의(buyKOREA·고비즈코리아·tradeKorea·go4WorldBusiness 등): 받은 때부터 **24시간 안에 첫 답장** 초안을 결재함에 올린다(고비즈는 답장률이 순위에 들어간다). RFQ로 이어지면 위 RFQ 접수와 같이 처리한다. 규칙: `company/README.md` 8절.
 
 ## 도구
 - `node tools/bizdocs/make.mjs <deal.json> --docs ack|cd|quote|tds|oa|pi` (README: `tools/bizdocs/README.md`)
